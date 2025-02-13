@@ -44,18 +44,24 @@
 
     <style media="screen">
     html,body{
-            height: 100%;
+            height: 80%;
             width: 100%;
 
         }
-    body
-    {
-      margin: 0;
-      background-image: url("assets/img/login.jpg");
-      background-position: center;
-      background-repeat: no-repeat;
-      background-size: cover;
-     }
+        body {
+          font-family: 'Outfit', sans-serif;
+          margin: 0;
+          background-image: url("assets/img/login.jpg");
+          background-position: center;
+          background-repeat: no-repeat;
+          background-size: contain;
+          background-attachment: fixed;
+      }
+
+      .main-content {
+        padding-top: 70px; /* Ajusta este valor según la altura real de tu navbar */
+      }
+       
     </style>
 
     <style media="screen">
@@ -76,13 +82,24 @@
 
 </head>
 
+<header>
+  <nav class="navbar navbar-expand-md fixed-top text-white" style="background-color: #f7f8fd;">
+    <div class="container-fluid">
+      <a class="navbar-brand text-primary" href="index.html"><h5>Bienvenido al sistema de gestión efr</h5></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
 
+    </div>
+  </nav>
+</header>
 
 
 <body class="text-center">
 
 <?php
 
+session_start();
 error_reporting(0);
 
 
@@ -130,7 +147,7 @@ error_reporting(0);
               })
   </script>
   
-b
+
   <?php
 }else if($r == 5)
 {
@@ -141,11 +158,23 @@ b
                 icon: "error",
                 title: "Oops...",
                 text: "Parece que hubo un error en la contraseña. Vuelve a ingresarla.",
+                footer: '<a href="recuperarclave.php">¿Has olvidado tu contraseña?</a>',
               });
   </script>
   
 
   <?php
+}
+else if($r == 6)
+{
+  $cr = $_SESSION['cr'];
+
+  echo "<script>
+           Swal.fire({
+                       icon: 'info',
+                       text: '" . sprintf("Hola su contraseña ha sido enviada a su correo %s", $cr) . "'
+                    });
+        </script>";
 }
 
 
@@ -154,34 +183,18 @@ b
 ?>
 
 
-  <nav class="navbar navbar-expand-md navbar-danger fixed-top bg-light">
-    <div class="container-fluid">
-      <a class="navbar-brand" href="index.html"><h5>Bienvenido al sistema de gestión efr</h5></a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-
-    </div>
-  </nav>
-
-
-
 
 <main class="form-signin">
   <form method="POST" action="ingreso.php">
 
-        <!--<img class="mb-4" src="assets/img/efr.jpg" alt="" width="300" height="200">  -->
 
             <?php
 
             include("conecta.php");
             include ("csrf.php");
 
-          // echo "Rol: ".$_SESSION['rol'];
             unset($_SESSION['rol']);
-         //echo "Rol1: ".$_SESSION['rol'];
            
-
             ?>
 
             <br>
@@ -208,7 +221,7 @@ b
   </form>
 
 </main>
-  </div>
+
 
 </body>
 
