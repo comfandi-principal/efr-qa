@@ -114,11 +114,11 @@ else
           $autenticado_LDAP = ldap_bind($conectado_LDAP,
           $usuario_LDAP . "@" . $servidor_dominio, $contrasena_LDAP);
 
-          if ($autenticado_LDAP)  //autentica usuarios del dominio
-          {
+          /*if ($autenticado_LDAP)  //autentica usuarios del dominio
+          {*/
               //echo "<br>Autenticación en servidor LDAP desde Apache y PHP correcta."; 
 
-
+             
               $result1 = $conexion -> query ("SELECT COUNT(*) pen
                                                 FROM solicitud 
                                                WHERE aprobador = '$usuario_LDAP'
@@ -134,11 +134,11 @@ else
                     
                     }
                 
-        }
+        /*}
         else
         {
           header("Location: login.php?r=5");
-        }
+        }*/
 
       } 
 

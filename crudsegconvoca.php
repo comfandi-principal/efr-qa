@@ -11,10 +11,6 @@ $resultcg = $conexion ->query("SELECT j.idj idcg,concat(j.descripcion,' - ', j1.
                                 ORDER BY  j.descripcion asc");
 
 
-$resultsic= $conexion -> query("SELECT codigo,nombres FROM colaboradores WHERE cargo = 540 ORDER BY nombres ASC");
-$resultac= $conexion -> query("SELECT cedula,nombres FROM colaboradores WHERE jefe = 35837 ORDER BY nombres ASC");
-
-
 
 ?>
 
@@ -31,42 +27,16 @@ $resultac= $conexion -> query("SELECT cedula,nombres FROM colaboradores WHERE je
         <form class="" action="aprobarconv.php" method="POST">
 
            <input type="hidden" id="codigo" name="codigo">
-           <input type="hidden" name="tipo" value="A">
+           <input type="hidden" name="tipo" value="C">
 
-           <div class="row">
-              <div class="col-sm-12 col-sm-offset-1">
-                  <div class="mb-6">
-                    <label class="form-label">Analista selección</label>
-                    <select class="form-control" name="analista" id="analista" >
-                      <option value="">Seleccione</option>
-                      <?php while($row2 = $resultsic->fetch_assoc()){ ?>
-                      <option value="<?php echo $row2['codigo']; ?>"><?php echo $row2['nombres']; ?></option>
-                      <?php } ?>
-                    </select>
-                  </div>
-              </div>
-           </div>
            <br>
-           <div class="row">
-              <div class="col-sm-12 col-sm-offset-1">
-                  <div class="mb-6">
-                    <label class="form-label">Analista contratación</label>
-                    <select class="form-control" name="analistac" id="analistac" >
-                      <option value="">Seleccione</option>
-                      <?php while($rowac = $resultac->fetch_assoc()){ ?>
-                      <option value="<?php echo $rowac['cedula']; ?>"><?php echo $rowac['nombres']; ?></option>
-                      <?php } ?>
-                    </select>
-                  </div>
-              </div>
-           </div>
-           <br>
+          
            <div class="row">
                 <div class="col-sm-12 col-sm-offset-1">
                     <div class="form-group">
                         <div class="mb-6">
                             <label class="form-label">Observación</label>
-                            <textarea class="form-control  text-uppercase" name="motivo"
+                            <textarea class="form-control" name="motivo"
                                 id="motivo" style="width: 100%" maxlength="200" oninput="actualizarContador();"></textarea>
                                 <p style="font-size: 12px;"><font color="#050eb0">Caracteres restantes: <span id="contador4">200</span></font></p>
 
@@ -110,7 +80,7 @@ $resultac= $conexion -> query("SELECT cedula,nombres FROM colaboradores WHERE je
                     <div class="form-group">
                         <div class="mb-6">
                             <label class="form-label">Observación</label>
-                            <textarea class="form-control  text-uppercase" name="motivo"
+                            <textarea class="form-control" name="motivo"
                                 id="motivo" style="width: 100%" maxlength="200" oninput="actualizarContador();"></textarea>
                                 <p style="font-size: 12px;"><font color="#050eb0">Caracteres restantes: <span id="contador1">200</span></font></p>
 
@@ -218,13 +188,9 @@ $resultac= $conexion -> query("SELECT cedula,nombres FROM colaboradores WHERE je
 
               <div class="col-sm-5 col-sm-offset-1">
                 <div class="form-group">
-                  <label class="form-label">Cargo</label>
-                  <select class="form-control" name="cargo" id="cargo" style="text-transform: capitalize; font-size:75%;" required>
-                      <option value="">Seleccione Cargo</option>    
-                  <?php while($rowcg = $resultcg->fetch_assoc()){ ?>
-                      <option value="<?php echo $rowcg ['idcg']; ?>"><?php echo $rowcg ['cargo']; ?></option>
-                      <?php } ?>
-                  </select>              
+                  <label for="cargo" class="form-label">Cargo</label>
+                  <input type="hidden" name="idcn" id="idcn" class="form-control">
+                  <input type="text" name="cargon" id="cargon" class="form-control" readonly>
                 </div>
               </div>
 
@@ -243,17 +209,27 @@ $resultac= $conexion -> query("SELECT cedula,nombres FROM colaboradores WHERE je
                 </div>
               </div>
 
-              <div class="col-sm-6 col-sm-offset-1">
+              <div class="col-sm-5 col-sm-offset-1">
                 <div class="form-group">
                   <label for="tplaza" class="form-label">Tipo plaza</label>
                   <input type="text" name="tplaza" id="tplaza" class="form-control" required>
                 </div>
               </div>
 
-              <div class="col-sm-6 col-sm-offset-1">
+              <div class="col-sm-5 col-sm-offset-1">
                 <div class="form-group">
                   <label for="motivo" class="form-label">Motivo Traslado</label>
                   <input type="text" name="motivo" id="motivo" class="form-control" required>
+                </div>
+              </div>
+
+              <div class="col-sm-2 col-sm-offset-1">
+                <div class="form-group">
+                  <label  class="form-label">Estado</label>
+                  <select name="estado" id="estado" class="form-control">
+                    <option value="C">Proceso</option>
+                    <option value="R">Rechazar</option>
+                  </select>
                 </div>
               </div>
 
@@ -407,19 +383,30 @@ $resultac= $conexion -> query("SELECT cedula,nombres FROM colaboradores WHERE je
                 </div>
               </div>
 
-              <div class="col-sm-6 col-sm-offset-1">
+              <div class="col-sm-5 col-sm-offset-1">
                 <div class="form-group">
                   <label for="tplaza" class="form-label">Tipo plaza</label>
                   <input type="text" name="tplaza1" id="tplaza1" class="form-control" readonly>
                 </div>
               </div>
 
-              <div class="col-sm-6 col-sm-offset-1">
+              <div class="col-sm-5 col-sm-offset-1">
                 <div class="form-group">
                   <label for="motivo" class="form-label">Motivo Traslado</label>
                   <input type="text" name="motivo1" id="motivo1" class="form-control" readonly>
                 </div>
               </div>
+
+              <div class="col-sm-2 col-sm-offset-1">
+                <div class="form-group">
+                  <label  class="form-label">Estado</label>
+                  <select name="estado" id="estado" class="form-control">
+                    <option value="C">Proceso</option>
+                    <option value="R">Rechazado</option>
+                  </select>
+                </div>
+              </div>
+
            </div>
           
            <br>
@@ -451,7 +438,7 @@ $resultac= $conexion -> query("SELECT cedula,nombres FROM colaboradores WHERE je
              
             <div>
               <button type="button" class="btn  btn-sm btn-secondary" data-bs-dismiss="modal">Cerrar</button>
-
+              <button type="submit" class="btn  btn-sm btn-primary">Guardar</button>
             </div>
 
         </form>
@@ -520,9 +507,17 @@ $resultac= $conexion -> query("SELECT cedula,nombres FROM colaboradores WHERE je
                             <label class="form-label">Link documentación</label>
                             <input type="text" name="link" id="link" class="form-control" style="text-transform: capitalize;" required>
                     </div>
-                </div>            
-           </div>
-
+                </div>  
+            </div> 
+            
+            <div class="row row-cols-sm-12 row-cols-md-5 g-3 shadow-lg p-3 mb-3 bg-white rounded">
+              <div class="form-check" style="white-space: nowrap;">
+                <input class="form-check-input" type="checkbox" value="1" id="calificar" name="calificar">
+                <label class="form-check-label" for="calificar">
+                 Solicitar calificación al colaborador
+                </label>
+              </div>
+            </div>
   
 
            <div class="row row-cols-sm-0 row-cols-md-5 g-3  shadow-lg p-3 mb-3 bg-white rounded">

@@ -1,4 +1,5 @@
-<?php
+<?php 
+
 require_once 'fpdf/fpdf.php';  // Incluye FPDF
 require_once 'fpdi/src/autoload.php'; // Incluye FPDI
 
@@ -26,5 +27,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['files']['tmp_name'][
     exit;
 } else {
     echo "No se han recibido archivos válidos.";
+    exit;
 }
+
+
 ?>
+
+
+
+

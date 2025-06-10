@@ -89,8 +89,19 @@
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
-
     </div>
+
+    <div class="collapse navbar-collapse" id="navbarCollapse">
+            <div class="col-12 d-flex justify-content-end align-items-center">
+            <a class="navbar-brand text-primary" target="_blank" href="https://softlandsql.com/AtgCOMFANDI/www/com.aspsolutions.gwtjforms.GWTJForms/GWTJForms.html?cn=com.atg.form.rhiniatg&war=AtgCOMFANDI">
+            <h5>Descargar documentos Laborales</h5></a>
+              <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+              </button>
+            </div>
+          </div>
+
+
   </nav>
 </header>
 
@@ -129,6 +140,7 @@ error_reporting(0);
                  icon: 'error',
                  title: 'Para iniciar sesión por favor ingresa los siguientes datos',
                  text: 'en usuario: el # de cédula y la contraseña que te asignaron',
+                 footer: '<a href="recuperarclave.php">¿Has olvidado tu contraseña?</a>',
                })
    </script>
    
@@ -149,6 +161,20 @@ error_reporting(0);
   
 
   <?php
+}else if($r == 4)
+{
+  ?>
+
+  <script>
+    Swal.fire({
+                icon: 'info',
+                title: 'Contraseña actualizada correctamente',
+                text: 'ingrese con su usuario y clave nueva ..',
+              })
+  </script>
+  
+
+  <?php
 }else if($r == 5)
 {
   ?>
@@ -158,7 +184,6 @@ error_reporting(0);
                 icon: "error",
                 title: "Oops...",
                 text: "Parece que hubo un error en la contraseña. Vuelve a ingresarla.",
-                footer: '<a href="recuperarclave.php">¿Has olvidado tu contraseña?</a>',
               });
   </script>
   

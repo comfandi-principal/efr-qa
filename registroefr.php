@@ -114,7 +114,6 @@
             $("#beneficio").on('change', function () {
                     $("#beneficio option:selected").each(function () {
                             idb=$(this).val();
-                           
                             $.post("descripcionben.php", { idb: idb }, function(data){
                               Swal.fire({
                                           title: "Somor efr",
@@ -167,6 +166,7 @@
                   document.getElementById('recorrido1').style.display = 'none';
                   document.getElementById('tipov').style.display = 'none';
                   document.getElementById('numcenco').style.display = 'none';
+                  document.getElementById('ldifc').style.display = 'none';
                 }
                 else if (idb == 29 && anti < 36)
                 {
@@ -202,6 +202,8 @@
                   document.getElementById('recorrido1').style.display = 'none';
                   document.getElementById('tipov').style.display = 'none';
                   document.getElementById('numcenco').style.display = 'none';
+                  document.getElementById('ldifc').style.display = 'none';
+                  document.getElementById('convocatoria').removeAttribute('required');
                 }
 
                 else if (idb == 5) { 
@@ -236,6 +238,7 @@
                  document.getElementById('recorrido1').style.display = 'none';
                  document.getElementById('tipov').style.display = 'none';
                  document.getElementById('numcenco').style.display = 'none';
+                 document.getElementById('ldifc').style.display = 'none';
                 }
                 else if (idb == 16) { 
                   document.getElementById('telef').style.display = 'none';
@@ -269,6 +272,7 @@
                   document.getElementById('recorrido1').style.display = 'none';
                   document.getElementById('tipov').style.display = 'none';
                   document.getElementById('numcenco').style.display = 'none';
+                  document.getElementById('ldifc').style.display = 'none';
                   $.post("linea.php", { idb: idb }, function(data){
                      
                     $("#opcionper").html(data);
@@ -307,6 +311,7 @@
                   document.getElementById('recorrido1').style.display = 'none';
                   document.getElementById('tipov').style.display = 'none';
                   document.getElementById('numcenco').style.display = 'none';
+                  document.getElementById('ldifc').style.display = 'none';
              }
                 else if ( idb == 19 ){
                      document.getElementById('dur').style.display = 'block';
@@ -318,18 +323,18 @@
                      document.getElementById('valor').style.display = 'none';
                      document.getElementById('modali').style.display = 'none';
                      document.getElementById('frec').style.display = 'none';
-                     document.getElementById('carga').style.display = 'none';
-                     document.getElementById('limage').style.display = 'none';
-                     document.getElementById('limage1').style.display = 'none';
+                     document.getElementById('carga').style.display = 'block';
+                     document.getElementById('limage').style.display = 'block';
+                     document.getElementById('limage1').style.display = 'block';
                      document.getElementById('hora').style.display = 'none';
                      document.getElementById('flexi').style.display = 'none';
                      document.getElementById('horas').style.display = 'none';
-                     document.getElementById('beneficiario').style.display = 'none';
+                     document.getElementById('beneficiario').style.display = 'block';
                      document.getElementById('docben').style.display = 'none';
                      document.getElementById('edad').style.display = 'none';
                      document.getElementById('escol').style.display = 'none';
-                     document.getElementById('paren').style.display = 'none';
-                     document.getElementById('obs').style.display = 'block'; 
+                     document.getElementById('paren').style.display = 'block';
+                     document.getElementById('obs').style.display = 'none'; 
                      document.getElementById('finish').style.display = 'block'; 
                      document.getElementById('opcionesper').style.display = 'none';
                      document.getElementById('jorn').style.display = 'none';
@@ -340,6 +345,12 @@
                      document.getElementById('recorrido1').style.display = 'none';
                      document.getElementById('tipov').style.display = 'none';
                      document.getElementById('numcenco').style.display = 'none';
+                     document.getElementById('ldif').style.display = 'none';
+                     document.getElementById('link').style.display = 'none';
+                     document.getElementById('ldifc').style.display = 'block';
+                     $.post("linea.php", { idb: idb }, function(data){
+                      $("#parentesco").html(data);
+                       })
                 }
                 else if(idb == 10)
                 {
@@ -368,12 +379,13 @@
                      document.getElementById('opcionesper').style.display = 'none';
                      document.getElementById('jorn').style.display = 'none';
                      document.getElementById('carga1').style.display = 'none';
-                     document.getElementById('ljefe').style.display = 'block';
+                     document.getElementById('ljefe').style.display = 'none';
                      document.getElementById('convoca').style.display = 'none';
                      document.getElementById('recorrido').style.display = 'none';
                      document.getElementById('recorrido1').style.display = 'none';
                      document.getElementById('tipov').style.display = 'none';
                      document.getElementById('numcenco').style.display = 'none';
+                     document.getElementById('ldifc').style.display = 'none';
                      $.post("linea.php", { idb: idb }, function(data){
                      
                                          $("#tipoc").html(data);
@@ -412,6 +424,7 @@
                      document.getElementById('recorrido1').style.display = 'none';
                      document.getElementById('tipov').style.display = 'none';
                      document.getElementById('numcenco').style.display = 'none';
+                     document.getElementById('ldifc').style.display = 'none';
                      $.post("linea.php", { idb: idb }, function(data){
                      
                                          $("#tipoc").html(data);
@@ -449,6 +462,7 @@
                      document.getElementById('recorrido1').style.display = 'none';
                      document.getElementById('tipov').style.display = 'none';
                      document.getElementById('numcenco').style.display = 'none';
+                     document.getElementById('ldifc').style.display = 'none';
                      $("#mod").on('change', function () {
                          $("#mod option:selected").each(function () {
                              md=$(this).val();
@@ -498,6 +512,7 @@
                      document.getElementById('recorrido1').style.display = 'none';
                      document.getElementById('tipov').style.display = 'none';
                      document.getElementById('numcenco').style.display = 'none';
+                     document.getElementById('ldifc').style.display = 'none';
                 }
                 else if (idb == 28 || idb == 29){
                     document.getElementById('dur').style.display = 'none';
@@ -532,6 +547,7 @@
                     document.getElementById('recorrido1').style.display = 'none';
                     document.getElementById('tipov').style.display = 'none';
                     document.getElementById('numcenco').style.display = 'none';
+                    document.getElementById('ldifc').style.display = 'none';
                         $.post("valida.php", { idb: idb,cod: cod }, function(data){  
                               if (data > 0  && idb == 29){
                                  alert("Usted ya ha solicitado este beneficio, no es posible solicitarlo mas de una vez ..")
@@ -550,7 +566,7 @@
                 else if ( idb == 20 || idb == 22){
                      document.getElementById('dur').style.display = 'block';
                      document.getElementById('fec').style.display = 'block';
-                     document.getElementById('fecf').style.display = 'block';                     
+                     document.getElementById('fecf').style.display = 'none';                    
                      document.getElementById('telef').style.display = 'none';
                      document.getElementById('tiem').style.display = 'none';
                      document.getElementById('lineacd').style.display = 'none';
@@ -581,6 +597,7 @@
                      document.getElementById('recorrido1').style.display = 'none';
                      document.getElementById('tipov').style.display = 'none';
                      document.getElementById('numcenco').style.display = 'none';
+                     document.getElementById('ldifc').style.display = 'none';
                 }
                 else if (idb == 21){
                      document.getElementById('dur').style.display = 'none';
@@ -614,6 +631,7 @@
                      document.getElementById('recorrido1').style.display = 'none';
                      document.getElementById('tipov').style.display = 'none';
                      document.getElementById('numcenco').style.display = 'none';
+                     document.getElementById('ldifc').style.display = 'none';
                 }
                 else if (idb == 12){
                   document.getElementById('telef').style.display = 'none';
@@ -647,6 +665,7 @@
                   document.getElementById('recorrido1').style.display = 'none';
                   document.getElementById('tipov').style.display = 'none';
                   document.getElementById('numcenco').style.display = 'none';
+                  document.getElementById('ldifc').style.display = 'none';
                 }
                 else if (idb == 27){
                   document.getElementById('telef').style.display = 'none';
@@ -680,6 +699,7 @@
                   document.getElementById('recorrido1').style.display = 'none';
                   document.getElementById('tipov').style.display = 'none';
                   document.getElementById('numcenco').style.display = 'none';
+                  document.getElementById('ldifc').style.display = 'none';
                 }
                 else if(idb == 11)
                 {
@@ -716,6 +736,7 @@
                        document.getElementById('recorrido1').style.display = 'none';
                        document.getElementById('tipov').style.display = 'none';
                        document.getElementById('numcenco').style.display = 'none';
+                       document.getElementById('ldifc').style.display = 'none';
                 }
                 else if(idb == 30 || idb == 32)
                 {
@@ -752,6 +773,7 @@
                        document.getElementById('recorrido1').style.display = 'none';
                        document.getElementById('tipov').style.display = 'none';
                        document.getElementById('numcenco').style.display = 'none';
+                       document.getElementById('ldifc').style.display = 'none';
                        
                        $.post("linea.php", { idb: idb }, function(data){
                                            $("#escolaridad").html(data);
@@ -821,8 +843,9 @@
                        document.getElementById('recorrido1').style.display = 'none';
                        document.getElementById('tipov').style.display = 'none';
                        document.getElementById('numcenco').style.display = 'none';
+                       document.getElementById('ldifc').style.display = 'none';
                        $.post("linea.php", { idb: idb }, function(data){
-                                           $("#escolaridad").html(data);
+                                           $("#parentesco").html(data);
                      })
                 } else if(idb == 33)
                   {
@@ -858,15 +881,18 @@
                          document.getElementById('ljefe').style.display = 'block';
                          document.getElementById('jefe').style.display = 'block';
                          document.getElementById('convoca').style.display = 'block';
+                         document.getElementById('convocatoria').setAttribute('required', 'required');
                          document.getElementById('recorrido').style.display = 'none';
                          document.getElementById('recorrido1').style.display = 'none';
                          document.getElementById('tipov').style.display = 'none';
                          document.getElementById('numcenco').style.display = 'none';
+                         document.getElementById('ldifc').style.display = 'none';
                          $.post("linea.php", { idb: idb }, function(data){
                           $("#convocatoria").html(data);
          
                             $("#convocatoria").on('change', function () {
                               $("#convocatoria option:selected").each(function () {
+
                                 det=$(this).val();
                                 $.post("detconvoca.php", { det: det }, function(data){
 
@@ -923,6 +949,7 @@
                          document.getElementById('recorrido1').style.display = 'block';
                          document.getElementById('tipov').style.display = 'block';
                          document.getElementById('numcenco').style.display = 'block';
+                         document.getElementById('ldifc').style.display = 'none';
                          $("#busruta").on('change blur', function() {
                             var origen = $("#busruta").val();
                             $.post("recorridos.php", { origen: origen }, function(data) {
@@ -964,6 +991,7 @@
                   document.getElementById('recorrido1').style.display = 'none';
                   document.getElementById('tipov').style.display = 'none';
                   document.getElementById('numcenco').style.display = 'none';
+                  document.getElementById('ldifc').style.display = 'none';
                 }
                             });
                     });
@@ -993,7 +1021,7 @@
                     resolve(false); // La solicitud no es válida
 
                   }
-                  else if ((data > 0 && data < 2628006) && valesc == 20) {
+                  else if ((data > 0 && data < 262800) && valesc == 20) {
                     alert("Este beneficio se puede solicitar una sola vez semestral por cada beneficiario...");
                     $("#finish").hide();
                     resolve(false); // La solicitud no es válida
@@ -1014,239 +1042,168 @@
         //#################### VALIDA ANTES DE GUARDAR #######################//
 
         function enviado() {
-          var valcod = $("#codigo").val();
-          var valben = $("#beneficio").val();
-          var valdur = $("#duracion").val();
-          var valtel = $('#telefono').val().trim();
-          var valima = $("#imagen").val();
-          var valdoc = $("#numdocben").val();
-          var valnom = $("#nombreben").val();
-          var valedad = $("#edadben").val();
-          var docben = $("#numdocben").val();
-          var docjur = $("#docjura").val();
-          
-          var solicitudCompleta = false;
-      
-          var cuenta = 0;
-      
-          $.ajax({
-              type: "POST",
-              url: "permiso.php",
-              data: { idb: idb, cd: valcod },
-              async: false,  // Esto convierte la solicitud en síncrona
-              success: function(data) {
-                  var valact = data;
 
-      
-              switch(valben){
+        $("#finish").prop("disabled", true);
+        $("#finish").text("Enviando...");
 
-                case '5':
-                    if (valtel === "") {
-                    alert("El número de celular es obligatorio, por favor ingréselo.");
-                    solicitudCompleta = false;  // Opcional: Puedes usar esto si tienes más validaciones
-                    break;
-                    }
-                    
-                                    
-                case '11':
-                 
-                  if (valdur > 6) {
-                      alert("Este beneficio solo permite solicitar máximo 6 horas mensuales, por favor rectifique...");
-                      solicitudCompleta = false;
-                      break;
-                  } else if ((parseInt(valact) + parseInt(valdur)) > 6) {
-                      alert("El permiso que está solicitando supera la cantidad de horas por mes. Hasta la fecha ha solicitado " + valact + " horas.");
-                      solicitudCompleta = false;
-                      break;
-                  } 
-                  else {
-                    cuenta++;
-                    break;
-                  }
-      
-                case '20':
-                 
-                  if (valima == '') {
-                     alert("El campo soporte es requerido, por favor ingréselo.");
-                     solicitudCompleta = false;
-                     break;
-                  }
-                  else {
-                   cuenta++;
-                   break;
-                  }
-      
-                case '22':
-      
-                  if (valima == '') {
-                     alert("El campo soporte es requerido, por favor ingréselo.");
-                     solicitudCompleta = false;
-                     break;
-                  }
-                  else {
-                   cuenta++;
-                   break;
-                  }
-      
-       
-                  case '24':
-                 
-                 if (valima == '') {
-                    alert("El campo soporte es requerido, por favor ingréselo.");
-                    solicitudCompleta = false;
-                    break;
-                 }
-                 else {
-                  cuenta++;
-                  break;
-                 }
-      
-                case '28':
-                
-                  if (valtel == '' || valima == '') {
-                      alert("Los campos teléfono y soporte son requeridos, por favor ingréselos.");
-                      return false;
-                      solicitudCompleta = false;
-                      break;
-                  }
-                  else {
-                    cuenta++;
-                    break;
-                  }
-                
-                case '29':
-                 
-                  if (valtel == '' || valima == '') {
-                      alert("Los campos teléfono y soporte son requeridos, por favor ingréselos.");
-                      solicitudCompleta = false;
-                      break;
-                  }
-                  else {
-                    cuenta++;
-                    break;
-                  }
-      
-                case '30':
-                        
-                    var hoy = new Date();
-                    var fechan = new Date(valedad);
-                    var diferencia = hoy.getTime() - fechan.getTime();
-                    var edad = Math.abs(diferencia / (1000 * 3600 * 24 * 30 * 12));
+        var valcod = $("#codigo").val();
+        var valben = $("#beneficio").val();
+        var valdur = $("#duracion").val();
+        var valtel = $('#telefono').val().trim();
+        var valima = $("#imagen").val();
+        var valdoc = $("#numdocben").val();
+        var valnom = $("#nombreben").val();
+        var valedad = $("#edadben").val();
+        var docben = $("#numdocben").val();
+        var docjur = $("#docjura").val();
+        var conv = $("#convocatoria").val();
 
-                    
-                    if (edad >= 3 && edad < 24 ){
-                      if (esc != 20)
-                      {
-                          if (valdoc == '' || valnom == '' || valedad == '' || valima == '') {
-                              alert("Los campos documento, nombres, fecha de nacimiento y soportes son requeridos, por favor ingréselos.");
-                              solicitudCompleta = false;
-                              break;
-                          }
-                          else {
-                            cuenta++;
-                            break;
-                          }
+        var solicitudCompleta = true;
+        var resultadoFinal = false;
 
-                      }  
-                      else if (esc == 20 && jd == 2){
+        $.ajax({
+            type: "POST",
+            url: "permiso.php",
+            data: { idb: idb, cd: valcod },
+            async: false,
+            success: function(data) {
+                var valact = data;
 
-                        if (valdoc == '' || valnom == '' || valedad == '' || valima == '' || docjur == '') {
-                              alert("Los campos documento, nombres, fecha de nacimiento y soportes son requeridos, por favor ingréselos.");
-                              solicitudCompleta = false;
-                              break;
-                        }
-                        else {
-                          cuenta++;
-                          break;
-                        }
-                      } 
-                      else if (esc == 20 && jd != 2)
-                      {
-                          if (valdoc == '' || valnom == '' || valedad == '' || valima == '') {
-                            alert("Los campos documento, nombres, fecha de nacimiento y soportes son requeridos, por favor ingréselos.");
+                switch (valben) {
+                    case '5':
+                        if (valtel === "") {
+                            alert("El número de celular es obligatorio, por favor ingréselo.");
                             solicitudCompleta = false;
-                            break;
-                          }
-                          else {
-                            cuenta++;
-                            break;
-                           }
+                            return;
+                        }
+                        break;
 
-                      }
-                      else {
-                           cuenta++;
-                           break;
-                          }
-                    }  
-                    else {
-                      alert("La Edad del beneficiario no está en el rango autorizado para el beneficio, que es desde los 3 años hasta los 23 años cumplidos.")
-                      solicitudCompleta = false;
-                      break;
-                    }
-                  
-                  case '31':
-                 
-                 if (valnom == '' || valima == '') {
-                     alert("Los campos nombres y soportes son requeridos, por favor ingréselos.");
-                     return false;
-                     solicitudCompleta = false;
-                     break;
-                 }
-                 else {
-                   cuenta++;
-                   break;
-                 }
-      
-                 case '32':
-                 
-                 if (valdoc == '' || valnom == '' || valedad == '' || valima == '') {
-                     alert("Los campos documento, nombres, fecha de nacimiento y soportes son requeridos, por favor ingréselos.");
-                     solicitudCompleta = false;
-                     break;
-                 }
-                 
-                 else {
-      
+                    case '11':
+                        if (valdur > 6) {
+                            alert("Este beneficio solo permite solicitar máximo 6 horas mensuales, por favor rectifique...");
+                            solicitudCompleta = false;
+                            return;
+                        } else if ((parseInt(valact) + parseInt(valdur)) > 6) {
+                            alert("El permiso que está solicitando supera la cantidad de horas por mes. Hasta la fecha ha solicitado " + valact + " horas.");
+                            solicitudCompleta = false;
+                            return;
+                        }
+                        break;
+
+                    case '20':
+                    case '22':
+                    case '24':
+                        if (valima === '') {
+                            alert("El campo soporte es requerido, por favor ingréselo.");
+                            solicitudCompleta = false;
+                            return;
+                        }
+                        break;
+
+                    case '28':
+                    case '29':
+                        if (valtel === '' || valima === '') {
+                            alert("Los campos teléfono y soporte son requeridos, por favor ingréselos.");
+                            solicitudCompleta = false;
+                            return;
+                        }
+                        break;
+
+                    case '30':
                         var hoy = new Date();
                         var fechan = new Date(valedad);
                         var diferencia = hoy.getTime() - fechan.getTime();
                         var edad = Math.abs(diferencia / (1000 * 3600 * 24 * 30 * 12));
-      
-                        if (edad >= 3 && edad <31 ){
-                            cuenta++;
-                            break;
-                        }
-                        else {
-                          alert("La Edad del beneficiario no está en el rango autorizado para el beneficio, que es desde los 3 años hasta los 30 años cumplidos.")
-                          solicitudCompleta = false;
-                          break;
-                        }
-                 }
-                default:
-                cuenta++;
-                if (solicitudCompleta) {
-                // Enviar el formulario si la validación es exitosa
-                alert("Formulario válido, enviando...");
-                $("#miFormulario").submit(); // Envía el formulario
-            }
-                 break;
-              }
-              }
-          });
-      
-          var cuenta=0;
-          if (cuenta == 0)
-            {
-              cuenta++;
-              return true;
-            }
-          else
-              {
-                alert("La solictud esta en proceso, por favor espere un momento ...");
-                return false;
-              }
 
-      }
+                        if (edad >= 3 && edad < 24) {
+                            if (esc != 20) {
+                                if (valdoc === '' || valnom === '' || valedad === '' || valima === '') {
+                                    alert("Los campos documento, nombres, fecha de nacimiento y soportes son requeridos, por favor ingréselos.");
+                                    solicitudCompleta = false;
+                                    return;
+                                }
+                            } else if (esc == 20 && jd == 2) {
+                                if (valdoc === '' || valnom === '' || valedad === '' || valima === '' || docjur === '') {
+                                    alert("Los campos documento, nombres, fecha de nacimiento y soportes son requeridos, por favor ingréselos.");
+                                    solicitudCompleta = false;
+                                    return;
+                                }
+                            } else {
+                                if (valdoc === '' || valnom === '' || valedad === '' || valima === '') {
+                                    alert("Los campos documento, nombres, fecha de nacimiento y soportes son requeridos, por favor ingréselos.");
+                                    solicitudCompleta = false;
+                                    return;
+                                }
+                            }
+                        } else {
+                            alert("La Edad del beneficiario no está en el rango autorizado para el beneficio, que es desde los 3 años hasta los 23 años cumplidos.");
+                            solicitudCompleta = false;
+                            return;
+                        }
+                        break;
+
+                    case '31':
+                        if (valnom === '' || valima === '') {
+                            alert("Los campos nombres y soportes son requeridos, por favor ingréselos.");
+                            solicitudCompleta = false;
+                            return;
+                        }
+                        break;
+
+                    case '32':
+                        if (valdoc === '' || valnom === '' || valedad === '' || valima === '') {
+                            alert("Los campos documento, nombres, fecha de nacimiento y soportes son requeridos, por favor ingréselos.");
+                            solicitudCompleta = false;
+                            return;
+                        } else {
+                            var hoy = new Date();
+                            var fechan = new Date(valedad);
+                            var diferencia = hoy.getTime() - fechan.getTime();
+                            var edad = Math.abs(diferencia / (1000 * 3600 * 24 * 30 * 12));
+
+                            if (!(edad >= 3 && edad < 31)) {
+                                alert("La Edad del beneficiario no está en el rango autorizado para el beneficio, que es desde los 3 años hasta los 30 años cumplidos.");
+                                solicitudCompleta = false;
+                                return;
+                            }
+                        }
+                        break;
+
+                    case '33':
+                        if (conv === '0' || valima === '') {
+                            alert("Debe seleccionar la convocatoria y adjuntar el soporte...");
+                            solicitudCompleta = false;
+                            return;
+                        }
+                        break;
+
+                    default:
+                        break;
+                }
+
+                if (solicitudCompleta) {
+                    resultadoFinal = true;
+                } else {
+                    // Si no es válido, re-habilito el botón para que se pueda corregir el formulario
+                    $("#finish").prop("disabled", false);
+                    $("#finish").text("Guardar");
+                    resultadoFinal = false;
+                }
+            },
+            error: function() {
+                alert("Error consultando permisos. Intente nuevamente.");
+                $("#finish").prop("disabled", false);
+                $("#finish").text("Guardar");
+                resultadoFinal = false;
+            }
+        });
+
+        return resultadoFinal;
+        }
+
+       
+
+        //############################# FIN FUNCION #########################// 
 
       $(document).ready(function(){
         $("#imagen").on('change', function () {
@@ -1303,16 +1260,21 @@
             $("#duracion").on('change', function () {
               var dur = $("#duracion").val();
               var fi = $("#fecha").val();
-             var valben = $("#beneficio").val();
+              var valben = $("#beneficio").val();
 
-              if (valben == 19 || valben == 7){
+              if (valben == 20 && dur > 4)
+            {
+              alert("Este beneficio contempla un máximo de 4 días de permiso. Le agradecemos que revise su solicitud ");
+              document.getElementById("duracion").value = 4;
+            }
+            else if (valben == 19 || valben == 7){
                  document.getElementById('fecf').style.display = 'block'; 
                  $.post("diascal.php", { fecha: fi , v : dur}, function(data){
                   $("#fechaf").html(data);
                   });
                    
               }
-              else if (valben == 6){
+              else if (valben == 6 || valben == 18 || valben == 20 || valben == 22){
                 document.getElementById('fecf').style.display = 'block'; 
                 $.post("habiles.php", { fecha: fi , v : dur}, function(data){
                     $("#fechaf").html(data);
@@ -1625,6 +1587,7 @@
                                   <div class="col-sm-5" id="beneficiario" style="display: none">
 																			<div class="form-group" >
 																				<label id='lesc' style="display: none">Nombres beneficiario</label>
+                                        <label id='ldifc' style="display: none">Nombre del familiar</label>
                                         <label id='ldif' style="display: none">Nombre del familiar fallecido</label>
 																				<input type="text" name="nombreben" id="nombreben" class="form-control form-control-sm form-range">
 																			</div>
@@ -1642,10 +1605,6 @@
 																			<div class="form-group" >
 																				<label>Parentesco</label>
                                         <select name="parentesco" id="parentesco" class="form-control">
-                                        <?php while($row6 = $result6->fetch_assoc()){ ?>
-                                        <option value="<?php echo $row6['idcb']; ?>"><?php echo $row6['detalle']; ?></option>
-                                      <?php } ?>
- 
                                         </select>
 																			</div>
 																	</div>
@@ -1700,10 +1659,9 @@
 
                                   <div class="col-sm-8" id="carga" style="display: none">
 																			<div class="form-group" >
-                                      <a href="assets/Inscripcion.pdf" download="Inscripcion.pdf" id="link"><font color="#050eb0">Descargar formato de Inscripción</font></a>
-                                      <label id='limage1' style="display: none">Subir formato <font color="#050eb0"><a href="subirpdf.php" target="_blank" >Cargar un solo archivo en pdf, con todos los soportes</a></font></label>
-                                      <a href="assets/img/Unirpdf.mp4"  id="link" target="_blank"><font color="#050eb0">Ver video tutorial</font></a>
-                                      <label id='limage' style="display: none">Subir evidencia <font color="#050eb0">(Cargar un solo archivo en pdf, con todos los soportes)</font></label>
+                                      <a href="assets/Inscripcion.docx" download="Inscripcion.docx" id="link"><font color="#050eb0">1. Descargar formato de Inscripción</font></a>
+                                      <label id='limage1' style="display: none"><font color="#050eb0"><a href="subirpdf.php" target="_blank" ><font color="#050eb0">2. Unir soportes en un solo PDF</font></a></label>
+                                      <label id='limage' style="display: none">Subir evidencia (Cargar un solo archivo en pdf, con todos los soportes)</label>
                                        <a href="assets/Inscripcion.pdf" download="Inscripcion.pdf" id="link1"><font color="#050eb0">Descargar declaracion juramentada</font></a>
 																				<input type="file" name="imagen" id="imagen" class="form-control form-control-sm"  multiple>
 																			</div>

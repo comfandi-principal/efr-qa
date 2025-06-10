@@ -5,7 +5,7 @@ include("conecta.php");
 $opcion = $_POST["codigo"];
 
 
-$result1 = $conexion ->query("SELECT idcb,b.beneficio,c.detalle,c.descripcion,c.estado
+$result1 = $conexion ->query("SELECT idcb,b.beneficio,c.detalle,c.descripcion,c.estado,c.fecha,analista,analistac
                                 FROM combos c
                                 LEFT JOIN beneficios b ON c.idb = b.idb
                                WHERE c.idcb = $opcion");

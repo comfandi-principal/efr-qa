@@ -26,10 +26,10 @@ session_start();
     $result = $conexion ->query("SELECT ids,s.codigo,c.cedula,c.nombres,c.direccion,j.descripcion ndireccion,c.gerencia,j1.descripcion ngerencia,c.jefatura,j2.descripcion njefatura,c.coordinacion,j3.descripcion ncoordinacion,c.cargo,j4.descripcion ncargo,b.beneficio grupo,
                                               b1.beneficio,s.fecha,'' AS duracion, 
                                               CASE when s.beneficio = '16' then concat(cb2.detalle,' - ',substring(s.observacion,5,length(s.observacion)))
-																						      else REPLACE(REPLACE(observacion, '\n', ''), '\r', '') end as OBSERVACION,fechasolicitud,
-                                              c1.nombres autoriza,fechaaprob,cb.detalle frecuencia,s.estado,calificacion,REPLACE(REPLACE(observacion1, '\n', ''), '\r', '') AS OBSERVACION1,
-                                              REPLACE(REPLACE(observacion2, '\n', ''), '\r', '') AS OBSERVACION2,s.docben,s.beneficiario,cb1.detalle,s.duracion AS edad,cd.descripcion AS nciudad,
-                                              montura,lentes
+																						      else limpia(observacion) end as OBSERVACION,fechasolicitud,
+                                              c2.nombres lider,c1.nombres autoriza,fechaaprob,cb.detalle frecuencia,s.estado,calificacion,limpia(observacion1) AS OBSERVACION1,
+                                              limpia(observacion2) AS OBSERVACION2,s.docben,s.beneficiario,cb1.detalle,s.duracion AS edad,cd.descripcion AS nciudad,
+                                              montura,lentes,c.ubicacion
                                          FROM solicitud s
                                         INNER JOIN beneficios b ON s.grupo = b.idb
                                         INNER JOIN beneficios b1 ON s.beneficio = b1.idb
@@ -41,6 +41,7 @@ session_start();
                                          LEFT JOIN jeranquia j3 ON c.coordinacion = j3.idj
                                          LEFT JOIN jeranquia j4 ON c.cargo = j4.idj
                                          LEFT JOIN colaboradores c1 ON s.autoriza = c1.codigo
+                                         LEFT JOIN colaboradores c2 ON s.aprobador = c2.cedula
                                          LEFT JOIN combos cb ON s.frecuencia = cb.idcb
                                          LEFT JOIN combos cb1 ON s.escolaridad = cb1.idcb
                                          LEFT JOIN combos cb2 ON s.observacion = cb2.idcb and s.beneficio = cb2.idb
@@ -51,14 +52,15 @@ session_start();
   }
   else {
 
-       $result = $conexion ->query("SELECT ids,s.codigo,c.cedula,c.nombres,c.direccion,j.descripcion ndireccion,c.gerencia,j1.descripcion ngerencia,c.jefatura,j2.descripcion njefatura,c.coordinacion,j3.descripcion ncoordinacion,c.cargo,j4.descripcion ncargo,b.beneficio grupo,
-                                              b1.beneficio,s.fecha,
+       $result = $conexion ->query("SELECT ids,s.codigo,c.cedula,c.nombres,c.direccion,j.descripcion ndireccion,c.gerencia,j1.descripcion ngerencia,c.jefatura,
+                                           j2.descripcion njefatura,c.coordinacion,j3.descripcion ncoordinacion,c.cargo,j4.descripcion ncargo,b.beneficio grupo,
+                                           b1.beneficio,s.fecha,
                                               CASE WHEN s.beneficio in (28,29,30,31,32) THEN '' ELSE concat(duracion,' ',unidadmedida) END AS duracion,
                                               CASE when s.beneficio = '16' then concat(cb2.detalle,' - ',substring(s.observacion,5,length(s.observacion)))
-																						       else REPLACE(REPLACE(observacion, '\n', ''), '\r', '') end as observacion,fechasolicitud,
-                                              c1.nombres autoriza,fechaaprob,cb.detalle frecuencia,s.estado,calificacion,REPLACE(REPLACE(observacion1, '\n', ''), '\r', '') AS OBSERVACION1,
-                                              REPLACE(REPLACE(observacion2, '\n', ''), '\r', '') AS OBSERVACION2,s.docben,s.beneficiario,cb1.detalle,
-                                              CASE WHEN s.beneficio in (28,29,30,31,32) THEN s.duracion ELSE '' END AS edad,cd.descripcion AS nciudad,montura,lentes
+																						       else limpia(observacion) end as observacion,fechasolicitud,
+                                              c2.nombres lider,c1.nombres autoriza,fechaaprob,cb.detalle frecuencia,s.estado,calificacion,limpia(observacion1) AS OBSERVACION1,
+                                              limpia(observacion2) AS OBSERVACION2,s.docben,s.beneficiario,cb1.detalle,
+                                              CASE WHEN s.beneficio in (28,29,30,31,32) THEN s.duracion ELSE '' END AS edad,cd.descripcion AS nciudad,montura,lentes,c.ubicacion
                                          FROM solicitud s
                                         INNER JOIN beneficios b ON s.grupo = b.idb
                                         INNER JOIN beneficios b1 ON s.beneficio = b1.idb
@@ -70,6 +72,7 @@ session_start();
                                          LEFT JOIN jeranquia j3 ON c.coordinacion = j3.idj
                                          LEFT JOIN jeranquia j4 ON c.cargo = j4.idj
                                          LEFT JOIN colaboradores c1 ON s.autoriza = c1.codigo
+                                         LEFT JOIN colaboradores c2 ON s.aprobador = c2.cedula
                                          LEFT JOIN combos cb ON s.frecuencia = cb.idcb
                                          LEFT JOIN combos cb1 ON s.escolaridad = cb1.idcb
                                          LEFT JOIN combos cb2 ON s.observacion = cb2.idcb and s.beneficio = cb2.idb
@@ -87,7 +90,7 @@ session_start();
 
           $filename = "reportes/beneficios.csv"; //le doy un nombre al archivo
           file_put_contents($filename, ""); //creamos el archivo
-          $cab = "IDS;CODIGO;CEDULA;NOMBRES;DIRECCION;NDIRECCION;GERENCIA;NGERENCIA;JEFATURA;NJEFATURA;COORDINACION;NCOORDINACION;CARGO;NCARGO;GRUPO;BENEFICIO;FECHA;DURACION;OBSERVACION;FECHASOLICITUD;AUTORIZO;FECHAAPROBACION;FRECUENCIA;ESTADO;CALIFICACION;OBSERVACION1;OBSERVACION2;DOCBENEFICIARIO;BENEFICIARIO;ESCOLARIDAD;EDAD;CIUDAD;MONTURA;LENTES";
+          $cab = "IDS;CODIGO;CEDULA;NOMBRES;DIRECCION;NDIRECCION;GERENCIA;NGERENCIA;JEFATURA;NJEFATURA;COORDINACION;NCOORDINACION;CARGO;NCARGO;GRUPO;BENEFICIO;FECHA;DURACION;OBSERVACION;FECHASOLICITUD;LIDER;AUTORIZO;FECHAAPROBACION;FRECUENCIA;ESTADO;CALIFICACION;OBSERVACION1;OBSERVACION2;DOCBENEFICIARIO;BENEFICIARIO;ESCOLARIDAD;EDAD;CIUDAD;MONTURA;LENTES;UBICACION";
           file_put_contents($filename,$cab, FILE_APPEND);
           file_put_contents($filename, PHP_EOL, FILE_APPEND); //agrego un salto de linea
           for($i = 0; $i < count($arreglo); $i++)

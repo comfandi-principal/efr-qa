@@ -3,7 +3,7 @@
 
     include ('conecta.php');
     include('csrf.php');
-    error_reporting(0);
+    //error_reporting(0);
     //session_start();
 
     $cliente = $_SESSION['cli'];
@@ -24,7 +24,7 @@
     $lentes =  mysqli_real_escape_string($conexion,(strip_tags($_POST["lentes"],ENT_QUOTES)));
     $ban = 0;
 
-    $result3 = $conexion -> query ("SELECT b.beneficio grupo,s.beneficio codb,b1.beneficio,c.nombres,c.cedula,s.estado,c.correo                                         
+    $result3 = $conexion -> query ("SELECT b.beneficio grupo,s.beneficio codb,b1.beneficio,c.nombres,c.cedula,s.estado,c.correo                                      
                                       FROM solicitud s
                                      INNER JOIN colaboradores c ON s.codigo = c.codigo
                                      INNER JOIN beneficios b ON s.grupo = b.idb
@@ -33,7 +33,8 @@
 
     $row3 = $result3->fetch_assoc();
 
-    $grupo =  $row3['grupo'];
+    echo "grupo: ".$grupo =  $row3['grupo'];
+    echo "<br>";
     $beneficio = $row3['beneficio'];
     $codb = $row3['codb'];
     $ncliente = $row3['nombres'];
@@ -48,19 +49,60 @@
       {
         $tipo = 'T';
       }
-      if (!$result = $conexion->query("UPDATE solicitud set estado = '$tipo', 
-                                                          autoriza = '$cod',
-                                                      observacion1 = '$motivo',
-                                                        fechaaprob = now()                                                          
-                                                         WHERE ids = '$ids'"))
-      {
-      echo ('error: (' . $conexion->errno . ') ' . $conexion->error);
+  
 
-      }
-      else{
-        header("Location: seguimiento.php");
-      }
+      $result = $conexion->query("UPDATE solicitud SET estado = '$tipo', 
+                                        autoriza = '$cod',
+                                        observacion1 = '$motivo',
+                                        fechaaprob = now()                                                          
+                                  WHERE ids = '$ids'");
+
+      $sqlaux = $conexion -> query ("SELECT CONCAT(cedula,'@comfandi.com.co') AS correoaux, nombres
+                                           FROM colaboradores 
+                                          WHERE menu = 6");
+
+       
+        $rowaux = $sqlaux -> fetch_assoc();
+        $correaux = $rowaux['correoaux'];
+        $nomaux = $rowaux['nombres'];
+
+          //// Envio de notificacion a Auxiliar de convocatorias
+
+          $mail = new PHPMailer(true);
+
+          try {
+              //Server settings
+              $mail->SMTPDebug = 0;                      //Enable verbose debug output
+              $mail->CharSet = 'UTF-8';
+              $mail->isSMTP();                                            //Send using SMTP
+              $mail->Host       = '10.5.100.18';                     //Set the SMTP server to send through
+              $mail->SMTPAuth   = false;                                   //Enable SMTP authentication
+              $mail->setFrom('gestionefr@comfandi.com.co', 'Somos efr');
+              $mail->addAddress($correaux);
+              //Content
+              $mail->isHTML(true);                                  //Set email format to HTML
+              $mail->Subject = 'Inscripcion convocatoria';
+              $mail->addEmbeddedImage('assets/img/firma.jpg','firma');
+              $mail->Body = ' <p>Estimado(a) '.$nomaux.',</p> 
+                              <p>Ha recibido una solicitud para aprobación del beneficio efr del colaborador (a) <span style="text-transform:capitalize;"><strong>'.$ncliente.'.</strong></span>
+                                Por favor ingrese dando clic a la url <a href=https://gestionefr.comfandi.com.co/>Somos efr</a>, para aprobar o rechazar la solicitud.</p>
+                              <p><strong><em>Gracias por gestionar las medidas efr que contribuyen a la armonía de todos.</em></strong></p>
+                              <p>No responda a este correo, esta cuenta es una notificación automática.</p>
+                              <br><br>
+                              <img src=cid:firma><br><br>';
+              
+              $mail->send();
+              header("Location: seguimiento.php");
+              } catch (Exception $e) {
+                  echo "Error enviando el correo de notificación: {$mail->ErrorInfo}";
+              }
+             header("Location: seguimiento.php");
+
+
     }
+          /// Fin envio de notificación a auxiliar de convocatorias
+
+  
     else
     {
 
@@ -216,9 +258,9 @@
 
                     }
 
-                    header("Location: seguimiento.php");
+                   header("Location: seguimiento.php");
                   }
-                header("Location: seguimiento.php");
+               header("Location: seguimiento.php");
         }
 
         elseif ($estado == 'T')

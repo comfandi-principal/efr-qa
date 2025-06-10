@@ -4,7 +4,7 @@
  error_reporting(0);
  include("conecta.php");
 
- $result = $conexion -> query ("SELECT s.aprobador,c.nombres
+ $result = $conexion -> query ("SELECT s.aprobador,c.nombres,c.cedula,c.correo,c.tipo
                                   FROM solicitud s
                                  INNER JOIN colaboradores c ON s.codigo = c.codigo
                                  WHERE s.estado IN ('P')
@@ -28,6 +28,14 @@ while($row = $result->fetch_assoc()){
 
     $aprob =$row['aprobador']."@comfandi.com.co";
     $nombre = $row['nombres'];
+    
+    if($row['tipo'] == 0)
+    {
+        $colab = $row['correo'];
+    }
+    else {
+        $colab = $row['cedula']."@comfandi.com.co";
+    }
 
 
     $mail = new PHPMailer(true);
@@ -48,6 +56,7 @@ while($row = $result->fetch_assoc()){
         //Recipients
         $mail->setFrom('gestionefr@comfandi.com.co', 'Somos efr');
         $mail->addAddress($aprob);     //Add a recipient
+        $mail->addCC($colab);
         //$mail->addAddress('ellen@example.com');               //Name is optional
         //$mail->addReplyTo('info@example.com', 'Information');
         //$mail->addCC('cc@example.com');

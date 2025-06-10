@@ -1,10 +1,17 @@
 <?php
 
 
-    include ('conecta.php');
-    include('csrf.php');
-    //error_reporting(0);
-    //session_start();
+date_default_timezone_set('America/Bogota'); 
+include ('conecta.php');
+include('csrf.php');
+//error_reporting(0);
+//session_start();
+
+$cliente = $_SESSION['cli'];
+$cod = $_SESSION['cod'];
+$p = $_SESSION['p'];
+
+$fechact = date('Y-m-d H:i:s'); 
 
 
     use PHPMailer\PHPMailer\PHPMailer;
@@ -25,10 +32,13 @@
     $ncargon =  mysqli_real_escape_string($conexion,(strip_tags($_POST["ncargon"],ENT_QUOTES)));
     $link =  mysqli_real_escape_string($conexion,(strip_tags($_POST["link"],ENT_QUOTES)));
     $ac =  mysqli_real_escape_string($conexion,(strip_tags($_POST["ac"],ENT_QUOTES)));
+    $calificar =  mysqli_real_escape_string($conexion,(strip_tags($_POST["calificar"],ENT_QUOTES)));
     
 
     $sql = "UPDATE convocatorias SET resfinal = '$resfinal',link = '$link' WHERE ids = '$ids'";
     $sql1 = "UPDATE solicitud SET estado = '$resultado' WHERE ids = '$ids'";
+    $result1 = $conexion -> query("CALL GHINSAU($ids,'$resultado',$cod,'$fechact')"); 
+
     
     if (!$result3 = $conexion -> query ($sql))
     {
@@ -58,9 +68,23 @@
 
     }
     elseif ($resultado == 'R'){
-
-      
-           $correo = '<img src="assets/img/encabezamail.png" alt="Encabezado" style="width: 100%; max-width: 600px; margin-bottom: 20px;">
+        
+      if ($calificar == 1) {
+        $correo = '<img src="assets/img/encabezamail.png" alt="Encabezado" style="width: 100%; max-width: 600px; margin-bottom: 20px;">
+                        <br>
+                        <p>¡Hola, <span style="text-transform:capitalize;"><strong>'.$nombrecol.'</strong></span>!</p>
+                        <br>
+                        <p>Reconocemos el valor de contar contigo en esta convocatoria,  te informamos que el proceso interno para el cargo de <strong>'.$ncargon.'</strong> ha culminado, por lo que agradecemos tu participación.</p>
+                        <p>Como parte del proceso de desarrollo en el que te encuentras, recuerda que puedes solicitar un espacio al Psicólogo(a) correspondiente para recibir retroalimentación sobre tu evaluación y sea el camino para seguir creciendo y desarrollando competencias.</p>
+                        <br><p>¡Tu opinión cuenta! Califica tu experiencia y ayúdanos a hacerlo aún mejor, Puedes ingresar  a la plataforma efr dando clic a la url  <a href=https://gestionefr.comfandi.com.co/>Somos efr</a>, ve a la opción de <strong>Tramitadas</strong> 
+                        casilla <strong>Gestión</strong> y en el icono  <img src=cid:calif width=14 height=18>  evalúa tu experiencia en el proceso de convocatoria.</p>
+                        
+                        <p>No responda a este correo, esta cuenta es una notificación automática.</p>
+                        <br><br>
+                        <img src=cid:firma><br><br>';
+      }
+      else {
+        $correo = '<img src="assets/img/encabezamail.png" alt="Encabezado" style="width: 100%; max-width: 600px; margin-bottom: 20px;">
                         <br>
                         <p>¡Hola, <span style="text-transform:capitalize;"><strong>'.$nombrecol.'</strong></span>!</p>
                         <br>
@@ -69,6 +93,9 @@
                         <p>No responda a este correo, esta cuenta es una notificación automática.</p>
                         <br><br>
                         <img src=cid:firma><br><br>';
+      }
+      
+           
 
            $asunto = 'Resultado convocatoria al cargo ';
 

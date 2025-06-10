@@ -17,13 +17,16 @@ $codigo = mysqli_real_escape_string($conexion,(strip_tags($_POST["codigo"],ENT_Q
 if (!$result = $conexion->query("CALL GHACTCL('$codigo')"))
 {
     echo "Error: (" . $conexion->errno . ") " . $conexion->error;
+    header("Location: login.php");
 }
 else
 {
    $row = $result->fetch_assoc();
    $aux = $row['R'];
-   $correo = $row['mail'];
-   $_SESSION['cr'] = $correo;
+   $mail = $row['mail'];
+   $correo = $row['correo'];
+   $_SESSION['cr'] = $mail;
+   
 
    // Envio de correo infromando clave temporal
   
@@ -38,7 +41,7 @@ else
                 $mail->Host       = '10.5.100.18'; 
                 $mail->SMTPAuth   = false; 
                 $mail->setFrom('gestionefr@comfandi.com.co', 'Somos efr');
-                $mail->addAddress($aprob);     //Add a recipient
+                $mail->addAddress($correo);     //Add a recipient
                 $mail->Port       = 25;
                 
                 //Content
@@ -66,14 +69,13 @@ else
             }
             catch (Exception $e) {
                     echo "Error enviado el correo: {$mail->ErrorInfo}";
-                    header("Location: login.php");
+                   header("Location: login.php");
             } 
 
 
    // Fin envio de correo
 }
 
-header("Location: login.php");
 
 
 ?>

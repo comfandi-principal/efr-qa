@@ -43,12 +43,12 @@
                   })
                   return false;
         }
-        else if (!password.match(/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@#$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/)) {
+        else if (!password.trim().match(/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@#$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/)) {
            
             Swal.fire({
                     icon: 'error',
                     title: '',
-                    text: 'La contraseña debe tener al menos 8 caracteres, una mayúscula, una minúscula, un número y un carácter especial.',
+                    text: 'La contraseña debe tener al menos 8 caracteres, una mayúscula, una minúscula, un número y al menos uno de estos carácter especial (@$!%*?&).',
                   })
                   
                   return false;

@@ -7,7 +7,7 @@ $opcion = $_POST["det"];
 
     $result1 = $conexion ->query("SELECT descripcion
                                     FROM combos
-                                   WHERE idcb = '$opcion'");
+                                   WHERE detalle = '$opcion'");
 
 
 

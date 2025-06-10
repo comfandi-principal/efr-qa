@@ -25,6 +25,7 @@
                                    LEFT JOIN solicitud s ON b.idb = s.grupo 
                                    AND substring(fechasolicitud,1,10)  BETWEEN '$fechai' AND '$fechaf'
                                   WHERE b.referencia = 0
+                                    AND s.estado <> 'R'
                                   GROUP by b.beneficio");
 
     $result3 = $conexion -> query("SELECT COUNT(ids) total,j.descripcion dir
@@ -32,8 +33,14 @@
                                     INNER JOIN colaboradores c ON s.codigo = c.codigo
                                     INNER JOIN jeranquia j ON c.direccion = j.idj
                                     WHERE substring(fechasolicitud,1,10)  BETWEEN '$fechai' AND '$fechaf'
+                                      AND s.estado <> 'R'
                                     GROUP BY j.descripcion");
+    
+    $result5 = $conexion -> query("SELECT COUNT(DISTINCT(codigo)) AS solicitantes FROM solicitud");
+    $result6 = $conexion -> query("SELECT COUNT(DISTINCT(codigo)) AS totalc FROM colaboradores WHERE estado = 'A'");
+    $result7 = $conexion -> query("SELECT COUNT(ids) AS tben FROM solicitud WHERE YEAR(fechasolicitud) = YEAR(CURDATE()) AND estado <> 'R'");
 
+    
 //AND STR_TO_DATE(substring(fechasolicitud,1,10),'%d/%m/%Y')  BETWEEN '$fechai' AND '$fechaf'
 
 
@@ -87,6 +94,14 @@
  $tsol = $row4['totals'];
  $tsolr = $row4['totalr'];
 
+ $row5 = $result5->fetch_assoc();
+ $tsl = number_format($row5['solicitantes'], 0, ',', '.');
+
+ $row6 = $result6->fetch_assoc();
+ $tca = number_format($row6['totalc'], 0, ',', '.');
+
+ $row7 = $result7->fetch_assoc();
+ $tben = number_format($row7['tben'], 0, ',', '.');
 
 
 ?>
@@ -203,151 +218,89 @@ p {
 
  </style>
 
+<style>
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 50px;
+        }
+        .rectangulo {
+            width: 400px;
+            height: 130px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            border-radius: 10px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+            padding: 10px;
+            text-align: center;
+            position: relative;
+        }
+        .titulo {
+            font-size: 16px;
+            font-weight: bold;
+            background: rgba(0, 0, 0, 0.5); /* Fondo semitransparente */
+            padding: 5px;
+            width: 70%;
+            text-align: center;
+            border-radius: 8px;
+            position: absolute;
+            top: 20px; /* Ajusta la posición arriba */
+            left: 37%;
+            transform: translateX(-50%); /* Centra el título horizontalmente */
+
+        }
+        .rect1 { background-image: url('assets/img/fondorepc.png'); }
+        .rect2 { background-image: url('assets/img/fondorepc1.png'); }
+        .rect3 { background-image: url('assets/img/fondorepc2.gif'); }
+    </style>
+
+    <style>
+         @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .blink {
+            font-size: 24px;
+            font-weight: bold;
+            color: while;
+            animation: blink 2s ease-in-out 3;  
+        }
+    </style>
+
+
+
 
 </head>
 <body>
-<!-- <nav class="navbar navbar-default navbar-fixed-top">
-	<?php //include('nav.php');     ?>
-</nav> -->
+<nav class="navbar navbar-default navbar-fixed-top">
+	<?php include('nav.php');     ?>
+</nav>
 
 <center><h2 >Solicitudes de beneficios</h2></center>
 
-<figure class="highcharts-figure">
-    <div id="container-speed" class="chart-container"></div>
-    <div id="container-rpm" class="chart-container"></div>
-</figure>
-<p class="highcharts-description">
-  <font>
-        Las graficas muestran la cantidad de solicitudes realizadas en el sistema
-        y de estas cuantas han sido rechazadas<br><br>
-        En la parte inferior podra consultar por rango de fechas.
-  </font>
-</p>
+<div class="container">
+        <div class="rectangulo rect1">
+            <div class="titulo">Total Colaboradores Activos <?php echo "<p class='blink'>$tca</p>";?></div>
+        </div>
+        <div class="rectangulo rect2">
+            <div class="titulo">Total Colaboradores que han solicitado beneficios <br><?php echo "<p class='blink'>$tsl</p>";?></div>
+        </div>
+        <div class="rectangulo rect3">
+            <div class="titulo">Medidas solicitadas en <?php echo date("Y")?><br><?php echo "<p class='blink'>$tben</p>";?></div>
+        </div>
+    </div>
 
 <br><br>
 
-    <script>
-
-  var gaugeOptions = {
-    chart: {
-        type: 'solidgauge'
-    },
-
-    title: null,
-
-    pane: {
-        center: ['50%', '85%'],
-        size: '90%',
-        startAngle: -90,
-        endAngle: 90,
-        background: {
-            backgroundColor:
-                Highcharts.defaultOptions.legend.backgroundColor || '#EEE',
-            innerRadius: '60%',
-            outerRadius: '100%',
-            shape: 'arc'
-        }
-    },
-
-    exporting: {
-        enabled: false
-    },
-
-    tooltip: {
-        enabled: false
-    },
-
-    // the value axis
-    yAxis: {
-        stops: [
-            [0.1, '#55BF3B'], // green
-            [0.5, '#DDDF0D'], // yellow
-            [0.9, '#DF5353'] // red
-        ],
-        lineWidth: 0,
-        tickWidth: 0,
-        minorTickInterval: null,
-        tickAmount: 2,
-        title: {
-            y: -70
-        },
-        labels: {
-            y: 16
-        }
-    },
-
-    plotOptions: {
-        solidgauge: {
-            dataLabels: {
-                y: 5,
-                borderWidth: 0,
-                useHTML: true
-            }
-        }
-    }
-};
-
-// The speed gauge
-var chartSpeed = Highcharts.chart('container-speed', Highcharts.merge(gaugeOptions, {
-    yAxis: {
-        min: 0,
-        max: <?php echo $tsol*10; ?>,
-        title: {
-            text: '',
-            style: {
-                fontSize: '18px' 
-            }
-        }
-    },
-
-    credits: {
-        enabled: false
-    },
-
-    series: [{
-        name: 'Tramitadas',
-        data: [<?php echo $tsol; ?>],
-        dataLabels: {
-            format:
-                '<div style="text-align:center">' +
-                '<span style="font-size:25px">{y}</span><br/>' +
-                '<span style="font-size:12px;opacity:0.4">Aprobadas</span>' +
-                '</div>'
-        },
-        tooltip: {
-            valueSuffix: ' Aprobadas y pendientes'
-        }
-    }]
-
-}));
-
-// The RPM gauge
-var chartRpm = Highcharts.chart('container-rpm', Highcharts.merge(gaugeOptions, {
-   
-    series: [{
-        name: 'Rechazadas',
-        data: [<?php echo $tsolr; ?>],
-        dataLabels: {
-            format:
-                '<div style="text-align:center">' +
-                '<span style="font-size:25px">{y:.1f}</span><br/>' +
-                '<span style="font-size:12px;opacity:0.4">' +
-                'Rechazadas' +
-                '</span>' +
-                '</div>'
-        },
-        tooltip: {
-            valueSuffix: ' Rechazadas'
-        }
-    }]
-
-}));
-
-
-
-
-
-</script>
 
 <center>
     <form class="form-inline" method="POST">
@@ -390,22 +343,18 @@ var chartRpm = Highcharts.chart('container-rpm', Highcharts.merge(gaugeOptions, 
 
     <!-- Div donde se dibujará el gráfico general -->
 
+
     <div class="container center-h center-v">
        <div class="row">
 
             <div id="chart_div_general" class="col-sm-5"></div>
-
             <div id="chart_div_estados" class="col-sm-7"></div>
-
-       </div>
-
-       <div class="row">
-
             <div id="chart_div_pie" class="col-sm-7"></div>
 
-        </div>
-
+       </div>
     </div>
+
+
     
 
     <?php
@@ -545,12 +494,11 @@ var chartRpm = Highcharts.chart('container-rpm', Highcharts.merge(gaugeOptions, 
         });
     </script>    
 
-        <!--  Grafica pie -->
+<!--  Grafica pie -->
    <?php  $json_data_pie = json_encode($datos); ?>
 
-<script>
-    //Datos para el gráfico
- 
+   <script>
+    // Datos para el gráfico
     var datapie = <?php echo $json_data_pie; ?>;
 
     // Configuración del gráfico
@@ -569,7 +517,22 @@ var chartRpm = Highcharts.chart('container-rpm', Highcharts.merge(gaugeOptions, 
         plotOptions: {
             pie: {
                 innerSize: 100,
-                depth: 45
+                depth: 45,
+                allowPointSelect: true,
+                cursor: 'pointer',
+                dataLabels: {
+                    enabled: true,
+                    format: '{point.name}: {point.percentage:.1f} %'
+                },
+                point: {
+                    events: {
+                        click: function () {
+                            // Redireccionar a otra página con el detalle del gráfico
+                            var url = 'detalle_grafico_ues.php?fi=<?php echo $fechai; ?>&ff=<?php echo $fechaf; ?>&categoria=' + encodeURIComponent(this.name);
+                            window.open(url, '_blank');
+                        }
+                    }
+                }
             }
         },
         series: [{
@@ -578,6 +541,7 @@ var chartRpm = Highcharts.chart('container-rpm', Highcharts.merge(gaugeOptions, 
         }]
     });
 </script>
+
 
 
 

@@ -54,19 +54,54 @@ $result1 = $conexion ->query("SELECT idb,beneficio
 
 		if(isset($_GET['r']))
 		{
+			$r = mysqli_real_escape_string($conexion,(strip_tags($_GET["r"],ENT_QUOTES)));
+
+			if ($r == 1) {
 			?>
 
-			<script>
-				Swal.fire(
-							'Solicitud de beneficio',
-							'guardada correctamente',
-							'success'
-						)
-			</script>
-			
+				<script>
+					Swal.fire(
+								'Solicitud de beneficio',
+								'guardada correctamente',
+								'success'
+							)
+				</script>
 			
 			<?php
- }
+            }
+
+			elseif ($r == 2)
+			{
+
+				?>
+
+					<script>
+						Swal.fire(
+									'Su solicitud no puede ser creada',
+									'usted tiene una solicitud de convocatoria en proceso ..',
+									'info'
+								)
+					</script>
+				
+				<?php
+			}
+			elseif ($r == 3)
+			{
+
+				?>
+
+					<script>
+						Swal.fire(
+									'Su solicitud no puedo ser creada',
+									'Informe al administrador del sistema ..',
+									'error'
+								)
+					</script>
+				
+				<?php
+			}		
+
+	   }
 
 
 ?>
@@ -124,11 +159,13 @@ $result1 = $conexion ->query("SELECT idb,beneficio
 										                                CASE when unidadmedida = 'H' then 'Horas'
 																		     when unidadmedida = 'D' then 'Días'
 																		     when unidadmedida = 'M' then 'Meses' end unidadmedida,
-																			 CASE when s.beneficio = '16' then concat(cb.detalle,' - ',substring(s.observacion,5,length(s.observacion))) 
-																						      else s.observacion2 end as observacion,
+																		CASE when s.beneficio = '16' then concat(cb.detalle,' - ',substring(s.observacion,5,length(s.observacion))) 
+																			 else s.observacion2 end as observacion,
+																		CASE when s.beneficio = '33' then j.descripcion else s.escolaridad end as convocatoria,
 																		fechasolicitud,
 																		CASE when s.estado = 'P' then 'Pendiente'
 																		     when s.estado = 'A' then 'Aprobado'
+																			 when s.estado = 'C' then 'Proceso'
 																			 when s.estado = 'R' then 'Rechazado' end nestado,s.ids,
 																		nombres,cedula,s.codigo,telefono,s.aprobador,s.estado
 																   FROM solicitud s
@@ -136,6 +173,7 @@ $result1 = $conexion ->query("SELECT idb,beneficio
 																  INNER JOIN beneficios b1 ON s.beneficio = b1.idb
 																  INNER JOIN colaboradores c ON s.codigo = c.codigo
 																  LEFT JOIN combos cb ON s.observacion = cb.idcb and s.beneficio = cb.idb
+																  LEFT JOIN jeranquia j ON s.escolaridad = j.idj
 								 								  WHERE s.grupo = '$filter'
 																	AND s.estado = 'P'
                                                                     AND s.aprobador = '$cli' OR s.codigo = '$cod'
@@ -148,11 +186,13 @@ $result1 = $conexion ->query("SELECT idb,beneficio
 										                                CASE when unidadmedida = 'H' then 'Horas'
 																		     when unidadmedida = 'D' then 'Días'
 																			 when unidadmedida = 'M' then 'Meses' end unidadmedida,
-																			 CASE when s.beneficio = '16' then concat(cb.detalle,' - ',substring(s.observacion,5,length(s.observacion)))  
-																						      else s.observacion2 end as observacion,
+																	    CASE when s.beneficio = '16' then concat(cb.detalle,' - ',substring(s.observacion,5,length(s.observacion)))  
+																			 else s.observacion2 end as observacion,
+																		CASE when s.beneficio = '33' then j.descripcion else s.escolaridad end as convocatoria,
 																		fechasolicitud,
 																		CASE when s.estado = 'P' then 'Pendiente'
 																		     when s.estado = 'A' then 'Aprobado'
+																			 when s.estado = 'C' then 'Proceso'
 																			 when s.estado = 'R' then 'Rechazado' end nestado,s.ids,
 																			 s.codigo,telefono,s.aprobador,cedula,s.estado
 																   FROM solicitud s
@@ -160,6 +200,7 @@ $result1 = $conexion ->query("SELECT idb,beneficio
 												                  INNER JOIN beneficios b1 ON s.beneficio = b1.idb
 																  INNER JOIN colaboradores c ON s.codigo = c.codigo
 																  LEFT JOIN combos cb ON s.observacion = cb.idcb and s.beneficio = cb.idb
+																  LEFT JOIN jeranquia j ON s.escolaridad = j.idj
 																  WHERE s.grupo = '$filter'
 																    AND s.codigo = '$cod'
 																	AND s.estado = 'P'
@@ -175,11 +216,13 @@ $result1 = $conexion ->query("SELECT idb,beneficio
 																					CASE when unidadmedida = 'H' then 'Horas'
 																						 when unidadmedida = 'D' then 'Días'
 																					     when unidadmedida = 'M' then 'Meses' end unidadmedida,
-																						 CASE when s.beneficio = '16' then concat(cb.detalle,' - ',substring(s.observacion,5,length(s.observacion))) 
+																					CASE when s.beneficio = '16' then concat(cb.detalle,' - ',substring(s.observacion,5,length(s.observacion))) 
 																						      else s.observacion2 end as observacion,
+																		            CASE when s.beneficio = '33' then j.descripcion else s.escolaridad end as convocatoria,
 																					date_format(fechasolicitud, '%d-%m-%Y') fechasolicitud,
 																					CASE when s.estado = 'P' then 'Pendiente'
 																					     when s.estado = 'A' then 'Aprobado'
+																						 when s.estado = 'C' then 'Proceso'
 																						 when s.estado = 'R' then 'Rechazado' end nestado,s.ids,
 																					nombres,cedula,s.codigo,telefono,s.aprobador,cedula,s.estado
 																			   FROM solicitud s
@@ -187,6 +230,7 @@ $result1 = $conexion ->query("SELECT idb,beneficio
 																			  INNER JOIN beneficios b1 ON s.beneficio = b1.idb
 																			  INNER JOIN colaboradores c ON s.codigo = c.codigo
 																			  LEFT JOIN combos cb ON s.observacion = cb.idcb and s.beneficio = cb.idb
+																              LEFT JOIN jeranquia j ON s.escolaridad = j.idj
                                                                               WHERE (s.aprobador = '$cli' OR s.codigo = '$cod')
 																			    AND s.estado IN ('P','T')
 																			  ORDER BY s.grupo,ids DESC");
@@ -196,11 +240,13 @@ $result1 = $conexion ->query("SELECT idb,beneficio
 																					CASE when unidadmedida = 'H' then 'Horas'
 																					     when unidadmedida = 'D' then 'Días'
 																						 when unidadmedida = 'M' then 'Meses' end unidadmedida,
-																						 CASE when s.beneficio = '16' then concat(cb.detalle,' - ',substring(s.observacion,5,length(s.observacion))) 
+																				    CASE when s.beneficio = '16' then concat(cb.detalle,' - ',substring(s.observacion,5,length(s.observacion))) 
 																						      else s.observacion2 end as observacion,
+																		            CASE when s.beneficio = '33' then j.descripcion else s.escolaridad end as convocatoria,
 																					date_format(fechasolicitud, '%d-%m-%Y') fechasolicitud,
 																					CASE when s.estado = 'P' then 'Pendiente'
 																					     when s.estado = 'A' then 'Aprobado'
+																						 when s.estado = 'C' then 'Proceso'
 																						 when s.estado = 'R' then 'Rechazado' end nestado,s.ids,s.codigo,
 																						 telefono,s.aprobador,cedula,s.estado
 																			   FROM solicitud s
@@ -208,6 +254,7 @@ $result1 = $conexion ->query("SELECT idb,beneficio
 																			  INNER JOIN beneficios b1 ON s.beneficio = b1.idb
 																			  INNER JOIN colaboradores c ON s.codigo = c.codigo
 																			  LEFT JOIN combos cb ON s.observacion = cb.idcb and s.beneficio = cb.idb
+																              LEFT JOIN jeranquia j ON s.escolaridad = j.idj
 																			  WHERE s.codigo = '$cod'
 																			    AND s.estado IN ('P','T')
 																			  ORDER BY s.grupo,ids DESC");
@@ -231,6 +278,11 @@ $result1 = $conexion ->query("SELECT idb,beneficio
 				  $estd = $row['nestado'];	
 				  $ids = $row['ids'];
 				  $aprobador = $row['aprobador'];
+
+				  if ($codb == 33)
+				  {
+					$beneficio = $beneficio.' - '.$row['convocatoria'];
+				  }
 				  
 
 				  /*if ($fechasol == $fecha_actual && $estd == 'Pendiente' && $i == 1 && $rol == 1) {
@@ -246,7 +298,7 @@ $result1 = $conexion ->query("SELECT idb,beneficio
 	              <tr>
                     <td class="text-center" style="font-size:75%;"><?php echo $i; ?></td>
 	                  <td class="text-left" style="font-size:75%;"><?php echo $row['grupo']; ?></td>
-	                  <td class="text-left"><?php echo $beneficio; ?></td>
+	                  <td class="text-left" style="font-size:80%;"><?php echo $beneficio; ?></td>
 					  <?php if ($rol >= 2) { ?>
 					  <td style="font-size:85%;">
 					      <span style="text-transform:capitalize;">
@@ -257,8 +309,8 @@ $result1 = $conexion ->query("SELECT idb,beneficio
 	                  <!--<td class="text-left"><?php //echo $row['fecha']; ?></td>
 	                  <td><?php //echo $row['duracion']; ?></td> 
 	                  <td><?php //echo $row['unidadmedida']; ?></td>-->
-	                  <td style="font-size:75%;"><?php if ($codb == 5) {echo "Telefono: ".$row['telefono']." Observacion: ".$row['observacion'];} else {echo $row['observacion'];} ?></td>
-	                  <td><?php echo $fechasol; ?></td>
+	                  <td style="font-size:80%;"><?php if ($codb == 5) {echo "Telefono: ".$row['telefono']." Observacion: ".$row['observacion'];} else {echo $row['observacion'];} ?></td>
+	                  <td style="font-size:80%;"><?php echo $fechasol; ?></td>
 	                  
 							<td>
 							            <div class="row">

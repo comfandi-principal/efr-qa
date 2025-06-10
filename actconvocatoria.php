@@ -7,6 +7,10 @@
  $detalle = mysqli_real_escape_string($conexion,(strip_tags($_POST["detalle"],ENT_QUOTES)));
  $estado = mysqli_real_escape_string($conexion,(strip_tags($_POST["estado"],ENT_QUOTES)));
  $fechafin = mysqli_real_escape_string($conexion,(strip_tags($_POST["fechafin"],ENT_QUOTES)));
+ $analista = mysqli_real_escape_string($conexion,(strip_tags($_POST["analista1"],ENT_QUOTES)));
+ $analistac = mysqli_real_escape_string($conexion,(strip_tags($_POST["analistac1"],ENT_QUOTES)));
+
+
 
 
  $fileTmpPath = $_FILES['adjunto']['tmp_name'];
@@ -28,7 +32,9 @@
         {
             $act = "UPDATE combos SET detalle = '$detalle',
                                       estado = $estado,
-                                      fecha = '$fechafin'
+                                      fecha = '$fechafin',
+                                      analista = '$analista',
+                                      analistac = '$analistac'
                                 WHERE idcb = $codigo";
         }
         else
@@ -36,7 +42,9 @@
             $act = "UPDATE combos SET detalle = '$detalle',
                                       descripcion = '$dest_path',
                                       estado = $estado,
-                                      fecha = '$fechafin'
+                                      fecha = '$fechafin',
+                                      analista = '$analista',
+                                      analistac = '$analistac'
                                 WHERE idcb = $codigo";
         }
 

@@ -5,7 +5,7 @@ session_start();
 error_reporting(0);
 
  include("conecta.php");
- include("crudsegconvoca.php");
+include("crudsegconvoca.php");
  
 
  include("conecta.php");
@@ -15,32 +15,35 @@ error_reporting(0);
  $cod = $_SESSION['cod'];
 
 
-
  if (!isset($cli)) {
 	header("Location: login.php");
  }
 
-							
-									$result = $conexion ->query("SELECT s.ids, b1.beneficio,s.codigo,c.nombres,substring(fechasolicitud,1,10) as fechasol,fechaaprob,
-                                                                        c1.nombres aprobador,evidencia,s.observacion1,
-                                                                        CASE when s.estado = 'P' then 'Pendiente'
-																		                                         when s.estado = 'T' then 'Pendiente2'
-                                                                             when s.estado = 'A' then 'Aprobado'
-                                                                             when s.estado = 'R' then 'Rechazado' end nestado, s.estado,
-                                                                        CASE when s.beneficio = 33 then cb1.detalle end as convocatoria,
-                                                                        evidencia1,s.escolaridad,cv.req,cv.resfinal,
-                                                                        CASE when cv.retroalimentacion = '1' then 'Si' else '' END retro,fecharetro
-                                                                   FROM solicitud s 
-                                                                  INNER JOIN beneficios b1 ON s.beneficio = b1.idb
-                                                                   LEFT JOIN combos cb1 ON s.escolaridad = cb1.idcb
-                                                                   LEFT JOIN colaboradores c ON s.codigo = c.codigo
-                                                                   LEFT JOIN colaboradores c1 ON s.autoriza = c1.codigo
-                                                                   LEFT JOIN convocatorias cv ON s.ids = cv.ids
-                                                                  WHERE s.beneficio = 33
-																    AND cb1.estado <> 2 
-																   ORDER BY s.estado DESC");
-                                                                
 
+     $result = $conexion ->query("SELECT s.ids, j.descripcion as convocatoria,s.codigo,c.nombres,substring(fechasolicitud,1,10) as fechasol,fechaaprob,
+                                         c1.nombres aprobador,evidencia,s.observacion1,
+                                         CASE when s.estado = 'P' then 'Pendiente'
+                                              when s.estado = 'T' then 'Pendiente2'
+                                              when s.estado = 'C' then 'Proceso'
+                                              when s.estado = 'A' then 'Aprobado'
+                                              when s.estado = 'R' then 'Rechazado' end nestado, s.estado,
+                                         evidencia1,s.escolaridad,cv.req,cv.resfinal,
+                                         CASE when cv.retroalimentacion = '1' then 'Si' else '' END retro,fecharetro,s.escolaridad,cv.resfinal,cv.link
+                                    FROM solicitud s 
+                                   INNER JOIN jeranquia j ON s.escolaridad = j.idj
+                                   INNER JOIN colaboradores c ON s.codigo = c.codigo
+                                   INNER JOIN colaboradores c1 ON s.aprobador = c1.cedula
+                                    LEFT JOIN convocatorias cv ON s.ids = cv.ids
+                                    LEFT JOIN combos cb ON s.beneficio = cb.idb  
+                                       WHERE s.beneficio = 33
+                                         AND cb.estado < 2
+                                         AND s.estado IN ('C','A','R') 
+                                         AND (cb.analista = $cod OR cb.analistac = $cli)
+                                   ORDER BY j.descripcion,c.nombres,s.estado DESC");	
+
+                                   
+                                  
+                                        
 	         
  ?>
 
@@ -99,10 +102,9 @@ error_reporting(0);
 <body>
 
 <nav class="navbar navbar-default navbar-fixed-top">
-    <?php   include('nav.php');  ?>
-  </nav>
-
-    
+  <?php  include('nav.php');  ?>
+</nav>
+   
 
 <div class="container">
 	<div class="content">
@@ -146,31 +148,35 @@ error_reporting(0);
                   $conv = $row['escolaridad'];
                   $req = $row['req'];
                   $rf = $row['resfinal'];
+                  $idc = $row['escolaridad'];
+                  $cargo = $row['convocatoria']; 
+                  $link = $row['link']; 
+
 	              ?>
 	              <tr>
                     <td class="text-center" style="font-size:75%;"><?php echo $i; ?></td>
-                    <td class="text-left"><?php echo $row['convocatoria']; ?></td>
+                    <td class="text-left" style="font-size:80%;"><?php echo $cargo; ?></td>
                     <td class="text-left"><?php echo $row['codigo']; ?></td>
-	                  <td><?php echo $row['nombres']; ?></td>
-	                  <td><?php echo $row['fechasol']; ?></td>
+	                <td><?php echo $row['nombres']; ?></td>
+	                <td><?php echo $row['fechasol']; ?></td>
                     <td><?php echo $row['fechaaprob']; ?></td>
                     <td><?php echo $row['aprobador']; ?></td>
-	                  <td style="font-size:75%;"><?php echo $row['observacion1']; ?></td>
-	                  <td><a href="<?php echo $row['evidencia']; ?>" target="_blank" rel="noopener noreferrer">Adjuntos</a></td>
-	                  <td>
-					            <?php if ($row['estado'] == 'A' || $row['estado'] == 'R') { if ($row['evidencia1'] == '') {?>
-					            <form method="POST" id="formulario" action="cargarinfo.php" enctype="multipart/form-data">
-						           <input type="file" onchange="form.submit()" name="informe" id="informe" class="form-control form-control-sm"  multiple>
-				               <input type="hidden" name="sol" value="<?php echo $row['ids']; ?>">
-						          </form> 
-						          <?php }
-						          else{ ?> 
-						            <a href="<?php echo $row['evidencia1']; ?>" target="_blank" rel="noopener noreferrer">Informe</a>
-						          <?php }} ?>
-					          </td> 
-                              <td><?php echo $row['retro']; ?></td>
-                              <td><?php echo $row['fecharetro']; ?></td>
-					          <td><?php echo $row['nestado']; ?></td>
+	                <td style="font-size:75%;"><?php echo $row['observacion1']; ?></td>
+	                <td><a href="<?php echo $row['evidencia']; ?>" target="_blank" rel="noopener noreferrer">Adjuntos</a></td>
+	                <td>
+					    <?php if ($row['estado'] == 'A' || $row['estado'] == 'R') { if ($row['evidencia1'] == '') {?>
+					      <form method="POST" id="formulario" action="cargarinfo.php" enctype="multipart/form-data">
+						    <input type="file" onchange="form.submit()" name="informe" id="informe" class="form-control form-control-sm"  multiple>
+				            <input type="hidden" name="sol" value="<?php echo $row['ids']; ?>">
+						  </form> 
+						<?php }
+						else{ ?> 
+						    <a href="<?php echo $row['evidencia1']; ?>" target="_blank" rel="noopener noreferrer">Informe</a>
+						    <?php }} ?>
+					</td> 
+                    <td><?php echo $row['retro']; ?></td>
+                    <td><?php echo $row['fecharetro']; ?></td>
+					<td><?php echo $row['nestado']; ?></td>
                     <td>
                         <?php if ($est == 'T') {?>
                             <button class="btn btn-sm btn-primary" id="aprobar" data-bs-toggle="modal" data-bs-target="#apobarmodal"
@@ -179,19 +185,20 @@ error_reporting(0);
                             <button href="" class="btn btn-sm btn-danger" id="rechzar" data-bs-toggle="modal" data-bs-target="#rechazamodal"
                                 data-bs-codigo=<?= $ids; ?> style="font-size: 12px;"><i class="bi bi-x"></i>
                             </button>
-                            <?php } if ($req == '' && $est == 'A') { ?>
+                            <?php } if ($req == '' && $est == 'C') { ?>
                                 <button href="" class="btn btn-sm btn-success" id="completar" data-bs-toggle="modal" data-bs-target="#completamodal"
-                                    data-bs-codigo=<?= $codigo; ?>  data-bs-conv=<?= $ids; ?> style="font-size: 12px;"><i class="bi bi-collection"></i>
+                                    data-bs-codigo=<?= $codigo; ?>  data-bs-conv=<?= $ids; ?> data-bs-idc=<?= $idc; ?> data-bs-cargo="<?= $cargo; ?>" 
+                                    style="font-size: 12px;"><i class="bi bi-collection"></i>
                                 </button>
-                            <?php } else if ($req <> '' && $est == 'A' || $est == 'R') { ?>
+                            <?php } else if ($req <> '' && $est == 'C' || $est == 'A' || $est == 'R') { ?>
                                 <button href="" class="btn btn-sm btn-secondary" id="ecompletar" data-bs-toggle="modal" data-bs-target="#ecompletamodal"
                                     data-bs-codigo1=<?= $ids; ?>  data-bs-tipo =<?= '1'; ?> style="font-size: 12px;"><i class="bi bi-collection"></i>
                                 </button>
-                            <?php } if ($rf == '' && $est == 'A' && $req <> '') { ?>
+                            <?php } if ($rf == '' && $est == 'C'  && $req <> '') { ?>
                                 <button href="" class="btn btn-sm btn-info" id="finalizar" data-bs-toggle="modal" data-bs-target="#finalizarmodal"
                                     data-bs-codigof=<?= $codigo; ?> data-bs-sol=<?= $ids; ?>  style="font-size: 12px;"><i class="bi bi-clipboard2-check"></i>
                                 </button>
-                            <?php } if($rf <> '' && $est == 'A' || $est == 'R') {?>
+                            <?php } if($rf <> '' && $link <> '' &&$est == 'A' || $est == 'R') {?>
                                 <button href="" class="btn btn-sm btn-secondary" id="verfinalizar" data-bs-toggle="modal" data-bs-target="#verfinalizarmodal"
                                     data-bs-codigovf=<?= $codigo; ?> data-bs-vsol=<?= $ids; ?>  style="font-size: 12px;"><i class="bi bi-clipboard2-check"></i>
                                 </button>
@@ -244,12 +251,15 @@ error_reporting(0);
           let button = event.relatedTarget
           let cod = button.getAttribute('data-bs-codigo')  
           let conv = button.getAttribute('data-bs-conv')  
+          let idc = button.getAttribute('data-bs-idc')  
+          let cargo = button.getAttribute('data-bs-cargo')  
           let tipo = 0
           let inputCodigo = completamodal.querySelector('.modal-body #codigo')
           let inputNombre = completamodal.querySelector('.modal-body #nombre')
           let inputCargo = completamodal.querySelector('.modal-body #cargo')
           let inputConv = completamodal.querySelector('.modal-body #ids')
-           
+          let inputIdcargon = completamodal.querySelector('.modal-body #idcn')
+          let inputCargon = completamodal.querySelector('.modal-body #cargon')
 
           let url = "candidato.php"
             let formData = new FormData();
@@ -265,6 +275,8 @@ error_reporting(0);
                 inputNombre.value = data.nombres;
                 inputCargo.value = data.ncargo;
                 inputConv.value = conv;
+                inputIdcargon.value = idc;
+                inputCargon.value = cargo;
             }).catch(err => console.log(err))
 
       })
@@ -279,6 +291,7 @@ error_reporting(0);
           let button = event.relatedTarget
           let cod = button.getAttribute('data-bs-codigo1')  
           let tipo = button.getAttribute('data-bs-tipo')  
+          let inputids1 = ecompletamodal.querySelector('.modal-body #ids1')
           let inputCodigo = ecompletamodal.querySelector('.modal-body #codigo1')
           let inputNombre = ecompletamodal.querySelector('.modal-body #nombre1')
           let inputCargo = ecompletamodal.querySelector('.modal-body #cargo1')
@@ -292,10 +305,10 @@ error_reporting(0);
           let inputjornada = ecompletamodal.querySelector('.modal-body #jornada1')
           let inputtplaza = ecompletamodal.querySelector('.modal-body #tplaza1')
           let inputmotivo = ecompletamodal.querySelector('.modal-body #motivo1')
+          let inputestado = ecompletamodal.querySelector('.modal-body #estado')
           let inputtprevio = ecompletamodal.querySelector('.modal-body #tprevio1')
           let inputconcepto = ecompletamodal.querySelector('.modal-body #concepto1')
           let inputteletra = ecompletamodal.querySelector('.modal-body #teletra1')
-                     
 
           let url = "candidato.php"
             let formData = new FormData();
@@ -308,6 +321,7 @@ error_reporting(0);
                 body: formData
             }).then (response => response.json())
             .then(data => {
+                inputids1.value = data.ids;
                 inputCodigo.value = data.codigo;
                 inputNombre.value = data.nombres;
                 inputCargo.value = data.ncargo;
@@ -321,6 +335,7 @@ error_reporting(0);
                 inputjornada.value = data.jornada;
                 inputtplaza.value = data.tplaza;
                 inputmotivo.value = data.motivo;
+                inputestado.value = data.estado
                 inputtprevio.value = data.tprevio;
                 inputconcepto.value = data.concepto;
                 inputteletra.checked = data.teletrabajo === '1';

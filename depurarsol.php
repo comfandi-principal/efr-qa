@@ -130,6 +130,15 @@ session_start();
                                 </div>
                             </form>
                         </div>
+                        <div class="col-xs-2">
+  							                        <form action="veregistroefr.php" method="POST" target="_blank">
+                                                        <div class="form-group">
+                                                           <input type="hidden" name="sol" value="<?php echo $ids; ?>">
+														                               <input type="hidden" name="cedula" value="<?php echo $codigo; ?>">
+                                                           <button type="submit" class="btn btn-link btn-xs" title="Ver solicitud"><span class="glyphicon glyphicon-eye-open" aria-hidden="true"></span></button>
+                                                        </div>
+                                                    </form>
+												</div>
                     </td>
                             
 

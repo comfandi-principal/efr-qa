@@ -7,20 +7,21 @@ $e  = $_POST["e"];
 
 
 if ($e == 1) {
-    $result1 = $conexion ->query("SELECT c.codigo,cedula,nombres,j.descripcion ncargo,
-                                         plazact,salarioact,tipocont,jornadact,req,cv.cargo,j1.descripcion ncargon,salarion,
-                                         jornada,tplaza,cv.motivo,tprevio,concepto,cv.fecha,c.correo,cv.resfinal,cv.link,
+    $result1 = $conexion ->query("SELECT s.codigo,c.nombres,j.descripcion AS ncargo,plazact,salarioact,tipocont,jornadact,req,
+                                         j1.descripcion AS ncargon,salarion,jornada,tplaza,cv.motivo,s.estado,tprevio,
+                                         concepto,teletrabajo,
                                          CASE WHEN s.estado = 'P' THEN 'Pendiente'
                                               WHEN s.estado = 'T' THEN 'Pendiente'
+                                              WHEN s.estado = 'C' THEN 'Proceso'
                                               WHEN s.estado = 'A' THEN 'Aprobado'
-                                              WHEN s.estado = 'R' THEN 'Rechazado' END nestado,retroalimentacion,teletrabajo,
-                                              CONCAT(s.analistac,'@comfandi.com.co') analistac
-                                    FROM colaboradores c
-                                   INNER JOIN jeranquia j ON c.cargo = j.idj
-                                   INNER JOIN solicitud s ON c.codigo = s.codigo
-                                   INNER JOIN convocatorias cv ON s.ids = cv.ids
-                                   INNER JOIN jeranquia j1 ON cv.cargo = j1.idj
-                                   WHERE s.ids = '$opcion'");
+                                              WHEN s.estado = 'R' THEN 'Rechazado' END nestado,
+                                              CONCAT(c.cedula,'@comfandi.com.co') analistac,s.ids,resfinal
+                                   FROM solicitud s 
+                                  INNER JOIN colaboradores c ON s.codigo = c.codigo
+                                  INNER JOIN jeranquia j ON c.cargo = j.idj
+                                  INNER JOIN convocatorias cv ON s.ids = cv.ids
+                                  INNER JOIN jeranquia j1 ON cv.cargo = j1.idj
+                                  WHERE s.ids = '$opcion'");
 }
 else {
 

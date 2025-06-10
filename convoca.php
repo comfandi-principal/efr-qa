@@ -6,6 +6,9 @@ error_reporting(0);
 
  include("conecta.php");
  include("crudconvoca.php");
+
+ $resultsic -> data_seek(0);
+ $resultac -> data_seek(0);
  
 
  $cli = $_SESSION['cli'];
@@ -19,13 +22,14 @@ error_reporting(0);
 
 
 
-            $result1 = $conexion -> query ("SELECT idcb, c.idb, b.beneficio, detalle, c.descripcion,fecha,
-                                                   CASE WHEN c.estado = 1 THEN 'Activo'
-                                                        WHEN c.estado = 0 THEN 'Inactivo' 
-                                                        WHEN c.estado = 2 THEN 'Cerrada' END as nestado
-                                             FROM combos c
-                                            INNER JOIN beneficios b ON c.idb = b.idb
-                                            WHERE c.idb = 33");
+    $result1 = $conexion -> query ("SELECT idcb, c.idb, b.beneficio,j.descripcion cargo, c.descripcion,fecha,
+                                           CASE WHEN c.estado = 1 THEN 'Activo'
+                                                WHEN c.estado = 0 THEN 'Inactivo' 
+                                                WHEN c.estado = 2 THEN 'Cerrada' END as nestado
+                                      FROM combos c
+                                     INNER JOIN beneficios b ON c.idb = b.idb
+                                     INNER JOIN jeranquia j ON c.detalle = j.idj
+                                     WHERE c.idb = 33");
 
 
 ?>
@@ -105,7 +109,7 @@ error_reporting(0);
                 <?php while ($row1 = $result1 -> fetch_assoc()) {  $i = $i + 1;?>
                     <tr>
                         <td><?php echo $i; ?></td>
-                        <td><?php echo $row1['detalle']; ?></td>
+                        <td><?php echo $row1['cargo']; ?></td>
                         <td><a href="<?php echo $row1['descripcion']; ?>" target="_blank" rel="noopener noreferrer">Ver Adjunto</a></td>
                         <td><?php echo $row1['fecha']; ?></td>
                         <td><?php echo $row1['nestado']; ?></td>
@@ -137,6 +141,8 @@ error_reporting(0);
             let inputDetalle = editarmodal.querySelector('.modal-body #detalle')
             let inputEstado = editarmodal.querySelector('.modal-body #estado')
             let inputFecha = editarmodal.querySelector('.modal-body #fechafin')
+            let inputAnalista = editarmodal.querySelector('.modal-body #analista1')
+            let inputAnalistac = editarmodal.querySelector('.modal-body #analistac1')
 
             let url = "consulconv.php"
             let formData = new FormData()
@@ -152,6 +158,8 @@ error_reporting(0);
                 inputDetalle.value = data.detalle;
                 inputEstado.value = data.estado;
                 inputFecha.value = data.fecha; 
+                inputAnalista.value = data.analista;
+                inputAnalistac.value = data.analistac;
             }).catch(err => console.log(err))
         })
   </script>

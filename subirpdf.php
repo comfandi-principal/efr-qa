@@ -67,18 +67,31 @@ if (!isset($cli)) {
                 </div>
             </div>
 
-                <div class="row justify-content-center mt-3">
-                    <div class="col-auto">
-                        <button type="submit" class="class='btn btn-next btn-fill btn-primary btn-wd btn-sm'">Unir PDFs</button>
-                    </div>
+            <div class="row justify-content-center mt-3">
+                <div class="col-auto">
+                    <button type="submit" class="class='btn btn-next btn-fill btn-primary btn-wd btn-sm'">Unir PDFs</button>
                 </div>
+            </div>
             </form>
+
+            <div class="row justify-content-center mt-4">
+                <div class="col-auto">
+                    <button class="class='btn btn-next btn-fill btn-info btn-wd btn-sm'" onclick="cerrarPestana()">Cerrar</button>
+                </div>
+            </div>
+
         </div>
     </div>
 
 </div>
 
 
+
+<script>
+    function cerrarPestana() {
+        window.close();
+    }
+</script>
 
 </body>
 </html>

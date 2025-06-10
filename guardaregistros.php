@@ -1,4 +1,8 @@
+
 <?php
+
+ date_default_timezone_set("America/Bogota");  
+
 
   include("conecta.php");
   include ("csrf.php");
@@ -36,6 +40,10 @@
   $opcionper = mysqli_real_escape_string($conexion,(strip_tags($_POST["opcionper"],ENT_QUOTES)));
   $jornada = mysqli_real_escape_string($conexion,(strip_tags($_POST["jornada"],ENT_QUOTES)));
   $convocatoria = mysqli_real_escape_string($conexion,(strip_tags($_POST["convocatoria"],ENT_QUOTES)));
+  //$recorrido = mysqli_real_escape_string($conexion,(strip_tags($_POST["ruta"],ENT_QUOTES)));
+  //$vehiculo = mysqli_real_escape_string($conexion,(strip_tags($_POST["vehiculo"],ENT_QUOTES)));
+  //$cenco = mysqli_real_escape_string($conexion,(strip_tags($_POST["cenco"],ENT_QUOTES)));
+  $fechareg = date("Y-m-d H:i");
 
 
 
@@ -89,11 +97,30 @@
     $fecha = $fecha." ".$hora;
   }
   if ($beneficio == 16){
-   echo  $observacion = $opcionper.' - '.$observacion;
+     $observacion = $opcionper.' - '.$observacion;
   }
   if ($beneficio == 33){
     $escolaridad = $convocatoria;
     $parentesco = '';
+  }
+  if ($beneficio == 34){
+                      $sqlvv = "SELECT e.valor*v.distancia total
+                                        FROM extralegales e
+                                      CROSS JOIN vehiculovalor v
+                                      WHERE e.idb = $beneficio
+                                        AND e.ide = $vehiculo
+                                        AND v.idv = $recorrido";
+      $resultvr = $conexion -> query ($sqlvv);
+
+      $rowvr = $resultvr->fetch_assoc();
+
+      $totalrec = $rowvr['total'];
+
+      $mod = $vehiculo;
+      
+      $docben = $cenco;
+
+    
   }
 
   if ($beneficio == 30 || $beneficio == 32)
@@ -114,7 +141,7 @@
   }
 
   if ($beneficio == 24 || $beneficio == 9 || $beneficio == 22 || $beneficio == 20 || $beneficio == 28 || $beneficio == 29 ||
-      $beneficio == 30 || $beneficio == 31 || $beneficio == 32 || $beneficio == 33) {
+      $beneficio == 30 || $beneficio == 31 || $beneficio == 32 || $beneficio == 33 || $beneficio == 19 ) {
        $archivo_subido = $ruta ."/". basename($_FILES['imagen']['name']);
 
        $fileTmpPath = $_FILES['imagen']['tmp_name'];
@@ -162,48 +189,63 @@ if ($beneficio == 30 && $jornada == 2) {
 
 if ($ban == 0) {
 
-      if ($beneficio == 28 || $beneficio == 29 || $beneficio == 30 || $beneficio == 31 || $beneficio == 32)
+      if ($beneficio == 28 || $beneficio == 29 || $beneficio == 30 || $beneficio == 31 || $beneficio == 32 || $beneficio == 10)
       {
         $aprob = 0;
       }
   
 
-      echo $cons = "CALL GHINSSOL('$codigo','$grupo','$beneficio','$fecha','$duracion','$unidadmedida',
+      $cons = "CALL GHINSSOL('$codigo','$grupo','$beneficio','$fecha','$duracion','$unidadmedida',
                                   '$observacion','$aprob','$tel','$fechafin','$monto','$mod','$frecia','$dest_path','$tipoc',
-                                  '$beneficiario','$docben','$escolaridad','$parentesco','$dest_path1')";
+                                  '$beneficiario','$docben','$escolaridad','$parentesco','$dest_path1','$totalrec','$fechareg')";
 
       if (!$result = $conexion->query($cons))
       {
-                  echo "Error: (" . $conexion->errno . ") " . $conexion->error;
-                 header("Location: seguimiento.php");
+          //echo "Error: (" . $conexion->errno . ") " . $conexion->error;
+          $ms = 3;
+          header("Location: seguimiento.php?r=".$ms);
+          exit;
       }
       else {
 
         $row = $result->fetch_assoc();
         $aux = $row['valor'];
+        $con = $row['contar'];
 
-        if ($aux > 0) {
+        if ($con > 0)
+        {
+          $ms = 2;
+          header("Location: seguimiento.php?r=".$ms);
+          exit;
+        }
+
+        elseif ($aux > 0) {
             $ms = 1;
             $_SESSION['jefe'] = $aprob;
             $_SESSION['nombres'] = $nombres;
 
-            if ($beneficio == 28 || $beneficio == 29 || $beneficio == 30 || $beneficio == 31 || $beneficio == 32 || $beneficio == 33)
+            if ($beneficio == 10 || $beneficio == 28 || $beneficio == 29 || $beneficio == 30 || $beneficio == 31 || $beneficio == 32)
             {
               header("Location: seguimiento.php?r=".$ms);
+              exit;
             }else {
               header("Location: mailer.php?r=".$ms);
+              exit;
             }
         }
         else {
-          echo "Se presento un error al registrar el beneficio";
+          //echo "Se presento un error al registrar el beneficio";
+          $ms = 3;
+          header("Location: seguimiento.php?r=".$ms);
+          exit;
         }
 
 
       }
 
 }
-
-   header("Location: seguimiento.php");
+//header("Location: seguimiento.php");
+  
 
 
   // Cerramos la conexion a la base de datos

@@ -10,9 +10,31 @@
         font-family: 'Outfit', sans-serif;
       }
     </style>
+    <style>
+        .contenedor {
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* Centra horizontalmente */
+            justify-content: center; /* Centra verticalmente */
+            height: 100vh; /* Ocupa toda la pantalla */
+            text-align: center;
+        }
+    </style>
 
 </head>
   <body>
+
+  <div class="contenedor">
+
+  <div class="image-container set-full-height" style="background-image: url('assets/img/fondoint.jpg')" width="100%" height="100%">
+
+  <br>
+  <h2">Solicitud creada correctamente</h2>
+  <p>Su solicitud se creo correctamente, si esta viendo este mensaje es porque se 
+    presento un fallo en el envio de correo de notificación</p>
+  <br>
+  <p><a href="seguimiento.php">Clic aqui para ver solicitud</a></p>
+  <br>
 
 <?php
 
@@ -22,7 +44,6 @@ include("conecta.php");
  error_reporting(0);
 
  $ms = mysqli_real_escape_string($conexion,(strip_tags($_GET["r"],ENT_QUOTES)));
-
  $aprob = $_SESSION['jefe']."@comfandi.com.co";
  $nombre = $_SESSION['nombres'];
 
@@ -71,15 +92,15 @@ try {
 
     $mail->send();
     header("Location: seguimiento.php?r=".$ms);
-
 }
 catch (Exception $e) {
-      echo "Error enviado el correo: {$mail->ErrorInfo}";
-      header("Location: seguimiento.php");
+      echo "<p>Error enviado el correo: {$mail->ErrorInfo}</p>";
+      //header("Location: seguimiento.php");
 } 
 
 
-
-
-
 ?>
+
+</div>
+</div>
+</body>

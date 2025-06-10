@@ -118,7 +118,7 @@
                       document.getElementById('carga1').style.display = 'none';
                       document.getElementById('convoca').style.display = 'none';
                      }
-                     else if (idb == 7 || idb == 6 || idb == 19 || idb == 18){
+                     else if (idb == 7 || idb == 6 || idb == 18){
                           document.getElementById('dur').style.display = 'block';
                           document.getElementById('fec').style.display = 'block';
                           document.getElementById('fecf').style.display = 'block';                     
@@ -139,6 +139,29 @@
                           document.getElementById('jorn').style.display = 'none';
                           document.getElementById('carga1').style.display = 'none';
                           document.getElementById('convoca').style.display = 'none';
+                     }
+                     else if (idb == 19){
+                          document.getElementById('dur').style.display = 'block';
+                          document.getElementById('fec').style.display = 'block';
+                          document.getElementById('fecf').style.display = 'block';                     
+                          document.getElementById('telef').style.display = 'none';
+                          document.getElementById('tiem').style.display = 'none';
+                          document.getElementById('lineacd').style.display = 'none';
+                          document.getElementById('valor').style.display = 'none';
+                          document.getElementById('modali').style.display = 'none';
+                          document.getElementById('frec').style.display = 'none';
+                          document.getElementById('carga').style.display = 'block';
+                          document.getElementById('hora').style.display = 'none';
+                          document.getElementById('flexi').style.display = 'none';
+                          document.getElementById('beneficiario').style.display = 'block';
+                          document.getElementById('docben').style.display = 'none';
+                          document.getElementById('edad').style.display = 'none';
+                          document.getElementById('escol').style.display = 'none';
+                          document.getElementById('paren').style.display = 'block';
+                          document.getElementById('jorn').style.display = 'none';
+                          document.getElementById('carga1').style.display = 'none';
+                          document.getElementById('convoca').style.display = 'none';
+                          document.getElementById('ldifc').style.display = 'block';
                      }
                      else if(idb == 10)
                      {
@@ -493,7 +516,7 @@
 
 
 
-<div class="image-container set-full-height" style="background-image: url('assets/img/fondoint.png')" width="80%" height="90%">
+<div class="image-container set-full-height" style="background-image: url('assets/img/fondoint.jpg')" width="80%" height="90%">
 
     <!--   Creative Tim Branding   -->
 
