@@ -12,6 +12,18 @@
       body {
         font-family: 'Outfit', sans-serif;
       }
+
+      /* Estilos para permitir submenús en Bootstrap */
+      .dropdown-submenu {
+        position: relative;
+      }
+
+      .dropdown-submenu > .dropdown-menu {
+        top: 0;
+        left: 100%;
+        margin-left: 0.1rem;
+        margin-top: -0.1rem;
+      }
     </style>
 
 </head>
@@ -21,9 +33,6 @@
   <nav class="navbar navbar-expand-lg navbar-light bg-light">
    <div class="container-fluid">
     <!--<a class="navbar-brand" href="#">vivienda</a> -->
-
-
-
          <?php
 
          include("conecta.php");
@@ -34,7 +43,6 @@
           $menu = $_SESSION['menu'];
 
           $sql = "SELECT idsm,menu,opcion FROM menu WHERE id = '$menu'";
-
           $resultm = $conexion -> query ($sql);
           $i = 0;
 
@@ -43,6 +51,7 @@
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="nav navbar-nav " class="col-sm-2">
                 <?php $i = 0; while ($rowm = $resultm->fetch_assoc()) {
+
                    $pag = $rowm['opcion'];
                    $m = $rowm['menu'];
                    $op = $rowm['idsm'];
@@ -57,28 +66,46 @@
                    else {  $i++; ?>
                         
                     <?php if ($i == 1) { ?>
-                         <li class="nav-item dropdown">
+                        <li class="nav-item dropdown">
                           <a class="nav-link dropdown-toggle active" href="#" id="navbarDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                           Opciones
+                            Opciones
                           </a>
                           <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-                           <?php } ?>
-                         
-                            <li>
-                             <a class="dropdown-item active" href="<?php echo $pag ?>"><?php echo $m ?></a>
-                            </li>
-                            <?php if ($i == $resultm->num_rows ) { ?>
-                          </ul>
-                        </li>
-                   <?php
-                          }
-                      }
-                   } ?> 
+                      <?php }
+
+                        if ($m === 'Ajustar aprobador' && $rol == 2) { ?>
+                          <li class="dropdown-submenu">
+                            <a class="dropdown-item dropdown-toggle" href="#"><?php echo $m; ?></a>
+                            <ul class="dropdown-menu">
+                              <li><a class="dropdown-item" href="cargaMasivaColaboradores.php">Carga masiva de colaboradores</a></li>
+                            </ul>
+                          </li>
+                      <?php } else { ?>
+                          <li>
+                            <a class="dropdown-item <?php echo $m === 'Ajustar aprobador' ? 'dropdown-toggle' : ''; ?>" href="<?php echo $pag ?>"><?php echo $m ?></a>
+                          </li>
+                      <?php }
+                           if ($i == $resultm->num_rows) { ?>
+                            </ul>
+                          </li>
+                        <?php }}} ?>
             </ul>
         </div>
    </div>
  </nav>
 
    <script src="assets/js/bootstrap.bundle.min.js"></script>
+   <script>
+document.querySelectorAll('.dropdown-submenu').forEach(function (element) {
+  element.addEventListener('mouseenter', function () {
+    let submenu = element.querySelector('.dropdown-menu');
+    if (submenu) submenu.classList.add('show');
+  });
+  element.addEventListener('mouseleave', function () {
+    let submenu = element.querySelector('.dropdown-menu');
+    if (submenu) submenu.classList.remove('show');
+  });
+});
+</script>
 </body>
 </html>

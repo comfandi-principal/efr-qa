@@ -7,10 +7,6 @@
       $cli = $_SESSION['cli'];
       $rol = $_SESSION['rol'];
 
-      
-
-      
-
       if (!isset($cli)) {
      	header("Location: login.php");
       }
@@ -78,13 +74,9 @@
 	<link rel="icon" type="image/png" href="assets/img/logoefr.png">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
 	<title>Somos EFR</title>
-
-
-
 	<meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0' name='viewport' />
   <meta name="viewport" content="width=device-width" />
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 
