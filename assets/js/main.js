@@ -13,9 +13,11 @@ document.addEventListener('DOMContentLoaded', function() {
     const progressContainer = document.getElementById('progressContainer');
     const uploadProgress = document.getElementById('uploadProgress');
     const statusText = document.getElementById('statusText');
-    const statusCount = document.getElementById('statusCount');
+    const globalAlertContainer = document.getElementById('globalAlertContainer');
+    const globalAlertText = document.getElementById('globalAlertText');
+    const validationAlertContainer = document.getElementById('validationAlertContainer');
+    const validationAlertText = document.getElementById('validationAlertText');
     
-    // Manejar archivos soltados
     dropArea.addEventListener('drop', handleDrop, false);
     
     function handleDrop(e) {
@@ -24,7 +26,6 @@ document.addEventListener('DOMContentLoaded', function() {
         handleFiles(files);
     }
     
-    // Manejar archivos seleccionados
     fileInput.addEventListener('change', function() {
         handleFiles(this.files);
     });
@@ -59,9 +60,10 @@ document.addEventListener('DOMContentLoaded', function() {
             fileName.textContent = file.name;
             fileSize.textContent = formatFileSize(file.size);
             fileInfo.style.display = 'block';
-            
-            // Ocultar vista previa si estaba visible
+            fileInfo.style.marginBottom = '10px';
             previewContainer.style.display = 'none';
+            globalAlertContainer.style.display = 'none';
+            validationAlertContainer.style.display = 'none';
             
             // Habilitar botones
             btnPreview.disabled = false;
@@ -69,7 +71,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
     
-    // Formatear tamaño del archivo
+    // Formatear tamaño del archivo (para mostrar en vista previa)
     function formatFileSize(bytes) {
         if (bytes === 0) return '0 Bytes';
         const k = 1024;
@@ -78,66 +80,202 @@ document.addEventListener('DOMContentLoaded', function() {
         return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
     }
     
-    // Funcionalidad de previsualización
+    /* =========== Previsualización de archivo ==============
+       =============== ( Sólo FrontEnd) ===================== */
+
     btnPreview.addEventListener('click', function() {
-        if (fileInput.files.length > 0) {
-            const file = fileInput.files[0];
+    if (fileInput.files.length > 0) {
+        const file = fileInput.files[0];
+        
+        // Mostrar estados
+        btnPreview.disabled = true;
+        btnUpload.disabled = true;
+        previewContainer.style.display = 'block';
+        previewTableContainer.style.display = 'none';
+        progressContainer.style.display = 'block';
+        showStatus('loading');
+        updateProgress(0, 'Iniciando validación...', 0, 0);
+        
+        globalAlertContainer.style.display = 'none';
+        validationAlertContainer.style.display = 'none';
+        
+        // Crear FormData para enviar el archivo
+        const formData = new FormData();
+        formData.append('archivo', file);
+        
+        // Iniciar progreso
+        let progressValue = 0;
+        const progressMessages = [
+            'Validando estructura del archivo...',
+            'Verificando encabezados...',
+            'Comprobando formato CSV...',
+            'Analizando filas iniciales...',
+            'Buscando posibles errores...',
+            'Preparando vista previa...'
+        ];
+        
+        let messageIndex = 0;
+        const progressInterval = setInterval(() => {
+            progressValue = Math.min(progressValue + 1, 99);
             
-            // Mostrar estados
+            // Cambiar mensaje cada 20% de progreso
+            if (progressValue % 20 === 0 && messageIndex < progressMessages.length - 1) {
+                messageIndex++;
+            }
+            
+            updateProgress(
+                progressValue, 
+                `${progressMessages[messageIndex]} ${progressValue}%`,
+                0, 
+                0
+            );
+            
+            if (progressValue > 70) {
+                clearInterval(progressInterval);
+            }
+        }, 400);
+        
+        // Enviar al backend para procesar
+        fetch('Controllers/procesar_previsualizacion.php', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => {
+            clearInterval(progressInterval);
+            
+            if (!response.ok) {
+                throw new Error('Error en la respuesta del servidor');
+            }
+            return response.json();
+        })
+        .then(data => {
+            updateProgress(10, 'Procesando resultados...', 0, 0);
+            
+            // Pequeña pausa para mostrar el progreso
+            setTimeout(() => {
+                // Completar la barra hasta 100% con animación
+                let finalProgress = 10;
+                const finalInterval = setInterval(() => {
+                    finalProgress = Math.min(finalProgress + 2, 100);
+                    
+                    let message = '';
+                    
+                    if (finalProgress > 85 &&  finalProgress < 96 ) {
+                        message = `Finalizando... ${finalProgress}%`;
+                    } else if (finalProgress > 94 && finalProgress > 99) {
+                        message = '¡Proceso completado!';
+                    }
+                    else {
+                        message = 'Procesando archivo...';
+                    }
+                        
+                    updateProgress(finalProgress, message, 0, 0);
+                    
+                    if (finalProgress >= 100) {
+                        clearInterval(finalInterval);
+                        
+                        // Mostrar resultados después de completar la animación
+                        if (data.status === 'success') {
+                            renderPreviewTable(data);
+                            showStatus('success', 'Archivo procesado correctamente');
+                            
+                            // Mostrar alerta global si hay duplicados
+                            if (data.duplicates && (data.duplicates.cedula.length > 0 || data.duplicates.codigo.length > 0)) {
+                                let alertMessage = '<strong>Se encontraron datos duplicados:</strong><br>';
+                                
+                                if (data.duplicates.cedula.length > 0) {
+                                    alertMessage += `- <strong>Cédulas duplicadas:</strong> `;
+                                    alertMessage += data.duplicates.cedula.map(dup => 
+                                        `${dup.valor} (filas: ${dup.filas.join(', ')})`
+                                    ).join(', ');
+                                    alertMessage += '<br>';
+                                }
+                                
+                                if (data.duplicates.codigo.length > 0) {
+                                    alertMessage += `- <strong>Códigos duplicados:</strong> `;
+                                    alertMessage += data.duplicates.codigo.map(dup => 
+                                        `${dup.valor} (filas: ${dup.filas.join(', ')})`
+                                    ).join(', ');
+                                    alertMessage += '<br>';
+                                }
+                                
+                                alertMessage += 'Por favor corrija los datos duplicados antes de continuar.';
+                                globalAlertText.innerHTML = alertMessage;
+                                globalAlertContainer.style.display = 'block';
+                            }
+                            
+                            // Mostrar errores de validación si existen
+                            if (data.validation_errors && data.validation_errors.length > 0) {
+                                showValidationErrors(data.validation_errors);
+                            }
+                            
+                            // Si hay errores, deshabilitar botones
+                            if ((data.validation_errors && data.validation_errors.length > 0) || 
+                                (data.duplicates && (data.duplicates.cedula.length > 0 || data.duplicates.codigo.length > 0))) {
+                                btnPreview.disabled = true;
+                                btnUpload.disabled = true;
+                            } else {
+                                btnPreview.disabled = false;
+                                btnUpload.disabled = false;
+                            }
+                        } else {
+                            // Mostrar mensaje de error
+                            showStatus('error', data.message || 'Error al procesar el archivo');
+                            
+                            if (data.validation_errors && data.validation_errors.length > 0) {
+                                showValidationErrors(data.validation_errors);
+                            } else {
+                                showValidationErrors([data.message]);
+                            }
+                            
+                            btnPreview.disabled = true;
+                            btnUpload.disabled = true;
+                        }
+                    }
+                }, 400); // Actualizar cada 1/4 de segundo para animación final
+            }, 600); // Pequeña pausa antes de comenzar la animación final
+        })
+        .catch(error => {
+            clearInterval(progressInterval);
+            showStatus('error', error.message || 'Ocurrió un error al procesar el archivo');
+            updateProgress(0, 'Error', 0, 0);
+            console.error('Error:', error);
+            
+            showValidationErrors([error.message || 'Error desconocido']);
             btnPreview.disabled = true;
             btnUpload.disabled = true;
-            previewContainer.style.display = 'block';
-            previewTableContainer.style.display = 'none';
-            progressContainer.style.display = 'block';
-            
-            // Crear FormData para enviar el archivo
-            const formData = new FormData();
-            formData.append('archivo', file);
-            
-            // Función para verificar progreso
-            let progressInterval = null;
-            
-            // Enviar al backend para procesar
-            fetch('controllers/procesar_previsualizacion.php', {
-                method: 'POST',
-                body: formData
-            })
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error('Error en la respuesta del servidor');
-                }
-                return response.json();
-            })
-            .then(data => {
-                clearInterval(progressInterval);
-                
-                if (data.status === 'success') {
-                    // Mostrar tabla con los datos procesados
-                    renderPreviewTable(data);
-                    showStatus('success', 'Archivo procesado correctamente');
-                    updateProgress(100, 'Completado', data.rowCount, data.rowCount);
-                } else {
-                    // Mostrar mensaje de error
-                    showStatus('error', data.message || 'Error al procesar el archivo');
-                    updateProgress(0, 'Error', 0, 0);
-                }
-            })
-            .catch(error => {
-                clearInterval(progressInterval);
-                showStatus('error', error.message || 'Ocurrió un error al procesar el archivo');
-                updateProgress(0, 'Error', 0, 0);
-                console.error('Error:', error);
-            })
-            .finally(() => {
-                btnPreview.disabled = false;
-                btnUpload.disabled = false;
-            });
-        } else {
-            showError('Archivo no seleccionado', 'Por favor, selecciona un archivo primero');
-        }
-    });
+        });
+    } else {
+        showError('Archivo no seleccionado', 'Por favor, selecciona un archivo primero');
+    }
+});
     
-    // Renderizar tabla de vista previa con datos del backend
+    // Función genérica para mostrar errores de validación
+    function showValidationErrors(errors) {
+        if (errors.length > 0) {
+            let errorMessage = '<strong>Se encontraron errores en el archivo:</strong><br><ul>';
+            
+            // Limitar a 10 errores para no saturar
+            const maxErrors = 10;
+            const displayedErrors = errors.slice(0, maxErrors);
+            
+            displayedErrors.forEach(error => {
+                errorMessage += `<li>${error}</li>`;
+            });
+            
+            if (errors.length > maxErrors) {
+                errorMessage += `<li>... y ${errors.length - maxErrors} más</li>`;
+            }
+            
+            errorMessage += '</ul>';
+            validationAlertText.innerHTML = errorMessage;
+            validationAlertContainer.style.display = 'block';
+        } else {
+            validationAlertContainer.style.display = 'none';
+        }
+    }
+    
+    // Renderizar tabla de vista previa con datos (del backend)
     function renderPreviewTable(data) {
         // Limpiar tabla anterior
         previewTable.innerHTML = '';
@@ -150,14 +288,47 @@ document.addEventListener('DOMContentLoaded', function() {
         headerRow += '</tr>';
         previewTable.innerHTML = headerRow;
         
+        // Variables para detectar duplicados
+        const cedulas = {};
+        const codigos = {};
+        
         // Añadir filas de datos
-        data.rows.forEach(row => {
+        data.rows.forEach((row, rowIndex) => {
             const tr = document.createElement('tr');
             
-            // Si hay errores en la fila, resaltar
+            // Verificar errores en la fila (del backend)
             if (row.errores && row.errores.length > 0) {
-                tr.classList.add('table-primary');
+                tr.classList.add('table-danger');
                 tr.setAttribute('data-toggle', 'tooltip');
+                tr.setAttribute('title', 'Esta fila contiene errores');
+            }
+            
+            // Verificar duplicados para cédula
+            if (row.data.cedula) {
+                if (cedulas[row.data.cedula]) {
+                    if (!tr.classList.contains('table-danger')) {
+                        tr.classList.add('table-danger');
+                        tr.setAttribute('data-toggle', 'tooltip');
+                        tr.setAttribute('title', 'Cédula duplicada');
+                    }
+                    cedulas[row.data.cedula].push(rowIndex + 1);
+                } else {
+                    cedulas[row.data.cedula] = [rowIndex + 1];
+                }
+            }
+            
+            // Verificar duplicados para código
+            if (row.data.codigo) {
+                if (codigos[row.data.codigo]) {
+                    if (!tr.classList.contains('table-danger')) {
+                        tr.classList.add('table-danger');
+                        tr.setAttribute('data-toggle', 'tooltip');
+                        tr.setAttribute('title', 'Código duplicado');
+                    }
+                    codigos[row.data.codigo].push(rowIndex + 1);
+                } else {
+                    codigos[row.data.codigo] = [rowIndex + 1];
+                }
             }
             
             // Añadir celdas
@@ -173,7 +344,6 @@ document.addEventListener('DOMContentLoaded', function() {
                     const erroresColumna = row.errores.filter(e => e.columna === header).map(e => e.mensaje);
                     td.setAttribute('title', erroresColumna.join('\n'));
                 }
-                
                 tr.appendChild(td);
             });
             
@@ -190,12 +360,12 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
     
-    // Cerrar vista previa
+    // Botón cerrar vista previa
     closePreview.addEventListener('click', function() {
         previewContainer.style.display = 'none';
     });
     
-    // Error genérico SweetAlert
+    // Mostrar error genérico con SweetAlert
     function showError(title, message) {
         Swal.fire({
             icon: 'error',
@@ -211,15 +381,16 @@ document.addEventListener('DOMContentLoaded', function() {
         fileInput.value = '';
         fileInfo.style.display = 'none';
         previewContainer.style.display = 'none';
+        globalAlertContainer.style.display = 'none';
+        validationAlertContainer.style.display = 'none';
         btnPreview.disabled = true;
         btnUpload.disabled = true;
     }
     
-    // Actualizar barra de progreso
+    // Barra de progreso
     function updateProgress(percentage, message, processed, total) {
         uploadProgress.style.width = `${percentage}%`;
         statusText.textContent = message;
-        statusCount.textContent = `${processed}/${total} registros`;
         
         // Cambiar color según el progreso
         uploadProgress.classList.remove('bg-primary', 'bg-warning', 'bg-success', 'bg-danger');
@@ -249,12 +420,12 @@ document.addEventListener('DOMContentLoaded', function() {
             success: 'successStatus'
         };
         
-        // Ocultar todos primero
+        // Ocultar todo
         Object.values(statusMap).forEach(id => {
             document.getElementById(id).style.display = 'none';
         });
         
-        // Mostrar el solicitado
+        // Mostrar
         const statusElement = document.getElementById(statusMap[type]);
         if (statusElement) {
             statusElement.style.display = 'flex';
@@ -265,7 +436,159 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         }
     }
- 
+    
+  /* ================ Envío del formulario ===================
+     ======== (carga real por POST hacia el backend) ========= */
+
+    const form = document.getElementById('formCargaMasiva');
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        if (fileInput.files.length > 0) {
+            // Mostrar estados
+            btnPreview.disabled = true;
+            btnUpload.disabled = true;
+            previewContainer.style.display = 'block';
+            previewTableContainer.style.display = 'none';
+            progressContainer.style.display = 'block';
+            showStatus('loading');
+            updateProgress(0, 'Preparando carga...', 0, 0);
+            
+            // Ocultar alertas previas
+            globalAlertContainer.style.display = 'none';
+            validationAlertContainer.style.display = 'none';
+            
+            const formData = new FormData(this);
+            
+            // Iniciar progreso
+            let progressValue = 0;
+            const progressMessages = [
+                'Preparando datos...',
+                'Validando estructura...',
+                'Comprobando requisitos...',
+                'Inicializando sistema...',
+                'Listo para comenzar carga...'
+            ];
+            
+            let messageIndex = 0;
+            const progressInterval = setInterval(() => {
+                progressValue = Math.min(progressValue + 1, 99);
+                
+                // Cambiar mensaje cada 20% de progreso
+                if (progressValue % 20 === 0 && messageIndex < progressMessages.length - 1) {
+                    messageIndex++;
+                }
+                
+                updateProgress(
+                    progressValue, 
+                    `${progressMessages[messageIndex]} ${progressValue}%`,
+                    0, 
+                    0
+                );
+                
+                if (progressValue >= 70) {
+                    clearInterval(progressInterval);
+                }
+            }, 1000);
+            
+            const xhr = new XMLHttpRequest();
+            
+            // Evento de progreso (para archivos grandes)
+            xhr.upload.addEventListener('progress', function(e) {
+                if (e.lengthComputable) {
+                    // Calcular porcentaje real para que empiece desde 10%
+                    const realPercent = Math.round((e.loaded / e.total) * 60);
+                    const totalPercent = 10 + realPercent;
+                    
+                    let message = 'Subiendo archivo...';
+                    if (totalPercent < 70) message = 'Subiendo archivo...';
+                    else if (totalPercent < 90) message = 'Procesando datos...';
+                    else message = 'Finalizando...';
+                    
+                    updateProgress(totalPercent, `${message} ${totalPercent}%`, 0, 0);
+                }
+            });
+            
+            // Respuesta del servidor
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === 4) {
+                    clearInterval(progressInterval);
+                    
+                    if (xhr.status === 200) {
+                        try {
+                            const response = JSON.parse(xhr.responseText);
+                            
+                            // Animación final más lenta
+                            let finalProgress = 90;
+                            const finalInterval = setInterval(() => {
+                                finalProgress = Math.min(finalProgress + 1, 100);
+                                
+                                const message = finalProgress < 100 
+                                    ? `Finalizando... ${finalProgress}%`
+                                    : '¡Carga completada!';
+                                
+                                updateProgress(finalProgress, message, 0, 0);
+                                
+                                if (finalProgress >= 100) {
+                                    clearInterval(finalInterval);
+                                    
+                                    // Manejar respuesta
+                                    if (response.status === 'success') {
+                                        showStatus('success', response.message);
+                                        
+                                        // Resetear formulario después de 6 segundos
+                                        setTimeout(() => {
+                                            resetFileInput();
+                                            previewContainer.style.display = 'none';
+                                        }, 6000);
+                                    } else {
+                                        showStatus('error', response.message);
+                                        
+                                        // Mostrar errores de validación
+                                        if (response.errors && response.errors.length > 0) {
+                                            showValidationErrors(response.errors);
+                                        } else {
+                                            showValidationErrors([response.message]);
+                                        }
+                                    }
+                                }
+                            }, 600); // Actualizar cada 1/6 de segundo para animación final
+                        } catch (e) {
+                            showStatus('error', 'Error procesando respuesta');
+                            console.error('Error parsing response:', e);
+                            showValidationErrors(['Error al procesar la respuesta del servidor']);
+                        }
+                    } else {
+                        showStatus('error', `Error de servidor: ${xhr.status}`);
+                        updateProgress(0, 'Error de conexión', 0, 0);
+                        showValidationErrors([`Error de servidor: ${xhr.status}`]);
+                    }
+                    
+                    // Rehabilitar botones solo si hay un error (para permitir reintentar)
+                    btnPreview.disabled = false;
+                    btnUpload.disabled = false;
+                }
+            };
+            
+            // Manejar errores de red
+            xhr.onerror = function() {
+                clearInterval(progressInterval);
+                showStatus('error', 'Error de red');
+                updateProgress(0, 'Error de conexión', 0, 0);
+                showValidationErrors(['Error de red al intentar conectar con el servidor']);
+                btnPreview.disabled = false;
+                btnUpload.disabled = false;
+            };
+            
+            // Enviar la petición
+            xhr.open('POST', this.action, true);
+            xhr.send(formData);
+        } else {
+            showStatus('error', 'No se seleccionó ningún archivo');
+            btnPreview.disabled = false;
+            btnUpload.disabled = false;
+        }
+    });
 });
 
 // Genera descarga de CSV de ejemplo

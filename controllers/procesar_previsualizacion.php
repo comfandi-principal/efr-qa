@@ -9,7 +9,12 @@ $response = [
     'headers' => [],
     'normalized_headers' => [],
     'rows' => [],
-    'rowCount' => 0
+    'rowCount' => 0,
+    'duplicates' => [
+        'cedula' => [],
+        'codigo' => []
+    ],
+    'validation_errors' => []
 ];
 
 try {
@@ -33,7 +38,7 @@ try {
 
     // Validar tamaño
     if ($file['size'] > 10 * 1024 * 1024) {
-        throw new Exception('El archivo es demasiado grande (máximo 10MB)');
+        throw new Exception('El archivo es demasiado grande (máximo 10Mb)');
     }
 
     // Abrir el archivo CSV
@@ -46,6 +51,7 @@ try {
         throw new Exception('El archivo CSV está vacío');
     }
 
+    // Normalizar cabeceras
     $normalizedHeaders = array_map(function($header) {
         return trim(mb_strtolower($header));
     }, $headers);
@@ -62,7 +68,7 @@ try {
         'codigo lider'
     ];
 
-    // columnas faltantes?
+    // Verificar columnas faltantes
     $missingColumns = [];
     foreach ($requiredColumns as $col) {
         if (!in_array($col, $normalizedHeaders)) {
@@ -78,72 +84,145 @@ try {
     $response['headers'] = $headers;
     $response['normalized_headers'] = $normalizedHeaders;
 
+    // Arrays para detectar duplicados
+    $cedulas = [];
+    $codigos = [];
+
     // Procesar filas
     $rowCount = 0;
-    $maxRows = 500; // Límite para previsualización
+    $maxRows = 100; // Límite de filas para previsualización
+    $erroresGenerales = [];
+    
     while (($data = fgetcsv($handle)) !== false && $rowCount < $maxRows) {
         $rowData = [];
-        $errores = [];
+        $erroresFila = [];
 
+        // Asociar datos con cabeceras
         foreach ($normalizedHeaders as $index => $header) {
             $value = isset($data[$index]) ? trim($data[$index]) : '';
             $rowData[$header] = $value;
         }
 
-        // Validaciones
+        // ============= Validaciones ====================
+
+        // Validaciones para cédula
         if (empty($rowData['cedula'])) {
-            $errores[] = ['columna' => 'cedula', 'mensaje' => 'cédula es obligatoria'];
-        } elseif (!preg_match('/^\d{8}$/', $rowData['cedula'])) {
-            $errores[] = ['columna' => 'cedula', 'mensaje' => 'cédula debe tener 8 dígitos'];
+            $erroresFila[] = ['columna' => 'cedula', 'mensaje' => 'cédula es obligatoria'];
+            $erroresGenerales[] = "Fila " . ($rowCount + 1) . ": Cédula es obligatoria";
+        } elseif (!is_numeric($rowData['cedula'])) {
+            $erroresFila[] = ['columna' => 'cedula', 'mensaje' => 'Cédula debe contener solo números'];
+            $erroresGenerales[] = "Fila " . ($rowCount + 1) . ": Cédula debe contener solo números";
+        } elseif (!preg_match('/^\d{1,12}$/', $rowData['cedula'])) {
+            $erroresFila[] = ['columna' => 'cedula', 'mensaje' => 'Cédula debe tener máximo 12 dígitos'];
+            $erroresGenerales[] = "Fila " . ($rowCount + 1) . ": Cédula debe tener máximo 12 dígitos";
         }
 
+        // Validaciones para código
         if (empty($rowData['codigo'])) {
-            $errores[] = ['columna' => 'codigo', 'mensaje' => 'Código es obligatorio'];
+            $erroresFila[] = ['columna' => 'codigo', 'mensaje' => 'Código es obligatorio'];
+            $erroresGenerales[] = "Fila " . ($rowCount + 1) . ": Código es obligatorio";
+        } elseif (!is_numeric($rowData['codigo'])) {
+            $erroresFila[] = ['columna' => 'codigo', 'mensaje' => 'Código debe contener solo números'];
+            $erroresGenerales[] = "Fila " . ($rowCount + 1) . ": Código debe contener solo números";
+        } elseif (!preg_match('/^\d{1,10}$/', $rowData['codigo'])) {
+            $erroresFila[] = ['columna' => 'codigo', 'mensaje' => 'Código debe tener máximo 10 dígitos'];
+            $erroresGenerales[] = "Fila " . ($rowCount + 1) . ": Código debe tener máximo 10 dígitos";
         }
         
         if (empty($rowData['nombre completo'])) {
-            $errores[] = ['columna' => 'nombre completo', 'mensaje' => 'Nombre completo es obligatorio'];
+            $erroresFila[] = ['columna' => 'nombre completo', 'mensaje' => 'Nombre completo es obligatorio'];
+            $erroresGenerales[] = "Fila " . ($rowCount + 1) . ": Nombre completo es obligatorio";
         }
         
         if (empty($rowData['direccion'])) {
-            $errores[] = ['columna' => 'direccion', 'mensaje' => 'Dirección es obligatoria'];
+            $erroresFila[] = ['columna' => 'direccion', 'mensaje' => 'Dirección es obligatoria'];
+            $erroresGenerales[] = "Fila " . ($rowCount + 1) . ": Dirección es obligatoria";
         }
         
         if (empty($rowData['gerencia'])) {
-            $errores[] = ['columna' => 'gerencia', 'mensaje' => 'Gerencia es obligatoria'];
+            $erroresFila[] = ['columna' => 'gerencia', 'mensaje' => 'Gerencia es obligatoria'];
+            $erroresGenerales[] = "Fila " . ($rowCount + 1) . ": Gerencia es obligatoria";
         }
         
         if (empty($rowData['jefatura'])) {
-            $errores[] = ['columna' => 'jefatura', 'mensaje' => 'Jefatura es obligatoria'];
+            $erroresFila[] = ['columna' => 'jefatura', 'mensaje' => 'Jefatura es obligatoria'];
+            $erroresGenerales[] = "Fila " . ($rowCount + 1) . ": Jefatura es obligatoria";
         }
         
         if (empty($rowData['coordinacion'])) {
-            $errores[] = ['columna' => 'coordinacion', 'mensaje' => 'Coordinación es obligatoria'];
+            $erroresFila[] = ['columna' => 'coordinacion', 'mensaje' => 'Coordinación es obligatoria'];
+            $erroresGenerales[] = "Fila " . ($rowCount + 1) . ": Coordinación es obligatoria";
         }
         
         if (empty($rowData['codigo lider'])) {
-            $errores[] = ['columna' => 'codigo lider', 'mensaje' => 'Código líder es obligatorio'];
+            $erroresFila[] = ['columna' => 'codigo lider', 'mensaje' => 'Código líder es obligatorio'];
+            $erroresGenerales[] = "Fila " . ($rowCount + 1) . ": Código líder es obligatorio";
         } elseif (!is_numeric($rowData['codigo lider'])) {
-            $errores[] = ['columna' => 'codigo lider', 'mensaje' => 'Código líder debe ser numérico'];
+            $erroresFila[] = ['columna' => 'codigo lider', 'mensaje' => 'Código líder debe ser numérico'];
+            $erroresGenerales[] = "Fila " . ($rowCount + 1) . ": Código líder debe ser numérico";
+        }
+
+        // Guardar valores para verificar duplicados
+        if (!empty($rowData['cedula'])) {
+            if (!isset($cedulas[$rowData['cedula']])) {
+                $cedulas[$rowData['cedula']] = [];
+            }
+            $cedulas[$rowData['cedula']][] = $rowCount + 1;
+        }
+
+        if (!empty($rowData['codigo'])) {
+            if (!isset($codigos[$rowData['codigo']])) {
+                $codigos[$rowData['codigo']] = [];
+            }
+            $codigos[$rowData['codigo']][] = $rowCount + 1;
         }
 
         // Guardar fila
         $response['rows'][] = [
             'data' => $rowData,
-            'errores' => $errores
+            'errores' => $erroresFila
         ];
         $rowCount++;
     }
 
     fclose($handle);
 
-    // Si se procesaron filas, marcar como éxito
-    $response['status'] = 'success';
-    $response['message'] = 'Archivo procesado correctamente';
     $response['rowCount'] = $rowCount;
+
+    // Agregar duplicados a la respuesta
+    foreach ($cedulas as $cedula => $filas) {
+        if (count($filas) > 1) {
+            $response['duplicates']['cedula'][] = [
+                'valor' => $cedula,
+                'filas' => $filas
+            ];
+        }
+    }
+
+    foreach ($codigos as $codigo => $filas) {
+        if (count($filas) > 1) {
+            $response['duplicates']['codigo'][] = [
+                'valor' => $codigo,
+                'filas' => $filas
+            ];
+        }
+    }
+
+    // Agregar errores generales a la respuesta
+    $response['validation_errors'] = $erroresGenerales;
+
+    // Si no hay errores, marcar como éxito
+    if (empty($erroresGenerales)) {
+        $response['status'] = 'success';
+        $response['message'] = 'Archivo procesado correctamente';
+    } else {
+        $response['status'] = 'error';
+        $response['message'] = 'Se encontraron errores en el archivo';
+    }
 
 } catch (Exception $e) {
     $response['message'] = $e->getMessage();
+    $response['validation_errors'] = [$e->getMessage()];
 }
 
 echo json_encode($response);
