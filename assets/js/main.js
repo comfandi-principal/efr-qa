@@ -291,7 +291,8 @@ document.addEventListener('DOMContentLoaded', function() {
         // Variables para detectar duplicados
         const cedulas = {};
         const codigos = {};
-        
+        const correos = {};
+
         // Añadir filas de datos
         data.rows.forEach((row, rowIndex) => {
             const tr = document.createElement('tr');
@@ -328,6 +329,20 @@ document.addEventListener('DOMContentLoaded', function() {
                     codigos[row.data.codigo].push(rowIndex + 1);
                 } else {
                     codigos[row.data.codigo] = [rowIndex + 1];
+                }
+            }
+
+            // Verificar duplicados para correo
+            if (row.data.correo) {
+                if (correos[row.data.correo]) {
+                    if (!tr.classList.contains('table-danger')) {
+                        tr.classList.add('table-danger');
+                        tr.setAttribute('data-toggle', 'tooltip');
+                        tr.setAttribute('title', 'Correo duplicado');
+                    }
+                    correos[row.data.correo].push(rowIndex + 1);
+                } else {
+                    correos[row.data.correo] = [rowIndex + 1];
                 }
             }
             
@@ -431,14 +446,16 @@ document.addEventListener('DOMContentLoaded', function() {
             statusElement.style.display = 'flex';
             if (type === 'error') {
                 document.getElementById('errorText').textContent = message;
+                btnPreview.disabled = true;
+                btnUpload.disabled = true;
             } else if (type === 'success') {
                 document.getElementById('successText').textContent = message;
             }
         }
     }
     
-  /* ================ Envío del formulario ===================
-     ======== (carga real por POST hacia el backend) ========= */
+    /* ================ Envío del formulario ===================
+       ======== (carga real por POST hacia el backend) ========= */
 
     const form = document.getElementById('formCargaMasiva');
     form.addEventListener('submit', function(e) {
@@ -536,23 +553,65 @@ document.addEventListener('DOMContentLoaded', function() {
                                     if (response.status === 'success') {
                                         showStatus('success', response.message);
                                         
-                                        // Resetear formulario después de 6 segundos
+                                        // Mostrar SweetAlert con resumen
+                                        Swal.fire({
+                                            icon: 'success',
+                                            title: 'Carga completada',
+                                            html: response.message,
+                                            confirmButtonText: 'Aceptar'
+                                        });
+                                        
+                                        // Resetear formulario después de 4 segundos
                                         setTimeout(() => {
                                             resetFileInput();
                                             previewContainer.style.display = 'none';
-                                        }, 6000);
+                                        }, 4000);
                                     } else {
                                         showStatus('error', response.message);
                                         
                                         // Mostrar errores de validación
-                                        if (response.errors && response.errors.length > 0) {
+                                        if (response.validation_errors && response.validation_errors.length > 0) {
+                                            showValidationErrors(response.validation_errors);
+                                        } 
+                                        // También mostrar duplicados si existen
+                                        else if (response.duplicates) {
+                                            const duplicateErrors = [];
+                                            
+                                            if (response.duplicates.cedula && response.duplicates.cedula.length > 0) {
+                                                response.duplicates.cedula.forEach(dup => {
+                                                    duplicateErrors.push(`Cédula duplicada: ${dup.valor} (filas: ${dup.filas.join(', ')})`);
+                                                });
+                                            }
+                                            
+                                            if (response.duplicates.codigo && response.duplicates.codigo.length > 0) {
+                                                response.duplicates.codigo.forEach(dup => {
+                                                    duplicateErrors.push(`Código duplicado: ${dup.valor} (filas: ${dup.filas.join(', ')})`);
+                                                });
+                                            }
+                                            
+                                            if (response.duplicates.correo && response.duplicates.correo.length > 0) {
+                                                response.duplicates.correo.forEach(dup => {
+                                                    duplicateErrors.push(`Correo duplicado: ${dup.valor} (filas: ${dup.filas.join(', ')})`);
+                                                });
+                                            }
+                                            
+                                            if (duplicateErrors.length > 0) {
+                                                showValidationErrors(duplicateErrors);
+                                            }
+                                        }
+                                        // Mostrar errores de inserción
+                                        else if (response.insert_errors && response.insert_errors.length > 0) {
+                                            showValidationErrors(response.insert_errors);
+                                        }
+                                        // Mantener compatibilidad con formato anterior
+                                        else if (response.errors && response.errors.length > 0) {
                                             showValidationErrors(response.errors);
                                         } else {
                                             showValidationErrors([response.message]);
                                         }
                                     }
                                 }
-                            }, 600); // Actualizar cada 1/6 de segundo para animación final
+                            }, 600);
                         } catch (e) {
                             showStatus('error', 'Error procesando respuesta');
                             console.error('Error parsing response:', e);
