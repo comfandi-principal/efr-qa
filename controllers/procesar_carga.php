@@ -268,64 +268,105 @@ try {
        =========== para crear colaboradores en bdd (Insert) ===== */
     
     $insertedCount = 0;
+    $updatedCount = 0;
     $insertErrors = [];
+    $updateErrors = [];
+    $dbDuplicates = [];
 
     try {
-        // Traer colaboradores existentes en la base de datos (CRUD)
-        $listaColaboradores = $crud->listarTodo();
-
-        // Prepara arrays para búsqueda rápida
-        $existingCedulas = array_column($listaColaboradores, 'cedula');
-        $existingCodigos = array_column($listaColaboradores, 'codigo');
-        $existingCorreos = array_column($listaColaboradores, 'correo');
-
         $newRows = [];
-        $dbDuplicates = [];
+        $rowsToUpdate = [];
 
-        // Comparar cada fila con la base de datos
         foreach ($rowsToInsert as $rowInfo) {
             $row = $rowInfo['data'];
             $rowNumber = $rowInfo['row_number'];
-            $isDuplicate = false;
-            $duplicateReasons = [];
+            
+            // Buscar por código, cédula o correo
+            $colaboradorExistente = $crud->buscarPorIdentificadores(
+                $row['codigo'],
+                $row['cedula'],
+                $row['correo']
+            );
 
-            // Verificar si ya existe en la base de datos
-            if (in_array($row['cedula'], $existingCedulas)) {
-                $isDuplicate = true;
-                $duplicateReasons[] = 'cedula';
-            }
-            
-            if (in_array($row['codigo'], $existingCodigos)) {
-                $isDuplicate = true;
-                $duplicateReasons[] = 'codigo';
-            }
-            
-            if (in_array($row['correo'], $existingCorreos)) {
-                $isDuplicate = true;
-                $duplicateReasons[] = 'correo';
-            }
-            
-            if ($isDuplicate) {
-                $response['summary']['duplicates']++;
-                $dbDuplicates[] = [
-                    'row_number' => $rowNumber,
-                    'reasons' => $duplicateReasons,
-                    'data' => [
-                        'cedula' => $row['cedula'],
-                        'codigo' => $row['codigo'],
-                        'correo' => $row['correo']
-                    ]
+            if ($colaboradorExistente) {
+                // Verificar si hay cambios en los campos
+                $camposCambiados = [];
+                
+                // Definir campos a comparar
+                $camposComparar = [
+                    'codigo', 'cedula', 'nombres', 'cargo', 'direccion',
+                    'gerencia', 'jefatura', 'coordinacion', 'codcargo', 'correo'
                 ];
+                
+                foreach ($camposComparar as $campo) {
+                    $valorBD = $colaboradorExistente[$campo] ?? '';
+                    // Mapear campo 'nombres' a 'nombre completo' del CSV
+                    $mapeoCampos = [
+                        'nombres' => 'nombre completo',
+                        'codcargo' => 'codigo lider'
+                    ];
+                    $campoCSV = isset($mapeoCampos[$campo]) ? $mapeoCampos[$campo] : $campo;
+                    $valorCSV = $row[$campoCSV];
+                    
+                    if ($valorBD != $valorCSV) {
+                        $camposCambiados[$campo] = [
+                            'bd' => $valorBD,
+                            'csv' => $valorCSV
+                        ];
+                    }
+                }
+                
+                // Verificar contraseña
+                $passwordCambiada = false;
+                if (!password_verify($row['contrasena'], $colaboradorExistente['contrasena'])) {
+                    $passwordCambiada = true;
+                }
+
+                // Si hay cambios, preparar para actualización
+                if (!empty($camposCambiados) || $passwordCambiada) {
+                    $colabActualizar = new Colaborador();
+                    $colabActualizar->setCodigo($row['codigo']);
+                    $colabActualizar->setCedula($row['cedula']);
+                    $colabActualizar->setNombres($row['nombre completo']);
+                    $colabActualizar->setCargo($row['cargo']);
+                    $colabActualizar->setDireccion($row['direccion']);
+                    $colabActualizar->setGerencia($row['gerencia']);
+                    $colabActualizar->setJefatura($row['jefatura']);
+                    $colabActualizar->setCoordinacion($row['coordinacion']);
+                    $colabActualizar->setCodCargo($row['codigo lider']);
+                    $colabActualizar->setCorreo($row['correo']);
+                    
+                    // Actualizar contraseña solo si cambió
+                    if ($passwordCambiada) {
+                        $hashedPassword = password_hash($row['contrasena'], PASSWORD_DEFAULT);
+                        $colabActualizar->setContrasena($hashedPassword);
+                    } else {
+                        $colabActualizar->setContrasena($colaboradorExistente['contrasena']);
+                    }
+
+                    $rowsToUpdate[] = [
+                        'colaborador' => $colabActualizar,
+                        'row_number' => $rowNumber,
+                        'codigo_original' => $colaboradorExistente['codigo'],
+                        'changes' => $camposCambiados
+                    ];
+                } else {
+                    // Sin cambios, contar como duplicado
+                    $response['summary']['duplicates']++;
+                    $response['summary']['duplicate_details'][] = [
+                        'row_number' => $rowNumber,
+                        'motivo' => 'Registro existente sin cambios'
+                    ];
+                }
             } else {
+                // Nuevo registro
                 $newRows[] = $rowInfo;
             }
         }
 
-        $response['summary']['duplicate_details'] = $dbDuplicates;
         $response['summary']['new'] = count($newRows);
 
-        // Insertar solo los nuevos registros (existentes en CSV pero no en BDD)
-
+        // Insertar nuevos registros
         foreach ($newRows as $rowInfo) {
             $row = $rowInfo['data'];
             $rowNumber = $rowInfo['row_number'];
@@ -340,63 +381,79 @@ try {
             $colaborador->setJefatura($row['jefatura']);
             $colaborador->setCoordinacion($row['coordinacion']);
             $colaborador->setCodCargo($row['codigo lider']);
-            // Encriptar contraseña
+            $colaborador->setCorreo($row['correo']);
+            
             $hashedPassword = password_hash($row['contrasena'], PASSWORD_DEFAULT);
             $colaborador->setContrasena($hashedPassword);
-            $colaborador->setCorreo($row['correo']);
+            
             if ($crud->crearColaborador($colaborador)) {
                 $insertedCount++;
             } else {
                 $errorMsg = "Fila $rowNumber: " . $conexion->error;
-                error_log($errorMsg);
                 $insertErrors[] = $errorMsg;
                 $response['summary']['errors']++;
             }
         }
-        // Guardar errores de creación Colaborador
-        if (!empty($insertErrors)) {
-            $response['insert_errors'] = $insertErrors;
+
+        // Actualizar registros existentes
+        foreach ($rowsToUpdate as $updateInfo) {
+            if ($crud->actualizarColaborador(
+                $updateInfo['colaborador'], 
+                $updateInfo['codigo_original']
+            )) {
+                $updatedCount++;
+            } else {
+                $errorMsg = "Fila {$updateInfo['row_number']}: " . $conexion->error;
+                $updateErrors[] = $errorMsg;
+                $response['summary']['errors']++;
+            }
+        }
+
+        $response['summary']['updated'] = $updatedCount;
+        $response['processed'] = $insertedCount + $updatedCount;
+
+        // Construir mensaje de resumen
+        $newCount = $insertedCount;
+        $updatedCountVal = $updatedCount;
+        $duplicateCount = $response['summary']['duplicates'];
+        $errorCount = $response['summary']['errors'];
+        
+        $message = "Resumen de carga: ";
+        $message .= "<strong>$newCount nuevos</strong> colaboradores. ";
+        $message .= "<strong>$updatedCountVal actualizados</strong>. ";
+        
+        if ($duplicateCount > 0) {
+            $message .= "<strong>$duplicateCount duplicados</strong> (sin cambios). ";
+        }
+        
+        if ($errorCount > 0) {
+            $message .= "<strong>$errorCount errores</strong> durante el cargue. ";
+        }
+        
+        $response['message'] = $message;
+
+        if ($insertedCount > 0 || $updatedCountVal > 0) {
+            $response['status'] = 'success';
+        } else {
+            $response['status'] = 'error';
+            if ($duplicateCount > 0) {
+                $response['message'] = "No se agregó ni actualizó ningún colaborador. Se encontraron $duplicateCount registros existentes sin cambios.";
+            } else if ($errorCount > 0) {
+                $response['message'] = "No se agregó ni actualizó ningún colaborador debido a errores.";
+            } else {
+                $response['message'] = "No se realizaron operaciones en la base de datos.";
+            }
         }
 
     } catch (Exception $e) {
-        error_log("Error en proceso de creación de colaboradores: " . $e->getMessage());
+        error_log("Error en proceso de creación/actualización de colaboradores: " . $e->getMessage());
         $response['insert_errors'] = $e->getMessage();
-        $response['summary']['errors'] = count($newRows) - $insertedCount;
-    }
-
-    $response['processed'] = $insertedCount;
-
-    // Construir mensaje de resumen
-    $newCount = $response['summary']['new'];
-    $duplicateCount = $response['summary']['duplicates'];
-    $errorCount = $response['summary']['errors'];
-    
-    $message = "Resumen de carga: ";
-    $message .= "<strong>$newCount nuevos</strong> colaboradores agregados. ";
-    
-    if ($duplicateCount > 0) {
-        $message .= "<strong>$duplicateCount duplicados</strong> encontrados en la base de datos. ";
-    }
-    
-    if ($errorCount > 0) {
-        $message .= "<strong>$errorCount errores</strong> durante el cargue. ";
-    }
-    
-    $response['message'] = $message;
-
-    if ($insertedCount > 0) {
-        $response['status'] = 'success';
-    } else {
+        $response['summary']['errors'] = (count($newRows) - $insertedCount) + (count($rowsToUpdate) - $updatedCount);
+        // Agregar mensaje de error a la respuesta
+        $response['message'] = 'Error durante el procesamiento: ' . $e->getMessage();
         $response['status'] = 'error';
-        if ($duplicateCount > 0) {
-            $response['message'] = "No se agregó ningún colaborador. Se encontraron $duplicateCount duplicados en la base de datos.";
-        } else if ($errorCount > 0) {
-            $response['message'] = "No se agregó ningún colaborador debido a algunos errores durante la creación.";
-        } else {
-            $response['message'] = "No se agregó ningún colaborador. Todos los registros son duplicados o hubo errores.";
-        }
-    }
 
+    }
     // Limpiar estado de sesión
     unset($_SESSION['upload_progress']);
 
