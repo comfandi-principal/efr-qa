@@ -6,6 +6,7 @@ require_once __DIR__ . '/../PHPMailer/PHPMailer.php';
 require_once __DIR__ . '/../PHPMailer/SMTP.php';
 require_once __DIR__ . '/../PHPMailer/Exception.php';
 
+
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
@@ -24,7 +25,7 @@ class EmailService
 
     // ============== Para Producción ===================
 
-    private function inicializarMailer()
+    /* private function inicializarMailer()
     {
         $this->mailer = new PHPMailer(true);
         $this->mailer->SMTPDebug = 0;
@@ -36,11 +37,11 @@ class EmailService
         $this->mailer->setFrom('gestionefr@comfandi.com.co', 'Somos efr', true);
         $this->mailer->isHTML(true);
         $this->mailer->AllowEmpty = false;
-    }
+    } */
 
     // ============== Para Pruebas ===================
 
-    /* private function inicializarMailer()
+    private function inicializarMailer()
     {
         $this->mailer = new PHPMailer(true);
         $this->mailer->SMTPDebug = 3;
@@ -52,12 +53,12 @@ class EmailService
         $this->mailer->Port = 587;
         $this->mailer->SMTPSecure = 'tls';
         $this->mailer->SMTPAuth = true;
-        $this->mailer->Username = ''; // Poner email (gmail) 
-        $this->mailer->Password = ''; // Contraseña de aplicación (configurar en gmail)
+        $this->mailer->Username = 'camilo.quirogam@gmail.com'; // Poner email (gmail) 
+        $this->mailer->Password = 'rsfh bsbl ottb kevs'; // Contraseña de aplicación (configurar en gmail)
         $this->mailer->setFrom('gestionefr@comfandi.com.co', 'Somos efr', true);
         $this->mailer->isHTML(true);
         $this->mailer->AllowEmpty = false;
-    } */
+    }
 
 
     public function agregarACola(Colaborador $colaborador, $contrasenaClara)
@@ -160,26 +161,21 @@ class EmailService
     private function plantillaComfandi(Colaborador $colaborador)
     {
         $nombre = htmlspecialchars($colaborador->getNombres(), ENT_QUOTES, 'UTF-8');
-        return "<!DOCTYPE html>
-            <html>
-            <head>
-                <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">
-            </head>
-                <body>
-                    <p>Estimado $nombre,</p>
-                    <p>Te damos la Bienvenida a la plataforma gestión de beneficios efr en la cual podrás gestionar las medidas que Comfandi tiene para ti, a continuación te indicamos cómo acceder:</p>
-                    <p>En el campo usuario colocar el # de cédula y en contraseña es la clave que utiliza para ingresar al usuario de windows.</p>
-                    <p>Te compartimos el <a href='https://comfandi.com.co/instructivo.pdf'>instructivo</a> para realizar la solicitud de medidas.</p>
-                    <p>Quedamos atentos,</p>
-                </body>
-                </html>";
+        $bodyMail = file_get_contents(__DIR__ . '/../Helpers/mailComfandiTemplate.html');
+        if ($bodyMail === false) {
+        error_log("Error: No se pudo cargar la plantilla mailComfandiTemplate.html");
+        return "Error: Plantilla no encontrada"; // Mensaje de fallback
+    }
+        $bodyMail = str_replace('{{nombre}}', $nombre, $bodyMail);
+
+        return $bodyMail;
     }
 
     private function plantillaComfandiEdu(Colaborador $colaborador, $contrasenaClara)
     {
-        $nombre = $colaborador->getNombres();
-        $cedula = $colaborador->getCedula();
-        return "<!DOCTYPE html>
+        /* $nombre = $colaborador->getNombres();
+        $cedula = $colaborador->getCedula(); */
+        /* return "<!DOCTYPE html>
                 <html>
                 <head>
                     <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">
@@ -192,7 +188,20 @@ class EmailService
                     <p>Te compartimos el <a href='https://comfandi.edu.co/instructivo.pdf'>instructivo</a> para realizar la solicitud de medidas.</p>
                     <p>Quedamos atentos,</p>
                 </body>
-                </html>";
+                </html>"; */
+        $nombre = htmlspecialchars($colaborador->getNombres(), ENT_QUOTES, 'UTF-8');
+        $cedula = htmlspecialchars($colaborador->getCedula(), ENT_QUOTES, 'UTF-8');
+        $contrasenaClara = htmlspecialchars($contrasenaClara, ENT_QUOTES, 'UTF-8');
+
+        $bodyMail = file_get_contents(__DIR__ . '/../Helpers/mailComfandiTemplateEdu.html');
+        if ($bodyMail === false) {
+        error_log("Error: No se pudo cargar la plantilla mailComfandiTemplateEdu.html");
+        return "Error: Plantilla no encontrada"; // Mensaje de fallback
+    }
+        $bodyMail = str_replace('{{nombre}}', $nombre, $bodyMail);
+        $bodyMail = str_replace('{{cedula}}', $cedula, $bodyMail);
+        $bodyMail = str_replace('{{contrasenaClara}}', $contrasenaClara, $bodyMail);
+        return $bodyMail;
     }
 
     private function obtenerDominio($email)
