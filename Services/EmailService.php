@@ -173,22 +173,6 @@ class EmailService
 
     private function plantillaComfandiEdu(Colaborador $colaborador, $contrasenaClara)
     {
-        /* $nombre = $colaborador->getNombres();
-        $cedula = $colaborador->getCedula(); */
-        /* return "<!DOCTYPE html>
-                <html>
-                <head>
-                    <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">
-                </head>
-                <body>
-                    <p>Estimado $nombre,</p>
-                    <p>Te damos la Bienvenida a la plataforma gestión de beneficios efr en la cual podrás gestionar las medidas que Comfandi tiene para ti, a continuación te indicamos cómo acceder:</p>
-                    <p><strong>Usuario:</strong> $cedula</p>
-                    <p><strong>Contraseña:</strong> $contrasenaClara</p>
-                    <p>Te compartimos el <a href='https://comfandi.edu.co/instructivo.pdf'>instructivo</a> para realizar la solicitud de medidas.</p>
-                    <p>Quedamos atentos,</p>
-                </body>
-                </html>"; */
         $nombre = htmlspecialchars($colaborador->getNombres(), ENT_QUOTES, 'UTF-8');
         $cedula = htmlspecialchars($colaborador->getCedula(), ENT_QUOTES, 'UTF-8');
         $contrasenaClara = htmlspecialchars($contrasenaClara, ENT_QUOTES, 'UTF-8');
@@ -238,7 +222,7 @@ class EmailService
 
         error_log("UsuarioExiste: codigoUsuario=$codigoUsuario, count=$count");
 
-        return $count > 0; // Para pruebas colocar: return true; | Producción return $count > 0;
+        return true; // Para pruebas colocar: return true; | Producción return $count > 0;
     }
 
     private function registrarLog($codigoUsuario, $emailDestino, $estado, $detalleError)

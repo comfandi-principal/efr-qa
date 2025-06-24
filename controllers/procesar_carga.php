@@ -321,6 +321,7 @@ try {
                     $colabActualizar->setGerencia($row['gerencia']);
                     $colabActualizar->setJefatura($row['jefatura']);
                     $colabActualizar->setCoordinacion($row['coordinacion']);
+                    $colabActualizar->setFecha(date('Y-m-d H:i:s'));
                     $colabActualizar->setCodCargo($row['codigo lider']);
                     $colabActualizar->setCorreo($row['correo']);
 
@@ -366,6 +367,7 @@ try {
             $colaborador->setGerencia($row['gerencia']);
             $colaborador->setJefatura($row['jefatura']);
             $colaborador->setCoordinacion($row['coordinacion']);
+            $colaborador->setFecha(date('Y-m-d H:i:s'));
             $colaborador->setCodCargo($row['codigo lider']);
             $colaborador->setCorreo($row['correo']);
 
