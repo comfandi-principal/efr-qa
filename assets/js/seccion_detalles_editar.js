@@ -4,64 +4,65 @@ function loadDynamicFieldsEditar() {
     let fieldsHTML = "";
 
     if (tipo === "direccion") {
-        fieldsHTML = `
-            <div class="mb-3">
-                <label class="form-label">Nombre de la Dirección</label>
-                <input type="text" class="form-control" name="nombre_direccion" placeholder="Ej: Dirección de Tecnología" required>
+        fieldsHTML = '<div id="contenidoTabla"></div>';
+        $("#dynamic-fields-editar").html(fieldsHTML);
+        currentTipo = tipo;
+        currentPage = 1;
+        cargarTabla(tipo, currentPage);
+        
+        $("#dynamic-fields-editar").append(`
+            <div class="mt-5" style="margin-top:10px; margin-botton:10px;">
+                <span class="text-info mb-3">
+                    <i class="fas fa-info-circle me-2"></i>&nbsp;
+                    Recuerda que vas a editar un cargo correspondiente al área Dirección</span><br>
             </div>
-            <div class="mb-3">
-                <label class="form-label">Área de Responsabilidad</label>
-                <input type="text" class="form-control" name="area_responsabilidad" placeholder="Ej: Desarrollo de Software" required>
-            </div>
-        `;
+        `);
+        return;
     } else if (tipo === "gerencia") {
-        fieldsHTML = `
-            <div class="mb-3">
-                <label class="form-label">Nombre de la Gerencia</label>
-                <input type="text" class="form-control" name="nombre_gerencia" placeholder="Ej: Gerencia de Proyectos" required>
+        fieldsHTML = '<div id="contenidoTabla"></div>';
+        $("#dynamic-fields-editar").html(fieldsHTML);
+        currentTipo = tipo;
+        currentPage = 1;
+        cargarTabla(tipo, currentPage);
+        
+        $("#dynamic-fields-editar").append(`
+            <div class="mt-5" style="margin-top:10px; margin-botton:10px;">
+                <span class="text-info mb-3">
+                    <i class="fas fa-info-circle me-2"></i>&nbsp;
+                    Recuerda que vas a editar un cargo correspondiente al área Gerencia</span><br>
             </div>
-            <div class="mb-3">
-                <label class="form-label">Dirección Asociada</label>
-                <select class="form-select" name="direccion_asociada" required>
-                    <option value="">Seleccione una dirección</option>
-                    <option value="1">Dirección de Tecnología</option>
-                    <option value="2">Dirección de Operaciones</option>
-                    <option value="3">Dirección Financiera</option>
-                </select>
-            </div>
-        `;
+        `);
+        return;
     } else if (tipo === "jefatura") {
-        fieldsHTML = `
-            <div class="mb-3">
-                <label class="form-label">Nombre de la Jefatura</label>
-                <input type="text" class="form-control" name="nombre_jefatura" placeholder="Ej: Jefatura de Desarrollo" required>
+        fieldsHTML = '<div id="contenidoTabla"></div>';
+        $("#dynamic-fields-editar").html(fieldsHTML);
+        currentTipo = tipo;
+        currentPage = 1;
+        cargarTabla(tipo, currentPage);
+        
+        $("#dynamic-fields-editar").append(`
+            <div class="mt-5" style="margin-top:10px; margin-botton:10px;">
+                <span class="text-info mb-3">
+                    <i class="fas fa-info-circle me-2"></i>&nbsp;
+                    Recuerda que vas a editar un cargo correspondiente al área Jefatura</span><br>
             </div>
-            <div class="mb-3">
-                <label class="form-label">Gerencia Asociada</label>
-                <select class="form-select" name="gerencia_asociada" required>
-                    <option value="">Seleccione una gerencia</option>
-                    <option value="1">Gerencia de Proyectos</option>
-                    <option value="2">Gerencia de Operaciones</option>
-                    <option value="3">Gerencia de Calidad</option>
-                </select>
-            </div>
-        `;
+        `);
+        return;
     } else if (tipo === "coordinacion") {
-        fieldsHTML = `
-            <div class="mb-3">
-                <label class="form-label">Nombre de la Coordinación</label>
-                <input type="text" class="form-control" name="nombre_coordinacion" placeholder="Ej: Coordinación de QA" required>
+        fieldsHTML = '<div id="contenidoTabla"></div>';
+        $("#dynamic-fields-editar").html(fieldsHTML);
+        currentTipo = tipo;
+        currentPage = 1;
+        cargarTabla(tipo, currentPage);
+        
+        $("#dynamic-fields-editar").append(`
+            <div class="mt-5" style="margin-top:10px; margin-botton:10px;">
+                <span class="text-info mb-3">
+                    <i class="fas fa-info-circle me-2"></i>&nbsp;
+                    Recuerda que vas a editar un cargo correspondiente al área Coordinación</span><br>
             </div>
-            <div class="mb-3">
-                <label class="form-label">Jefatura Asociada</label>
-                <select class="form-select" name="jefatura_asociada" required>
-                    <option value="">Seleccione una jefatura</option>
-                    <option value="1">Jefatura de Desarrollo</option>
-                    <option value="2">Jefatura de Infraestructura</option>
-                    <option value="3">Jefatura de Soporte</option>
-                </select>
-            </div>
-        `;
+        `);
+        return;
     }
 
     $("#dynamic-fields-editar").html(fieldsHTML);

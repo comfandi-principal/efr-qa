@@ -1,3 +1,7 @@
+<?php
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+?>
 <!-- SECCIÓN 2: Detalles del Cargo (Editar) -->
 <div class="dynamic-section" id="section-detalles-editar">
     <h4 class="mb-4" style="color: #777;"><i class="fas fa-info-circle me-2"></i>&nbsp;Editar Cargo</h4>

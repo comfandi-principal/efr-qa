@@ -48,7 +48,6 @@ $(document).ready(function() {
     // Función para cargar datos en modo edición
     window.cargarDatosEdicion = function() {
         console.log("Modo edición activado");
-        // Aquí se implementará la carga de datos reales
     }
     
     // Envío del formulario
@@ -60,7 +59,7 @@ $(document).ready(function() {
             return;
         }
 
-        // Simular envío AJAX
+        // Envío AJAX
         Swal.fire({
             title: "Guardando cargo",
             text: "Por favor espere...",

@@ -1,6 +1,6 @@
-// Retroceder a la sección 3
+// Retroceder a la sección 2
 $("#btn-prev-4").click(function() {
-    showSection(3);
+    showSection(2);
 });
 
 // Función para cargar resumen
@@ -14,40 +14,27 @@ function loadSummary() {
     `;
 
     const tipo = $("#tipo_cargo").val();
-    const responsable = $("#responsable option:selected").text();
-    const descripcion = $("#descripcion").val();
-    const prioridad = $("#prioridad").val();
-    const tiempo = $("#tiempo").val();
-
-    let tipoTexto = "";
-    let nombre = "";
+    window.tipoCargo = tipo;
 
     // Obtener campos según modo
     const container = window.modoEdicion ? "#dynamic-fields-editar" : "#dynamic-fields-crear";
     
     if (tipo === "direccion") {
-        tipoTexto = "Dirección";
-        nombre = $(`${container} [name="nombre_direccion"]`).val();
-        const area = $(`${container} [name="area_responsabilidad"]`).val();
+        const tipoTexto = "Dirección";
+        window.nombreCargo = $(`${container} [name="nombre_direccion"]`).val();
 
-        summaryHTML += `
-                    <tr>
+        summaryHTML += `<tr>
                         <th>Tipo de Cargo:</th>
                         <td>${tipoTexto}</td>
                     </tr>
                     <tr>
                         <th>Nombre:</th>
-                        <td>${nombre}</td>
-                    </tr>
-                    <tr>
-                        <th>Área de Responsabilidad:</th>
-                        <td>${area}</td>
+                        <td>${window.nombreCargo}</td>
                     </tr>
                 `;
     } else if (tipo === "gerencia") {
-        tipoTexto = "Gerencia";
-        nombre = $(`${container} [name="nombre_gerencia"]`).val();
-        const direccion = $(`${container} [name="direccion_asociada"] option:selected`).text();
+        const tipoTexto = "Gerencia";
+        window.nombreCargo = $(`${container} [name="nombre_gerencia"]`).val();
 
         summaryHTML += `
                     <tr>
@@ -56,18 +43,12 @@ function loadSummary() {
                     </tr>
                     <tr>
                         <th>Nombre:</th>
-                        <td>${nombre}</td>
-                    </tr>
-                    <tr>
-                        <th>Dirección Asociada:</th>
-                        <td>${direccion}</td>
+                        <td>${window.nombreCargo}</td>
                     </tr>
                 `;
     } else if (tipo === "jefatura") {
-        tipoTexto = "Jefatura";
-        nombre = $(`${container} [name="nombre_jefatura"]`).val();
-        const gerencia = $(`${container} [name="gerencia_asociada"] option:selected`).text();
-
+        const tipoTexto = "Jefatura";
+        window.nombreCargo = $(`${container} [name="nombre_jefatura"]`).val();
         summaryHTML += `
                     <tr>
                         <th>Tipo de Cargo:</th>
@@ -75,18 +56,12 @@ function loadSummary() {
                     </tr>
                     <tr>
                         <th>Nombre:</th>
-                        <td>${nombre}</td>
-                    </tr>
-                    <tr>
-                        <th>Gerencia Asociada:</th>
-                        <td>${gerencia}</td>
+                        <td>${window.nombreCargo}</td>
                     </tr>
                 `;
     } else if (tipo === "coordinacion") {
-        tipoTexto = "Coordinación";
-        nombre = $(`${container} [name="nombre_coordinacion"]`).val();
-        const jefatura = $(`${container} [name="jefatura_asociada"] option:selected`).text();
-
+        const tipoTexto = "Coordinación";
+        window.nombreCargo = $(`${container} [name="nombre_coordinacion"]`).val();
         summaryHTML += `
                     <tr>
                         <th>Tipo de Cargo:</th>
@@ -94,33 +69,120 @@ function loadSummary() {
                     </tr>
                     <tr>
                         <th>Nombre:</th>
-                        <td>${nombre}</td>
-                    </tr>
-                    <tr>
-                        <th>Jefatura Asociada:</th>
-                        <td>${jefatura}</td>
+                        <td>${window.nombreCargo}</td>
                     </tr>
                 `;
     }
-
-    summaryHTML += `
-                <tr>
-                    <th>Responsable:</th>
-                    <td>${responsable}</td>
-                </tr>
-                <tr>
-                    <th>Descripción:</th>
-                    <td>${descripcion}</td>
-                </tr>
-                <tr>
-                    <th>Prioridad:</th>
-                    <td>${prioridad.charAt(0).toUpperCase() + prioridad.slice(1)}</td>
-                </tr>
-                <tr>
-                    <th>Tiempo Estimado:</th>
-                    <td>${tiempo} ${tiempo == 1 ? "día" : "días"}</td>
-                </tr>
-            `;
-
     $("#resumen-cargo").html(summaryHTML);
+}
+
+// Verificar nombre antes de guardar
+$("#btn-submit").click(function(e) {
+    e.preventDefault(); // Prevenir envío automático
+    
+    // Verificar si el checkbox de confirmación está marcado
+    if (!$("#confirmacion").prop("checked")) {
+        Swal.fire("Error", "Debe confirmar que los datos son correctos", "error");
+        return;
+    }
+    
+    // Verificar si el nombre del cargo ya existe
+    verificarNombreCargo();
+});
+
+// Función para verificar el nombre del cargo
+function verificarNombreCargo() {
+    if (!window.nombreCargo || !window.tipoCargo) {
+        Swal.fire("Error", "El nombre o tipo de cargo no puede estar vacío", "error");
+        return;
+    }
+    
+    // Mostrar carga mientras se verifica
+    Swal.fire({
+        title: 'Verificando nombre...',
+        allowOutsideClick: false,
+        didOpen: () => {
+            Swal.showLoading();
+        }
+    });
+    
+    fetch("Helpers/obtenerDatosJerarquiaPadre.php", {
+        method: "POST",
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: `accion=verificar_nombre&nombre=${encodeURIComponent(window.nombreCargo)}&tipo_cargo=${window.tipoCargo}`
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+    })
+    .then(data => {
+        Swal.close();
+        if (data.error) {
+            Swal.fire("Error", data.error, "error");
+        } else if (data.existe) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Nombre duplicado',
+                text: 'Este nombre de cargo ya existe. Por favor, elija otro nombre.'
+            });
+        } else {
+            // Si no existe, proceder a guardar
+            guardarCargo();
+        }
+    })
+    .catch(error => {
+        Swal.close();
+        Swal.fire("Error", "Error al verificar el nombre: " + error.message, "error");
+    });
+}
+// Función para guardar el cargo
+function guardarCargo() {
+    // Mostrar carga mientras se guarda
+    Swal.fire({
+        title: 'Guardando cargo...',
+        allowOutsideClick: false,
+        didOpen: () => {
+            Swal.showLoading();
+        }
+    });
+    
+    fetch("Helpers/guardarCargo.php", {
+        method: "POST",
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: `nombre=${encodeURIComponent(window.nombreCargo)}&tipo_cargo=${window.tipoCargo}`
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+    })
+    .then(data => {
+        if (data.success) {
+            Swal.fire({
+                icon: 'success',
+                title: '¡Éxito!',
+                text: data.message,
+                willClose: () => {
+                    // Redirigir después de guardar
+                    window.location.href = "estructura_organizacional.php";
+                }
+            });
+        } else {
+            throw new Error(data.error || "Error desconocido al guardar el cargo");
+        }
+    })
+    .catch(error => {
+        Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: 'Error al guardar el cargo: ' + error.message
+        });
+    });
 }

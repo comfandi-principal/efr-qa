@@ -33,7 +33,7 @@ if ($rol == 2) {
     <nav class="navbar navbar-default navbar-fixed-top">
         <?php include('nav.php'); ?>
     </nav>
-    <div class="image-container set-full-height" style="background-image: url('assets/img/fondoint.jpg')" width="100%" height="100%">
+    <div class="image-container set-full-height" style="background-image: url('assets/img/fondoint.jpg')" width="94%" height="100%">
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-xl-8">
@@ -55,9 +55,6 @@ if ($rol == 2) {
                                     <div class="step" id="step2">
                                         <span class="step-label">Detalles</span>
                                     </div>
-                                    <div class="step" id="step3">
-                                        <span class="step-label">Responsable</span>
-                                    </div>
                                     <div class="step" id="step4">
                                         <span class="step-label">Confirmación</span>
                                     </div>
@@ -69,7 +66,7 @@ if ($rol == 2) {
                                     <?php include('Partials/seccion_tipo.php'); ?>
                                     <?php include('Partials/seccion_detalles_crear.php'); ?>
                                     <?php include('Partials/seccion_detalles_editar.php'); ?>
-                                    <?php include('Partials/seccion_responsable.php'); ?>
+                                    <?php /* include('Partials/seccion_responsable.php'); */ ?>
                                     <?php include('Partials/seccion_confirmacion.php'); ?>
                                 </form>
                             </div>
@@ -85,7 +82,7 @@ if ($rol == 2) {
     <script src="assets/js/seccion_tipo.js"></script>
     <script src="assets/js/seccion_detalles_crear.js"></script>
     <script src="assets/js/seccion_detalles_editar.js"></script>
-    <script src="assets/js/seccion_responsable.js"></script>
+    <!-- <script src="assets/js/seccion_responsable.js"></script> -->
     <script src="assets/js/seccion_confirmacion.js"></script>
     <script src="assets/js/estructura_organizacional.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

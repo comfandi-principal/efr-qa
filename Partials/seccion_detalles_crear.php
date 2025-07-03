@@ -1,3 +1,7 @@
+<?php
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+?>
 <!-- SECCIÓN 2: Detalles del Cargo (Crear) -->
 <div class="dynamic-section" id="section-detalles-crear">
     <h4 class="mb-4" style="color: #777;"><i class="fas fa-info-circle me-2"></i>&nbsp;Crear Cargo</h4>
