@@ -4,6 +4,9 @@ class Jeranquia {
     private $descripcion;
     private $tipo;
     private $referencia;
+
+    private $estado;
+
    
     public function __construct() {}
 
@@ -30,6 +33,12 @@ class Jeranquia {
     }
     public function setReferencia($referencia) { 
         $this->referencia = $referencia; 
+    }
+    public function getEstado() { 
+        return $this->estado; 
+    }
+    public function setEstado($estado) { 
+        $this->estado = $estado; 
     }
 }
 ?>

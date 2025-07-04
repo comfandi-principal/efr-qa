@@ -150,11 +150,6 @@ function generarControlesPaginacionEditar(paginacion) {
     return html;
 }
 
-// Retroceder a la sección 1
-/* $("#btn-prev-2-editar").click(function () {
-    showSection(1);
-}); */
-
 // Función para abrir modal de edición
 function editarCargo(id) {
     fetch('Helpers/obtenerDatosJerarquiaPadre.php', {

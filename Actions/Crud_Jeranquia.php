@@ -22,7 +22,7 @@ class CrudJeranquia
         $sql = "SELECT jeranquia.idj AS idc, jeranquia.descripcion, estructura.detalle
                 FROM jeranquia
                 INNER JOIN estructura ON jeranquia.tipo = estructura.idc 
-                WHERE estructura.idc = $idc 
+                WHERE estructura.idc = $idc AND estado = 'Activo'
                 ORDER BY jeranquia.descripcion ASC
                 LIMIT $offset, $porPagina";
 
@@ -45,7 +45,7 @@ class CrudJeranquia
         $sql = "SELECT COUNT(*) as total 
                 FROM jeranquia
                 INNER JOIN estructura ON jeranquia.tipo = estructura.idc 
-                WHERE estructura.idc = $idc";
+                WHERE estructura.idc = $idc AND estado = 'Activo'";
 
         $resultado = $this->conexion->query($sql);
 
@@ -64,7 +64,7 @@ class CrudJeranquia
         $sql = "SELECT COUNT(*) as total 
                 FROM jeranquia 
                 WHERE descripcion LIKE '%$nombreEscapado%' 
-                AND tipo = $idc";
+                AND tipo = $idc AND estado = 'Activo'";
 
         $resultado = $this->conexion->query($sql);
 
@@ -80,7 +80,7 @@ class CrudJeranquia
     public function crearJeranquia($nombre, $idc)
     {
         $nombreEscapado = $this->conexion->real_escape_string($nombre);
-        $sql = "INSERT INTO jeranquia (descripcion, tipo) VALUES (UPPER('$nombreEscapado'), $idc)";
+        $sql = "INSERT INTO jeranquia (descripcion, tipo, estado) VALUES (UPPER('$nombreEscapado'), $idc, 'Activo')";
         if (!$this->conexion->query($sql)) {
             throw new Exception("Error al crear el cargo: " . $this->conexion->error);
         }
@@ -93,7 +93,7 @@ class CrudJeranquia
         $id = (int)$id;
         $sql = "SELECT idj, descripcion, tipo 
                 FROM jeranquia 
-                WHERE idj = $id";
+                WHERE idj = $id AND estado = 'Activo'";
         $resultado = $this->conexion->query($sql);
 
         if (!$resultado) {
@@ -127,7 +127,8 @@ class CrudJeranquia
     public function eliminar($id)
     {
         $id = (int)$id;
-        $sql = "DELETE FROM jeranquia WHERE idj = $id";
+        // $sql = "DELETE FROM jeranquia WHERE idj = $id";
+        $sql = "UPDATE jeranquia SET estado = 'Inactivo' WHERE idj = $id";
 
         if (!$this->conexion->query($sql)) {
             throw new Exception("Error al eliminar el cargo: " . $this->conexion->error);
