@@ -18,12 +18,12 @@ if ($rol == 2) {
     <title>Somos EFR | Gestión de Cargos</title>
     <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0' name='viewport' />
     <meta name="viewport" content="width=device-width" />
+    <script src="assets/js/jquery-3.6.0.min.js" type="text/javascript"></script>
+    <link href="assets/css/gsdk-bootstrap-wizard.css" rel="stylesheet" />
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- CSS Files -->
-    <link href="assets/css/bootstrap.min.css" rel="stylesheet" />
-    <link href="assets/css/gsdk-bootstrap-wizard.css" rel="stylesheet" />
-    <script src="assets/js/jquery-3.6.0.min.js" type="text/javascript"></script>
     <script src="assets/js/alertasswee.js"></script>
     <link href="assets/css/main.css" rel="stylesheet" />
     <link href="assets/css/estructura_organizacional.css" rel="stylesheet" />
@@ -31,7 +31,7 @@ if ($rol == 2) {
 </head>
 <body>
     <nav class="navbar navbar-default navbar-fixed-top">
-        <?php include('nav.php'); ?>
+        <?php include('nav_sin_bootstrap.php'); ?>
     </nav>
     <div class="image-container set-full-height" style="background-image: url('assets/img/fondoint.jpg')" width="94%" height="100%">
         <div class="container">

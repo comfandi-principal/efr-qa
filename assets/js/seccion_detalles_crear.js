@@ -15,7 +15,7 @@ function loadDynamicFieldsCrear() {
                 <span class="text-info mb-3">
                     <i class="fas fa-info-circle me-2"></i>&nbsp;
                     Recuerda que vas a crear un cargo correspondiente al área Dirección</span><br>
-                <label class="form-label" style="margin-top:10px; margin-botton:10px;">Nombre del cargo a crear:</label>
+                <label class="form-label" style="margin-top:10px; margin-botton:10px; font-weight: normal;">Nombre del cargo a crear:</label>
                 <input type="text" class="form-control" name="nombre_direccion" required>
             </div>
         `);
@@ -32,7 +32,7 @@ function loadDynamicFieldsCrear() {
                 <span class="text-info mb-3">
                     <i class="fas fa-info-circle me-2"></i>&nbsp;
                     Recuerda que vas a crear un cargo correspondiente al área Gerencia</span><br>
-                <label class="form-label" style="margin-top:10px; margin-botton:10px;">Nombre del cargo a crear:</label>
+                <label class="form-label" style="margin-top:10px; margin-botton:10px; font-weight: normal;">Nombre del cargo a crear:</label>
                 <input type="text" class="form-control" name="nombre_gerencia" required>
             </div>
         `);
@@ -46,10 +46,10 @@ function loadDynamicFieldsCrear() {
         
         $("#dynamic-fields-crear").append(`
             <div class="mt-5" style="margin-top:10px; margin-botton:10px;">
-                <span class="text-info mb-3">
+                <span class="text-info">
                     <i class="fas fa-info-circle me-2"></i>&nbsp;
                     Recuerda que vas a crear un cargo correspondiente al área Jefatura</span><br>
-                <label class="form-label" style="margin-top:10px; margin-botton:10px;">Nombre del cargo a crear:</label>
+                <label class="form-label" style="margin-top:10px; margin-botton:10px; font-weight: normal;">Nombre del cargo a crear:</label>
                 <input type="text" class="form-control" name="nombre_jefatura" required>
             </div>
         `);
@@ -66,7 +66,7 @@ function loadDynamicFieldsCrear() {
                 <span class="text-info mb-3">
                     <i class="fas fa-info-circle me-2"></i>&nbsp;
                     Recuerda que vas a crear un cargo correspondiente al área Coordinación</span><br>
-                <label class="form-label" style="margin-top:10px; margin-botton:10px;">Nombre del cargo a crear:</label>
+                <label class="form-label" style="margin-top:10px; margin-botton:10px; font-weight: normal;">Nombre del cargo a crear:</label>
                 <input type="text" class="form-control" name="nombre_coordinacion" required>
             </div>
         `);
@@ -144,35 +144,39 @@ function cargarTabla(tipo, pagina = 1, modo = 'crear') {
         totalPaginas = paginacion.totalPaginas;
 
         let tablaHTML = `
-            <label class="form-label">Registros para ${tipo.charAt(0).toUpperCase() + tipo.slice(1)}:</label>
+            <label class="form-label text-info" style="font-weight: normal;">Registros para ${tipo.charAt(0).toUpperCase() + tipo.slice(1)}:</label>
             <div class="table-responsive mb-3">
                 <table class="table table-striped preview-table">
                     <thead>
                         <tr>
+                            <th style="width:30%"></th>
                             <th>Cargo</th>
                             <th>Jerarquía</th>
                             ${modo === 'editar' ? '<th>Acciones</th>' : ''}
+                            <th style="width:20%"></th>
                         </tr>
                     </thead>
                     <tbody>`;
 
         if (registros.length > 0) {
             registros.forEach(row => {
-                tablaHTML += `
-                    <tr>
-                        <td>${row.descripcion || ''}</td>
-                        <td>${row.detalle || ''}</td>
-                        ${modo === 'editar' ? `
-                        <td>
-                            <button class="btn btn-sm btn-warning me-2" onclick="editarCargo(${row.id})">
-                                <i class="fas fa-edit"></i> Editar
-                            </button>
-                            <button class="btn btn-sm btn-danger" onclick="eliminarCargo(${row.id})">
-                                <i class="fas fa-trash"></i> Eliminar
-                            </button>
-                        </td>` : ''}
-                    </tr>`;
-            });
+            tablaHTML += `
+                <tr>
+                    <td style="width:30%"></td>
+                    <td>${row.descripcion || ''}</td>
+                    <td>${row.detalle || ''}</td>
+                    ${modo === 'editar' ? `
+                    <td>
+                        <button class="btn btn-sm btn-warning me-2" onclick="editarCargo(${row.idc})">
+                            <i class="fas fa-edit"></i> Editar
+                        </button>
+                        <button class="btn btn-sm btn-danger" onclick="eliminarCargo(${row.idc})">
+                            <i class="fas fa-trash"></i> Eliminar
+                        </button>
+                    </td>` : ''}
+                    <td style="width:20%"></td>
+                </tr>`;
+        });
         } else {
             const colspan = modo === 'editar' ? 3 : 2;
             tablaHTML += `<tr><td colspan="${colspan}">No se encontraron registros</td></tr>`;

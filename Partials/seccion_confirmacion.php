@@ -14,7 +14,7 @@ ini_set('display_errors', 1);
     
     <div class="card mb-4">
         <div class="card-body">
-            <h5 class="card-title">Resumen del cargo creado</h5>
+            <h5 class="card-title text-secondary">Resumen del cargo creado</h5>
             <table class="table summary-table">
                 <tbody id="resumen-cargo">
                     <!-- Aquí se mostrará el resumen -->
@@ -24,7 +24,7 @@ ini_set('display_errors', 1);
     </div>
     <div class="form-check m-4" style="margin-top: 2em;">
         <input class="form-check-input" type="checkbox" id="confirmacion" required>
-        <label class="form-check-label" for="confirmacion">
+        <label class="form-check-label fw-light" for="confirmacion">
             Confirmo que los datos ingresados son correctos
         </label>
     </div>
