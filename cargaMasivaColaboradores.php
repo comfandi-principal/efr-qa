@@ -5,7 +5,6 @@ date_default_timezone_set("America/Lima");
 session_start();
 
 $rol = $_SESSION['rol'];
-
 if ($rol == 2) {
 ?>
 
@@ -33,7 +32,7 @@ if ($rol == 2) {
     <nav class="navbar navbar-default navbar-fixed-top">
         <?php include('nav.php'); ?>
     </nav>
-    <div class="image-container set-full-height" style="background-image: url('assets/img/fondoint.jpg')" width="100%" height="100%">
+    <div class="image-container set-full-height" style="background-image: url('assets/img/fondoint.jpg'); background-size:contain;" height="100%">
         <div class="container">
             <div class="row">
                 <div class="col-sm-8 col-sm-offset-2">
