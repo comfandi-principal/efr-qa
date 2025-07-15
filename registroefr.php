@@ -5,6 +5,7 @@ session_start();
 
 include("conecta.php");
 $cli = $_SESSION['cli'];
+$tipo = $_SESSION['tipo'];
 $rol = $_SESSION['rol'];
 
 if (!isset($cli)) {
@@ -59,7 +60,7 @@ $result6 = $conexion->query("SELECT idcb,detalle
                                        ORDER BY detalle ASC");
 
 $actividades = [];
-$resultAct = $conexion->query("SELECT idBeneficio, id, nombre FROM actividades");
+$resultAct = $conexion->query("SELECT idBeneficio, id, nombre, beneficiarios FROM actividades");
 if ($resultAct && $resultAct->num_rows > 0) {
   while ($rowAct = $resultAct->fetch_assoc()) {
     $idBeneficio = $rowAct['idBeneficio'];
@@ -68,7 +69,8 @@ if ($resultAct && $resultAct->num_rows > 0) {
     }
     $actividades[$idBeneficio][] = [
       'id' => $rowAct['id'],
-      'nombre' => $rowAct['nombre']
+      'nombre' => $rowAct['nombre'],
+      'beneficiarios' => $rowAct['beneficiarios']
     ];
   }
 }
@@ -92,7 +94,7 @@ if ($resultAct && $resultAct->num_rows > 0) {
   <link href="assets/css/gsdk-bootstrap-wizard.css" rel="stylesheet" />
 
   <script src="assets/js/jquery-3.6.0.min.js" type="text/javascript"></script>
-
+  <!-- <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> -->
   <script src="assets/js/alertasswee.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@panzoom/panzoom@9.4.0/dist/panzoom.min.js"></script>
 
@@ -1356,12 +1358,32 @@ if ($resultAct && $resultAct->num_rows > 0) {
       });
     });
   </script>
-
-
-
   <style>
     body {
       font-family: 'Outfit', sans-serif;
+    }
+
+    #ws-response,
+    #selected-beneficiaries-container {
+      background-color: #f8f9fa;
+      border: 1px solid #dee2e6;
+      border-radius: 5px;
+      padding: 15px;
+      margin-top: 15px;
+    }
+
+    .selected-beneficiary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #e9f7ef;
+      padding: 8px 12px;
+    }
+
+    .remove-beneficiary {
+      font-size: 1.2rem;
+      line-height: 1;
+      padding: 0 6px;
     }
   </style>
 
@@ -1400,7 +1422,8 @@ if ($resultAct && $resultAct->num_rows > 0) {
           <!--      Wizard container        -->
           <div class="wizard-container">
             <div class="card wizard-card" data-color="blue" id="wizard">
-              <form method="POST" id="formulario" action="guardaregistros.php" onsubmit="return enviado()" enctype="multipart/form-data">
+              <!-- <form method="POST" id="formulario" action="guardaregistros.php" onsubmit="return enviado()" enctype="multipart/form-data"> -->
+                <form method="POST" id="formulario" action="testForm.php" onsubmit="return enviado()" enctype="multipart/form-data">
                 <!--        You can switch ' data-color="green" '  with one of the next bright colors: "blue", "green", "orange", "red"          -->
 
                 <div class="wizard-header">
@@ -1509,6 +1532,17 @@ if ($resultAct && $resultAct->num_rows > 0) {
                               <?php endforeach; ?>
                             <?php endforeach; ?>
                           </select>
+                          <?php if ($actividad['beneficiarios'] == 'Si'): ?>
+                            <div id="ws-response" class="mt-3 p-3 border rounded" style="margin-top: 2em; display: none;">
+                              <!-- Resultados del WS -->
+                            </div>
+                            <div id="selected-beneficiaries-container" style="display:none;">
+                              <h6>Beneficiarios seleccionados:</h6>
+                              <div id="selected-beneficiaries-list" class="mb-3"></div>
+                            </div>
+                          <?php else: ?>
+                            <span class="mt-3">No es posible añadir beneficiarios para esta actividad</span>
+                          <?php endif; ?>
                         </div>
                       </div>
                     </div>
@@ -1940,15 +1974,163 @@ if ($resultAct && $resultAct->num_rows > 0) {
 
   });
 </script>
-
-
-
 <!--  Plugin for the Wizard -->
 <script src="assets/js/gsdk-bootstrap-wizard.js"></script>
 
 <!--  More information about jquery.validate here: http://jqueryvalidation.org/	 -->
 <script src="assets/js/jquery.validate.min.js"></script>
 <script src="assets/js/formatonum.js" type="text/javascript"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Ejecutar cuando se muestre el div de actividad
+    const actividadSelect = document.getElementById('actividad');
+    const wsContainer = document.getElementById('ws-response');
+    const selectedContainer = document.getElementById('selected-beneficiaries-container');
+    const selectedList = document.getElementById('selected-beneficiaries-list');
 
+    wsContainer.style.display = 'block';
+
+    if (actividadSelect && wsContainer) {
+      actividadSelect.addEventListener('change', function() {
+        // Obtener documento y tipo del formulario
+        const documento = document.querySelector('input[name="documento"]').value;
+        const tipoDocumento = 'CO1C'; // Valor fijo 
+
+        // Realizar petición AJAX
+        fetch('Services/grupoFamiliarCore.php', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            body: `cc_colaborador=${documento}&tipo_cc=${tipoDocumento}`
+          })
+          .then(response => response.json())
+          .then(data => {
+            if (data.error) {
+              wsContainer.innerHTML = `<div class="alert alert-danger">${data.error}</div>`;
+              return;
+            }
+
+            let html = `
+                    <div class="alert alert-success">
+                        <strong>Titular:</strong> ${data.titular.nombre} (${data.titular.documento})
+                    </div>
+                `;
+
+            if (data.total > 0) {
+              html += `<div class="mt-3">
+                        <h5 class="text-info">Beneficiarios registrados (${data.total}):</h5>
+                        <ul class="list-group">`;
+
+              data.beneficiarios.forEach(b => {
+                switch (b.parentesco) {
+                  case 'SUB-0002':
+                    b.parentesco = 'Cónyuge - Compañero';
+                    break;
+                  case 'SUB-0003':
+                    b.parentesco = 'Hijo';
+                    break;
+                  case 'SUB-0004':
+                    b.parentesco = 'Hermano';
+                    break;
+                  case 'SUB-0005':
+                    b.parentesco = 'Hijastro';
+                    break;
+                  case 'SUB-0006':
+                    b.parentesco = 'Otro (Sobrino, nieto...)';
+                    break;
+                  case 'SUB-0007':
+                    b.parentesco = 'Padre - Madre Biológico';
+                    break;
+                  case 'SUB-0008':
+                    b.parentesco = 'Padre';
+                    break;
+                  case 'SUB-0009':
+                    b.parentesco = 'Madre';
+                    break;
+                  case 'SUB-0010':
+                    b.parentesco = 'Cónyuge Cuidador';
+                    break;
+                  default:
+                    break;
+                }
+                const uniqueId = `benef-${b.documento}`;
+                html += `
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input beneficiary-checkbox" 
+                                   id="${uniqueId}" value="${b.documento}" 
+                                   data-name="${b.nombre}" data-parentesco="${b.parentesco}">
+                            <label class="form-check-label" for="${uniqueId}">
+                                ${b.nombre} (${b.documento}) - ${b.parentesco}
+                            </label>
+                        </div>`;
+              });
+
+              html += `</div>
+                        <button type="button" class="btn btn-primary btn-sm mt-2" id="add-beneficiaries-btn">
+                            Añadir seleccionados
+                        </button>
+                    </div>`;
+              wsContainer.innerHTML = html;
+
+              // Evento para el botón de añadir
+              document.getElementById('add-beneficiaries-btn').addEventListener('click', function() {
+                addSelectedBeneficiaries();
+              });
+            } else {
+              html += `<div class="alert alert-warning mt-3">
+                        No se encontraron beneficiarios registrados
+                    </div>`;
+              wsContainer.innerHTML = html;
+            }
+
+          })
+          .catch(error => {
+            wsContainer.innerHTML = `<div class="alert alert-danger">Error en la conexión</div>`;
+          });
+      });
+    }
+
+    function addSelectedBeneficiaries() {
+      const checkboxes = document.querySelectorAll('.beneficiary-checkbox:checked');
+      selectedList.innerHTML = '';
+
+      if (checkboxes.length === 0) {
+        selectedContainer.style.display = 'none';
+        return;
+      }
+
+      selectedContainer.style.display = 'block';
+
+      checkboxes.forEach((checkbox, index) => {
+        const doc = checkbox.value;
+        const name = checkbox.dataset.name;
+        const parentesco = checkbox.dataset.parentesco;
+
+        // Crear campos ocultos para el formulario
+        selectedList.innerHTML += `
+                <div class="selected-beneficiary mb-2 p-2 border rounded">
+                    <span>${name} (${doc}) - ${parentesco}</span>
+                    <input type="hidden" name="beneficiarios[${index}][documento]" value="${doc}">
+                    <input type="hidden" name="beneficiarios[${index}][nombre]" value="${name}">
+                    <input type="hidden" name="beneficiarios[${index}][parentesco]" value="${parentesco}">
+                    <button type="button" class="btn btn-sm btn-danger remove-beneficiary">×</button>
+                </div>
+            `;
+      });
+
+      // Agregar eventos para eliminar
+      document.querySelectorAll('.remove-beneficiary').forEach(btn => {
+        btn.addEventListener('click', function() {
+          this.closest('.selected-beneficiary').remove();
+          if (document.querySelectorAll('.selected-beneficiary').length === 0) {
+            selectedContainer.style.display = 'none';
+          }
+        });
+      });
+    }
+
+  });
+</script>
 
 </html>
