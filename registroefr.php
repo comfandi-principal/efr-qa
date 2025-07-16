@@ -1404,8 +1404,6 @@ if ($resultAct && $resultAct->num_rows > 0) {
     <?php include('nav.php');  ?>
   </nav>
 
-
-
   <div class="image-container set-full-height" style="background-image: url('assets/img/fondoint.jpg')" width="100%" height="100%">
 
     <!--   Creative Tim Branding   -->
@@ -1422,8 +1420,9 @@ if ($resultAct && $resultAct->num_rows > 0) {
           <!--      Wizard container        -->
           <div class="wizard-container">
             <div class="card wizard-card" data-color="blue" id="wizard">
-              <!-- <form method="POST" id="formulario" action="guardaregistros.php" onsubmit="return enviado()" enctype="multipart/form-data"> -->
-                <form method="POST" id="formulario" action="testForm.php" onsubmit="return enviado()" enctype="multipart/form-data">
+              <form method="POST" id="formulario" action="guardaregistros.php" onsubmit="return enviado()" enctype="multipart/form-data">
+              <!-- <form method="POST" id="formulario" action="testForm.php" onsubmit="return enviado()" enctype="multipart/form-data"> -->
+
                 <!--        You can switch ' data-color="green" '  with one of the next bright colors: "blue", "green", "orange", "red"          -->
 
                 <div class="wizard-header">
