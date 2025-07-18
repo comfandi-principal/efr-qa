@@ -37,7 +37,7 @@
                                                   when unidadmedida = 'D' then 'Días'
                                                   when unidadmedida = 'M' then 'Meses' 
                                                   ELSE unidadmedida END AS unidadmedida,
-                                              s.aprobador,autoriza,calificacion,c1.detalle as motivo,telefono,fechafin,valor,
+                                              s.aprobador,autoriza,calificacion,c1.detalle as motivo,telefono,fechafin,s.valor,
                                               CASE when modalidad = '1' then 'Suplementaria'
                                                    when modalidad = '2' then 'Autonomo' END AS modalidad,
                                               c.detalle fcia,evidencia,
@@ -46,11 +46,9 @@
                                                   when s.estado = 'R' then 'Rechazado' end estado, evidencia,c2.detalle nescolaridad,
                                               beneficiario,docben,c3.detalle nparentesco,
                                               CASE when evidencia1 = '' then 'Diurno' else 'Nocturno' end as jornada, evidencia1,
-                                              CASE when s.beneficio = 33 then cb1.detalle end as convocatoria, CONCAT(v.origen,' - ',v.destino,' - ',v.distancia) norigen,
-                                              v.distancia,CASE when s.beneficio = '34' && s.modalidad = '1' then 'Moto'
-                                                               when s.beneficio = '34' && s.modalidad = '2' then 'Automovil' END AS tvehiculo,
-                                              CASE when s.beneficio = '34' then s.docben END AS cenco
-
+                                              CASE when s.beneficio = 33 then cb1.detalle end as convocatoria, 
+                                              dp.origen,dp.destino,dp.distancia,CASE WHEN dp.tipov = 1 THEN 'Moto' WHEN dp.tipov = 2 THEN 'Automovil' END as tipov, 
+                                              CASE WHEN dp.tiporuta = 1 THEN 'Ida y vuelta' ELSE 'Solo ida' END as ruta,dp.corigen,dp.cdestino,dp.cenco
                                          FROM solicitud s 
                                         INNER JOIN beneficios b ON s.grupo = b.idb
                                         INNER JOIN beneficios b1 ON s.beneficio = b1.idb
@@ -60,8 +58,8 @@
                                         LEFT JOIN combos c3 ON s.parentesco = c3.idcb
                                         LEFT JOIN combos cb ON s.observacion = cb.idcb and s.beneficio = cb.idb
                                         LEFT JOIN combos cb1 ON s.escolaridad = cb1.idcb
-                                        LEFT JOIN vehiculovalor v ON s.ruta = v.idv
-                                        WHERE ids = $sol");
+                                        LEFT JOIN desplazamiento dp ON s.ids = dp.ids
+                                        WHERE s.ids = $sol");
 
 
         $row1 = $result1 -> fetch_assoc();
@@ -161,7 +159,6 @@
                           document.getElementById('jorn').style.display = 'none';
                           document.getElementById('carga1').style.display = 'none';
                           document.getElementById('convoca').style.display = 'none';
-                          document.getElementById('ldifc').style.display = 'block';
                      }
                      else if(idb == 10)
                      {
@@ -387,11 +384,7 @@
                        document.getElementById('edad').style.display = 'block';
                        document.getElementById('escol').style.display = 'block';
                        document.getElementById('paren').style.display = 'none';
-                       document.getElementById('lesc').style.display = 'block';
-                       document.getElementById('ldif').style.display = 'none'; 
-                       document.getElementById('obs').style.display = 'none'; 
                        document.getElementById('finish').style.display = 'block';  
-                       document.getElementById('opcionesper').style.display = 'none';
                        document.getElementById('convoca').style.display = 'none';
 
                        var esc = $("#escolaridad").val();
@@ -454,31 +447,37 @@
                        document.getElementById('jorn').style.display = 'none';
                        document.getElementById('carga1').style.display = 'none';
                        document.getElementById('convoca').style.display = 'block';
-                     }else if (idb == 34){
-                       document.getElementById('telef').style.display = 'none';
-                       document.getElementById('fecf').style.display = 'none';
-                       document.getElementById('dur').style.display = 'none';
-                       document.getElementById('tiem').style.display = 'none';
-                       document.getElementById('fec').style.display = 'block';
-                       document.getElementById('lineacd').style.display = 'none';
-                       document.getElementById('valor').style.display = 'none';
-                       document.getElementById('modali').style.display = 'none';
-                       document.getElementById('frec').style.display = 'none';
-                       document.getElementById('carga').style.display = 'none';
-                       document.getElementById('hora').style.display = 'none';
-                       document.getElementById('flexi').style.display = 'none';
-                       document.getElementById('beneficiario').style.display = 'none';
-                       document.getElementById('docben').style.display = 'none';
-                       document.getElementById('edad').style.display = 'none';
-                       document.getElementById('escol').style.display = 'none';
-                       document.getElementById('paren').style.display = 'nne';
-                       document.getElementById('jorn').style.display = 'none';
-                       document.getElementById('carga1').style.display = 'none';
-                       document.getElementById('convoca').style.display = 'none';
-                       document.getElementById('recorrido1').style.display = 'block';
-                       document.getElementById('recorrido2').style.display = 'block';
-                       document.getElementById('tipov').style.display = 'block';
-                       document.getElementById('numcenco').style.display = 'block';
+                     }else if(idb == 34)
+                      {
+                         document.getElementById('telef').style.display = 'none';
+                         document.getElementById('lineacd').style.display = 'none';
+                         document.getElementById('dur').style.display = 'none';
+                         document.getElementById('fec').style.display = 'block';
+                         document.getElementById('fecf').style.display = 'none';    
+                         document.getElementById('tiem').style.display = 'none';
+                         document.getElementById('valor').style.display = 'none';
+                         document.getElementById('modali').style.display = 'none';
+                         document.getElementById('frec').style.display = 'none';
+                         document.getElementById('carga').style.display = 'none';
+                         document.getElementById('hora').style.display = 'none';
+                         document.getElementById('flexi').style.display = 'none';
+                         document.getElementById('beneficiario').style.display = 'none';
+                         document.getElementById('docben').style.display = 'none';
+                         document.getElementById('edad').style.display = 'none';
+                         document.getElementById('escol').style.display = 'none';
+                         document.getElementById('paren').style.display = 'none';
+                         document.getElementById('finish').style.display = 'block'; 
+                         document.getElementById('jorn').style.display = 'none';
+                         document.getElementById('carga1').style.display = 'none';
+                         document.getElementById('convoca').style.display = 'none';
+                         document.getElementById('tipov').style.display = 'block';
+                         document.getElementById('bmapa').style.display = 'block';
+                         document.getElementById('bdistancia').style.display = 'block';
+                         document.getElementById('borigen').style.display = 'block';
+                         document.getElementById('bdestino').style.display = 'block';
+                         document.getElementById('tipor').style.display = 'block';
+                         document.getElementById('numcenco').style.display = 'block';                      
+                        
                      }
                       else {
                        document.getElementById('telef').style.display = 'none';
@@ -748,36 +747,72 @@
 																			</div>
 																	</div>
 
-                                  <div class="col-sm-6" id="recorrido1" style="display: none"> 
-                                      <div class="form-group" >
-                                         <label>Origen - Destino</label>
-                                         <input type="text" name="ruta" id="ruta" class="form-control form-control-sm form-range" value="<?php echo $row1['norigen'];?>" readonly>
-
-                                      </div>
-                                  </div>
-
-                                  <div class="col-sm-2" id="recorrido2" style="display: none"> 
-                                      <div class="form-group" >
-                                         <label>Distancia</label>
-                                         <input type="text" name="disruta" id="disruta" value="<?php echo $row1['distancia'];?>" class="form-control form-control-sm" readonly>
-                                      </div>
-                                  </div>
-
+                                  
                                   <div class="col-sm-3" id="tipov" style="display: none"> 
                                       <div class="form-group" >
                                          <label>Tipo vehiculo</label>
-                                         <input type="text" name="vehiculo" id="vehiculo" value="<?php echo $row1['tvehiculo'];?>" class="form-control form-control-sm" readonly>
+                                         <input type="text" name="vehiculo" id="vehiculo" value="<?php echo $row1['tipov'];?>" class="form-control form-control-sm" readonly>
                                       </div>
                                   </div>
+
+                                  <div class="col-sm-3" id="bmapa" style="display: none"> 
+                                      <div class="form-group" >
+                                         <label>Mostrar</label>
+                                         <button type="button" class="btn  btn-fill btn-primary btn-wd btn-sm" data-toggle="modal" data-target="#modalMapa">
+                                           <span class="glyphicon glyphicon-map-marker"></span>Mapa
+                                         </button>
+                                      </div>
+                                  </div>
+
+                                  <div class="col-sm-2" id="bdistancia" style="display: none"> 
+                                    <div class="form-group">
+                                      <label for="distancia">Distancia/km</label>
+                                      <input type="text" class="form-control form-control-sm" id="distancia" name="distancia" value="<?php echo $row1['distancia'];?>" readonly>
+                                    </div>  
+                                  </div>   
+                                  
+                                  <div class="col-sm-5" id="borigen" style="display: none"> 
+                                    <div class="form-group">
+                                      <label for="origen">Origen</label>
+                                      <input type="text" class="form-control form-control-sm" id="origen" name="origen" value="<?php echo $row1['origen'];?>" readonly>
+                                    </div>
+                                  </div>
+
+                                  <div class="col-sm-4" id="bdestino" style="display: none"> 
+                                    <div class="form-group">
+                                      <label for="destino">Destino</label>
+                                      <input type="text" class="form-control form-control-sm" id="destino" name="destino" value="<?php echo $row1['destino'];?>" readonly>
+                                    </div>
+                                  </div>   
+                                  
+                                  <div class="col-sm-2  bg-white rounded" id="tipor" style="display: none"> 
+                                    <div class="form-check" style="white-space: nowrap;">
+                                    <label for="tiporuta">Tiporuta</label>
+                                    <input type="text" class="form-control form-control-sm" id="tiporuta" name="tiporuta" value="<?php echo $row1['ruta'];?>" readonly>
+                                    </div>
+                                  </div>
+     
+                                              
+                                  <div class="col-sm-3" style="display: none"> 
+                                    <div class="form-group">
+                                      <label for="coord_origen">Coord Origen</label>
+                                      <input type="text" class="form-control form-control-sm" id="coord_origen" name="coord_origen" value="<?php echo $row1['corigen'];?>" readonly>
+                                    </div>
+                                  </div>        
+    
+                                  <div class="col-sm-3" style="display: none"> 
+                                    <div class="form-group">
+                                      <label for="coord_destino">Coord Destino</label>
+                                      <input type="text" class="form-control form-control-sm" id="coord_destino" name="coord_destino" value="<?php echo $row1['cdestino'];?>" readonly>
+                                    </div>
+                                  </div> 
 
                                   <div class="col-sm-4" id="numcenco" style="display: none"> 
                                       <div class="form-group" >
                                          <label>Cenco a cargar</label>
-                                         <input type="text" name="cenco" id="cenco"  value="<?php echo $row1['cenco'];?>" class="form-control form-control-sm" readonly>
+                                         <input type="text" name="cenco" id="cenco" maxlength="10" value="<?php echo $row1['cenco'];?>" class="form-control form-control-sm" readonly>
                                       </div>
                                   </div>
-
-
 
                                   <div class="col-sm-3" id="edad">
 																			<div class="form-group" >
@@ -785,7 +820,6 @@
 																				<input type="text" name="edadben" id="edadben" class="form-control form-control-sm form-range" value="<?php echo $row1['duracion'];?>" readonly>
 																			</div>
 																	</div>
-
                               
                                   <div class="col-sm-3" id="carga">
 																			<div class="form-group" >

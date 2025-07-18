@@ -7,10 +7,6 @@
       $cli = $_SESSION['cli'];
       $rol = $_SESSION['rol'];
 
-      
-
-      
-
       if (!isset($cli)) {
      	header("Location: login.php");
       }
@@ -78,13 +74,9 @@
 	<link rel="icon" type="image/png" href="assets/img/logoefr.png">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
 	<title>Somos EFR</title>
-
-
-
 	<meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0' name='viewport' />
   <meta name="viewport" content="width=device-width" />
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 
@@ -162,11 +154,14 @@
                   document.getElementById('carga1').style.display = 'none';
                   document.getElementById('ljefe').style.display = 'none';
                   document.getElementById('convoca').style.display = 'none';
-                  document.getElementById('recorrido').style.display = 'none';
-                  document.getElementById('recorrido1').style.display = 'none';
-                  document.getElementById('tipov').style.display = 'none';
-                  document.getElementById('numcenco').style.display = 'none';
                   document.getElementById('ldifc').style.display = 'none';
+                  document.getElementById('tipov').style.display = 'none';
+                  document.getElementById('bmapa').style.display = 'none';
+                  document.getElementById('bdistancia').style.display = 'none';
+                  document.getElementById('borigen').style.display = 'none';
+                  document.getElementById('bdestino').style.display = 'none';
+                  document.getElementById('tipor').style.display = 'none';
+                  document.getElementById('numcenco').style.display = 'none';
                 }
                 else if (idb == 29 && anti < 36)
                 {
@@ -198,12 +193,16 @@
                   document.getElementById('carga1').style.display = 'none';
                   document.getElementById('ljefe').style.display = 'none';
                   document.getElementById('convoca').style.display = 'none';
-                  document.getElementById('recorrido').style.display = 'none';
-                  document.getElementById('recorrido1').style.display = 'none';
-                  document.getElementById('tipov').style.display = 'none';
-                  document.getElementById('numcenco').style.display = 'none';
                   document.getElementById('ldifc').style.display = 'none';
                   document.getElementById('convocatoria').removeAttribute('required');
+                  document.getElementById('tipov').style.display = 'none';
+                  document.getElementById('bmapa').style.display = 'none';
+                  document.getElementById('bdistancia').style.display = 'none';
+                  document.getElementById('borigen').style.display = 'none';
+                  document.getElementById('bdestino').style.display = 'none';
+                  document.getElementById('tipor').style.display = 'none';
+                  document.getElementById('numcenco').style.display = 'none';
+
                 }
 
                 else if (idb == 5) { 
@@ -234,11 +233,15 @@
                  document.getElementById('carga1').style.display = 'none';
                  document.getElementById('ljefe').style.display = 'block';
                  document.getElementById('convoca').style.display = 'none';
-                 document.getElementById('recorrido').style.display = 'none';
-                 document.getElementById('recorrido1').style.display = 'none';
-                 document.getElementById('tipov').style.display = 'none';
-                 document.getElementById('numcenco').style.display = 'none';
                  document.getElementById('ldifc').style.display = 'none';
+                 document.getElementById('tipov').style.display = 'none';
+                 document.getElementById('bmapa').style.display = 'none';
+                 document.getElementById('bdistancia').style.display = 'none';
+                 document.getElementById('borigen').style.display = 'none';
+                 document.getElementById('bdestino').style.display = 'none';
+                 document.getElementById('tipor').style.display = 'none';
+                 document.getElementById('numcenco').style.display = 'none';
+
                 }
                 else if (idb == 16) { 
                   document.getElementById('telef').style.display = 'none';
@@ -268,11 +271,15 @@
                   document.getElementById('carga1').style.display = 'none';
                   document.getElementById('ljefe').style.display = 'block';
                   document.getElementById('convoca').style.display = 'none';
-                  document.getElementById('recorrido').style.display = 'none';
-                  document.getElementById('recorrido1').style.display = 'none';
-                  document.getElementById('tipov').style.display = 'none';
-                  document.getElementById('numcenco').style.display = 'none';
                   document.getElementById('ldifc').style.display = 'none';
+                  document.getElementById('tipov').style.display = 'none';
+                  document.getElementById('bmapa').style.display = 'none';
+                  document.getElementById('bdistancia').style.display = 'none';
+                  document.getElementById('borigen').style.display = 'none';
+                  document.getElementById('bdestino').style.display = 'none';
+                  document.getElementById('tipor').style.display = 'none';
+                  document.getElementById('numcenco').style.display = 'none';
+
                   $.post("linea.php", { idb: idb }, function(data){
                      
                     $("#opcionper").html(data);
@@ -307,11 +314,15 @@
                   document.getElementById('carga1').style.display = 'none';
                   document.getElementById('ljefe').style.display = 'block';
                   document.getElementById('convoca').style.display = 'none';
-                  document.getElementById('recorrido').style.display = 'none';
-                  document.getElementById('recorrido1').style.display = 'none';
-                  document.getElementById('tipov').style.display = 'none';
-                  document.getElementById('numcenco').style.display = 'none';
                   document.getElementById('ldifc').style.display = 'none';
+                  document.getElementById('tipov').style.display = 'none';
+                  document.getElementById('bmapa').style.display = 'none';
+                  document.getElementById('bdistancia').style.display = 'none';
+                  document.getElementById('borigen').style.display = 'none';
+                  document.getElementById('bdestino').style.display = 'none';
+                  document.getElementById('tipor').style.display = 'none';
+                  document.getElementById('numcenco').style.display = 'none';
+
              }
                 else if ( idb == 19 ){
                      document.getElementById('dur').style.display = 'block';
@@ -341,13 +352,17 @@
                      document.getElementById('carga1').style.display = 'none';
                      document.getElementById('ljefe').style.display = 'block';
                      document.getElementById('convoca').style.display = 'none';
-                     document.getElementById('recorrido').style.display = 'none';
-                     document.getElementById('recorrido1').style.display = 'none';
-                     document.getElementById('tipov').style.display = 'none';
-                     document.getElementById('numcenco').style.display = 'none';
                      document.getElementById('ldif').style.display = 'none';
                      document.getElementById('link').style.display = 'none';
                      document.getElementById('ldifc').style.display = 'block';
+                     document.getElementById('tipov').style.display = 'none';
+                     document.getElementById('bmapa').style.display = 'none';
+                     document.getElementById('bdistancia').style.display = 'none';
+                     document.getElementById('borigen').style.display = 'none';
+                     document.getElementById('bdestino').style.display = 'none';
+                     document.getElementById('tipor').style.display = 'none';
+                     document.getElementById('numcenco').style.display = 'none';
+
                      $.post("linea.php", { idb: idb }, function(data){
                       $("#parentesco").html(data);
                        })
@@ -381,11 +396,15 @@
                      document.getElementById('carga1').style.display = 'none';
                      document.getElementById('ljefe').style.display = 'none';
                      document.getElementById('convoca').style.display = 'none';
-                     document.getElementById('recorrido').style.display = 'none';
-                     document.getElementById('recorrido1').style.display = 'none';
-                     document.getElementById('tipov').style.display = 'none';
-                     document.getElementById('numcenco').style.display = 'none';
                      document.getElementById('ldifc').style.display = 'none';
+                     document.getElementById('tipov').style.display = 'none';
+                     document.getElementById('bmapa').style.display = 'none';
+                     document.getElementById('bdistancia').style.display = 'none';
+                     document.getElementById('borigen').style.display = 'none';
+                     document.getElementById('bdestino').style.display = 'none';
+                     document.getElementById('tipor').style.display = 'none';
+                     document.getElementById('numcenco').style.display = 'none';
+
                      $.post("linea.php", { idb: idb }, function(data){
                      
                                          $("#tipoc").html(data);
@@ -420,11 +439,15 @@
                      document.getElementById('carga1').style.display = 'none';
                      document.getElementById('ljefe').style.display = 'block';
                      document.getElementById('convoca').style.display = 'none';
-                     document.getElementById('recorrido').style.display = 'none';
-                     document.getElementById('recorrido1').style.display = 'none';
-                     document.getElementById('tipov').style.display = 'none';
-                     document.getElementById('numcenco').style.display = 'none';
                      document.getElementById('ldifc').style.display = 'none';
+                     document.getElementById('tipov').style.display = 'none';
+                     document.getElementById('bmapa').style.display = 'none';
+                     document.getElementById('bdistancia').style.display = 'none';
+                     document.getElementById('borigen').style.display = 'none';
+                     document.getElementById('bdestino').style.display = 'none';
+                     document.getElementById('tipor').style.display = 'none';
+                     document.getElementById('numcenco').style.display = 'none';
+
                      $.post("linea.php", { idb: idb }, function(data){
                      
                                          $("#tipoc").html(data);
@@ -458,11 +481,15 @@
                      document.getElementById('carga1').style.display = 'none';
                      document.getElementById('ljefe').style.display = 'block';
                      document.getElementById('convoca').style.display = 'none';
-                     document.getElementById('recorrido').style.display = 'none';
-                     document.getElementById('recorrido1').style.display = 'none';
-                     document.getElementById('tipov').style.display = 'none';
-                     document.getElementById('numcenco').style.display = 'none';
                      document.getElementById('ldifc').style.display = 'none';
+                     document.getElementById('tipov').style.display = 'none';
+                     document.getElementById('bmapa').style.display = 'none';
+                     document.getElementById('bdistancia').style.display = 'none';
+                     document.getElementById('borigen').style.display = 'none';
+                     document.getElementById('bdestino').style.display = 'none';
+                     document.getElementById('tipor').style.display = 'none';
+                     document.getElementById('numcenco').style.display = 'none';
+
                      $("#mod").on('change', function () {
                          $("#mod option:selected").each(function () {
                              md=$(this).val();
@@ -508,11 +535,15 @@
                      document.getElementById('carga1').style.display = 'none';
                      document.getElementById('ljefe').style.display = 'block';
                      document.getElementById('convoca').style.display = 'none';
-                     document.getElementById('recorrido').style.display = 'none';
-                     document.getElementById('recorrido1').style.display = 'none';
-                     document.getElementById('tipov').style.display = 'none';
-                     document.getElementById('numcenco').style.display = 'none';
                      document.getElementById('ldifc').style.display = 'none';
+                     document.getElementById('tipov').style.display = 'none';
+                     document.getElementById('bmapa').style.display = 'none';
+                     document.getElementById('bdistancia').style.display = 'none';
+                     document.getElementById('borigen').style.display = 'none';
+                     document.getElementById('bdestino').style.display = 'none';
+                     document.getElementById('tipor').style.display = 'none';
+                     document.getElementById('numcenco').style.display = 'none';
+
                 }
                 else if (idb == 28 || idb == 29){
                     document.getElementById('dur').style.display = 'none';
@@ -543,11 +574,15 @@
                     document.getElementById('carga1').style.display = 'none';
                     document.getElementById('ljefe').style.display = 'none';
                     document.getElementById('convoca').style.display = 'none';
-                    document.getElementById('recorrido').style.display = 'none';
-                    document.getElementById('recorrido1').style.display = 'none';
-                    document.getElementById('tipov').style.display = 'none';
-                    document.getElementById('numcenco').style.display = 'none';
                     document.getElementById('ldifc').style.display = 'none';
+                    document.getElementById('tipov').style.display = 'none';
+                    document.getElementById('bmapa').style.display = 'none';
+                    document.getElementById('bdistancia').style.display = 'none';
+                    document.getElementById('borigen').style.display = 'none';
+                    document.getElementById('bdestino').style.display = 'none';
+                    document.getElementById('tipor').style.display = 'none';
+                    document.getElementById('numcenco').style.display = 'none';
+
                         $.post("valida.php", { idb: idb,cod: cod }, function(data){  
                               if (data > 0  && idb == 29){
                                  alert("Usted ya ha solicitado este beneficio, no es posible solicitarlo mas de una vez ..")
@@ -593,11 +628,15 @@
                      document.getElementById('carga1').style.display = 'none';
                      document.getElementById('ljefe').style.display = 'block';
                      document.getElementById('convoca').style.display = 'none';
-                     document.getElementById('recorrido').style.display = 'none';
-                     document.getElementById('recorrido1').style.display = 'none';
-                     document.getElementById('tipov').style.display = 'none';
-                     document.getElementById('numcenco').style.display = 'none';
                      document.getElementById('ldifc').style.display = 'none';
+                     document.getElementById('tipov').style.display = 'none';
+                     document.getElementById('bmapa').style.display = 'none';
+                     document.getElementById('bdistancia').style.display = 'none';
+                     document.getElementById('borigen').style.display = 'none';
+                     document.getElementById('bdestino').style.display = 'none';
+                     document.getElementById('tipor').style.display = 'none';
+                     document.getElementById('numcenco').style.display = 'none';
+
                 }
                 else if (idb == 21){
                      document.getElementById('dur').style.display = 'none';
@@ -627,11 +666,15 @@
                      document.getElementById('carga1').style.display = 'none';
                      document.getElementById('ljefe').style.display = 'block';
                      document.getElementById('convoca').style.display = 'none';
-                     document.getElementById('recorrido').style.display = 'none';
-                     document.getElementById('recorrido1').style.display = 'none';
-                     document.getElementById('tipov').style.display = 'none';
-                     document.getElementById('numcenco').style.display = 'none';
                      document.getElementById('ldifc').style.display = 'none';
+                     document.getElementById('tipov').style.display = 'none';
+                     document.getElementById('bmapa').style.display = 'none';
+                     document.getElementById('bdistancia').style.display = 'none';
+                     document.getElementById('borigen').style.display = 'none';
+                     document.getElementById('bdestino').style.display = 'none';
+                     document.getElementById('tipor').style.display = 'none';
+                     document.getElementById('numcenco').style.display = 'none';
+
                 }
                 else if (idb == 12){
                   document.getElementById('telef').style.display = 'none';
@@ -661,11 +704,15 @@
                   document.getElementById('carga1').style.display = 'none';
                   document.getElementById('ljefe').style.display = 'block';
                   document.getElementById('convoca').style.display = 'none';
-                  document.getElementById('recorrido').style.display = 'none';
-                  document.getElementById('recorrido1').style.display = 'none';
-                  document.getElementById('tipov').style.display = 'none';
-                  document.getElementById('numcenco').style.display = 'none';
                   document.getElementById('ldifc').style.display = 'none';
+                  document.getElementById('tipov').style.display = 'none';
+                  document.getElementById('bmapa').style.display = 'none';
+                  document.getElementById('bdistancia').style.display = 'none';
+                  document.getElementById('borigen').style.display = 'none';
+                  document.getElementById('bdestino').style.display = 'none';
+                  document.getElementById('tipor').style.display = 'none';
+                  document.getElementById('numcenco').style.display = 'none';
+
                 }
                 else if (idb == 27){
                   document.getElementById('telef').style.display = 'none';
@@ -695,11 +742,15 @@
                   document.getElementById('carga1').style.display = 'none';
                   document.getElementById('ljefe').style.display = 'block';
                   document.getElementById('convoca').style.display = 'none';
-                  document.getElementById('recorrido').style.display = 'none';
-                  document.getElementById('recorrido1').style.display = 'none';
-                  document.getElementById('tipov').style.display = 'none';
-                  document.getElementById('numcenco').style.display = 'none';
                   document.getElementById('ldifc').style.display = 'none';
+                  document.getElementById('tipov').style.display = 'none';
+                  document.getElementById('bmapa').style.display = 'none';
+                  document.getElementById('bdistancia').style.display = 'none';
+                  document.getElementById('borigen').style.display = 'none';
+                  document.getElementById('bdestino').style.display = 'none';
+                  document.getElementById('tipor').style.display = 'none';
+                  document.getElementById('numcenco').style.display = 'none';
+
                 }
                 else if(idb == 11)
                 {
@@ -732,11 +783,15 @@
                        document.getElementById('carga1').style.display = 'none';
                        document.getElementById('ljefe').style.display = 'block';
                        document.getElementById('convoca').style.display = 'none';
-                       document.getElementById('recorrido').style.display = 'none';
-                       document.getElementById('recorrido1').style.display = 'none';
-                       document.getElementById('tipov').style.display = 'none';
-                       document.getElementById('numcenco').style.display = 'none';
                        document.getElementById('ldifc').style.display = 'none';
+                       document.getElementById('tipov').style.display = 'none';
+                       document.getElementById('bmapa').style.display = 'none';
+                       document.getElementById('bdistancia').style.display = 'none';
+                       document.getElementById('borigen').style.display = 'none';
+                       document.getElementById('bdestino').style.display = 'none';
+                       document.getElementById('tipor').style.display = 'none';
+                       document.getElementById('numcenco').style.display = 'none';
+
                 }
                 else if(idb == 30 || idb == 32)
                 {
@@ -769,11 +824,15 @@
                        document.getElementById('opcionesper').style.display = 'none';
                        document.getElementById('ljefe').style.display = 'none';
                        document.getElementById('convoca').style.display = 'none';
-                       document.getElementById('recorrido').style.display = 'none';
-                       document.getElementById('recorrido1').style.display = 'none';
-                       document.getElementById('tipov').style.display = 'none';
-                       document.getElementById('numcenco').style.display = 'none';
                        document.getElementById('ldifc').style.display = 'none';
+                       document.getElementById('tipov').style.display = 'none';
+                       document.getElementById('bmapa').style.display = 'none';
+                       document.getElementById('bdistancia').style.display = 'none';
+                       document.getElementById('borigen').style.display = 'none';
+                       document.getElementById('bdestino').style.display = 'none';
+                       document.getElementById('tipor').style.display = 'none';
+                       document.getElementById('numcenco').style.display = 'none';
+
                        
                        $.post("linea.php", { idb: idb }, function(data){
                                            $("#escolaridad").html(data);
@@ -839,11 +898,15 @@
                        document.getElementById('carga1').style.display = 'none';
                        document.getElementById('ljefe').style.display = 'none';
                        document.getElementById('convoca').style.display = 'none';
-                       document.getElementById('recorrido').style.display = 'none';
-                       document.getElementById('recorrido1').style.display = 'none';
-                       document.getElementById('tipov').style.display = 'none';
-                       document.getElementById('numcenco').style.display = 'none';
                        document.getElementById('ldifc').style.display = 'none';
+                       document.getElementById('tipov').style.display = 'none';
+                       document.getElementById('bmapa').style.display = 'none';
+                       document.getElementById('bdistancia').style.display = 'none';
+                       document.getElementById('borigen').style.display = 'none';
+                       document.getElementById('bdestino').style.display = 'none';
+                       document.getElementById('tipor').style.display = 'none';
+                       document.getElementById('numcenco').style.display = 'none';
+
                        $.post("linea.php", { idb: idb }, function(data){
                                            $("#parentesco").html(data);
                      })
@@ -882,11 +945,15 @@
                          document.getElementById('jefe').style.display = 'block';
                          document.getElementById('convoca').style.display = 'block';
                          document.getElementById('convocatoria').setAttribute('required', 'required');
-                         document.getElementById('recorrido').style.display = 'none';
-                         document.getElementById('recorrido1').style.display = 'none';
-                         document.getElementById('tipov').style.display = 'none';
-                         document.getElementById('numcenco').style.display = 'none';
                          document.getElementById('ldifc').style.display = 'none';
+                         document.getElementById('tipov').style.display = 'none';
+                         document.getElementById('bmapa').style.display = 'none';
+                         document.getElementById('bdistancia').style.display = 'none';
+                         document.getElementById('borigen').style.display = 'none';
+                         document.getElementById('bdestino').style.display = 'none';
+                         document.getElementById('tipor').style.display = 'none';
+                         document.getElementById('numcenco').style.display = 'none';
+
                          $.post("linea.php", { idb: idb }, function(data){
                           $("#convocatoria").html(data);
          
@@ -917,7 +984,7 @@
                          document.getElementById('telef').style.display = 'none';
                          document.getElementById('lineacd').style.display = 'none';
                          document.getElementById('dur').style.display = 'none';
-                         document.getElementById('fec').style.display = 'block';
+                         document.getElementById('fec').style.display = 'none';
                          document.getElementById('fecf').style.display = 'none';                     
                          document.getElementById('tiem').style.display = 'none';
                          document.getElementById('horas').style.display = 'none';
@@ -929,7 +996,7 @@
                          document.getElementById('limage1').style.display = 'none';
                          document.getElementById('link').style.display = 'none';
                          document.getElementById('link1').style.display = 'none';
-                         document.getElementById('hora').style.display = 'none';
+                         document.getElementById('hora').style.display = 'block';
                          document.getElementById('flexi').style.display = 'none';
                          document.getElementById('beneficiario').style.display = 'none';
                          document.getElementById('docben').style.display = 'none';
@@ -945,18 +1012,15 @@
                          document.getElementById('carga1').style.display = 'none';
                          document.getElementById('ljefe').style.display = 'block';
                          document.getElementById('convoca').style.display = 'none';
-                         document.getElementById('recorrido').style.display = 'block';
-                         document.getElementById('recorrido1').style.display = 'block';
-                         document.getElementById('tipov').style.display = 'block';
-                         document.getElementById('numcenco').style.display = 'block';
                          document.getElementById('ldifc').style.display = 'none';
-                         $("#busruta").on('change blur', function() {
-                            var origen = $("#busruta").val();
-                            $.post("recorridos.php", { origen: origen }, function(data) {
-                                $("#ruta").html(data);
-                            });
-                          });
-                         
+                         document.getElementById('tipov').style.display = 'block';
+                         document.getElementById('bmapa').style.display = 'block';
+                         document.getElementById('bdistancia').style.display = 'block';
+                         document.getElementById('borigen').style.display = 'block';
+                         document.getElementById('bdestino').style.display = 'block';
+                         document.getElementById('tipor').style.display = 'block';
+                         document.getElementById('numcenco').style.display = 'block';
+                       
                          
                   }
                  else {
@@ -987,11 +1051,15 @@
                   document.getElementById('carga1').style.display = 'none';
                   document.getElementById('ljefe').style.display = 'block';
                   document.getElementById('convoca').style.display = 'none';
-                  document.getElementById('recorrido').style.display = 'none';
-                  document.getElementById('recorrido1').style.display = 'none';
-                  document.getElementById('tipov').style.display = 'none';
-                  document.getElementById('numcenco').style.display = 'none';
                   document.getElementById('ldifc').style.display = 'none';
+                  document.getElementById('tipov').style.display = 'none';
+                  document.getElementById('bmapa').style.display = 'none';
+                  document.getElementById('bdistancia').style.display = 'none';
+                  document.getElementById('borigen').style.display = 'none';
+                  document.getElementById('bdestino').style.display = 'none';
+                  document.getElementById('tipor').style.display = 'none';
+                  document.getElementById('numcenco').style.display = 'none';
+
                 }
                             });
                     });
@@ -1042,164 +1110,149 @@
         //#################### VALIDA ANTES DE GUARDAR #######################//
 
         function enviado() {
+    $("#finish").prop("disabled", true);
+    $("#finish").text("Enviando...");
 
-        $("#finish").prop("disabled", true);
-        $("#finish").text("Enviando...");
+    var valcod = $("#codigo").val();
+    var valben = $("#beneficio").val();
+    var valdur = $("#duracion").val();
+    var valtel = $('#telefono').val().trim();
+    var valima = $("#imagen").val();
+    var valdoc = $("#numdocben").val();
+    var valnom = $("#nombreben").val();
+    var valedad = $("#edadben").val();
+    var docben = $("#numdocben").val();
+    var docjur = $("#docjura").val();
+    var conv = $("#convocatoria").val();
 
-        var valcod = $("#codigo").val();
-        var valben = $("#beneficio").val();
-        var valdur = $("#duracion").val();
-        var valtel = $('#telefono').val().trim();
-        var valima = $("#imagen").val();
-        var valdoc = $("#numdocben").val();
-        var valnom = $("#nombreben").val();
-        var valedad = $("#edadben").val();
-        var docben = $("#numdocben").val();
-        var docjur = $("#docjura").val();
-        var conv = $("#convocatoria").val();
+    var solicitudCompleta = true;
+    var resultadoFinal = false;
 
-        var solicitudCompleta = true;
-        var resultadoFinal = false;
+    $.ajax({
+        type: "POST",
+        url: "permiso.php",
+        data: { idb: idb, cd: valcod },
+        async: false,
+        success: function(data) {
+            var valact = data;
 
-        $.ajax({
-            type: "POST",
-            url: "permiso.php",
-            data: { idb: idb, cd: valcod },
-            async: false,
-            success: function(data) {
-                var valact = data;
+            switch (valben) {
+                case '5':
+                    if (valtel === "") {
+                        alert("El número de celular es obligatorio, por favor ingréselo.");
+                        solicitudCompleta = false;
+                    }
+                    break;
 
-                switch (valben) {
-                    case '5':
-                        if (valtel === "") {
-                            alert("El número de celular es obligatorio, por favor ingréselo.");
-                            solicitudCompleta = false;
-                            return;
+                case '11':
+                    if (valdur > 6) {
+                        alert("Este beneficio solo permite solicitar máximo 6 horas mensuales, por favor rectifique...");
+                        solicitudCompleta = false;
+                    } else if ((parseInt(valact) + parseInt(valdur)) > 6) {
+                        alert("El permiso que está solicitando supera la cantidad de horas por mes. Hasta la fecha ha solicitado " + valact + " horas.");
+                        solicitudCompleta = false;
+                    }
+                    break;
+
+                case '20':
+                case '22':
+                case '24':
+                    if (valima === '') {
+                        alert("El campo soporte es requerido, por favor ingréselo.");
+                        solicitudCompleta = false;
+                    }
+                    break;
+
+                case '28':
+                case '29':
+                    if (valtel === '' || valima === '') {
+                        alert("Los campos teléfono y soporte son requeridos, por favor ingréselos.");
+                        solicitudCompleta = false;
+                    }
+                    break;
+
+                case '30':
+                    var hoy = new Date();
+                    var fechan = new Date(valedad);
+                    var diferencia = hoy.getTime() - fechan.getTime();
+                    var edad = Math.abs(diferencia / (1000 * 3600 * 24 * 30 * 12));
+
+                    if (edad >= 3 && edad < 24) {
+                        if (esc != 20) {
+                            if (valdoc === '' || valnom === '' || valedad === '' || valima === '') {
+                                alert("Los campos documento, nombres, fecha de nacimiento y soportes son requeridos, por favor ingréselos.");
+                                solicitudCompleta = false;
+                            }
+                        } else if (esc == 20 && jd == 2) {
+                            if (valdoc === '' || valnom === '' || valedad === '' || valima === '' || docjur === '') {
+                                alert("Los campos documento, nombres, fecha de nacimiento y soportes son requeridos, por favor ingréselos.");
+                                solicitudCompleta = false;
+                            }
+                        } else {
+                            if (valdoc === '' || valnom === '' || valedad === '' || valima === '') {
+                                alert("Los campos documento, nombres, fecha de nacimiento y soportes son requeridos, por favor ingréselos.");
+                                solicitudCompleta = false;
+                            }
                         }
-                        break;
+                    } else {
+                        alert("La Edad del beneficiario no está en el rango autorizado para el beneficio, que es desde los 3 años hasta los 23 años cumplidos.");
+                        solicitudCompleta = false;
+                    }
+                    break;
 
-                    case '11':
-                        if (valdur > 6) {
-                            alert("Este beneficio solo permite solicitar máximo 6 horas mensuales, por favor rectifique...");
-                            solicitudCompleta = false;
-                            return;
-                        } else if ((parseInt(valact) + parseInt(valdur)) > 6) {
-                            alert("El permiso que está solicitando supera la cantidad de horas por mes. Hasta la fecha ha solicitado " + valact + " horas.");
-                            solicitudCompleta = false;
-                            return;
-                        }
-                        break;
+                case '31':
+                    if (valnom === '' || valima === '') {
+                        alert("Los campos nombres y soportes son requeridos, por favor ingréselos.");
+                        solicitudCompleta = false;
+                    }
+                    break;
 
-                    case '20':
-                    case '22':
-                    case '24':
-                        if (valima === '') {
-                            alert("El campo soporte es requerido, por favor ingréselo.");
-                            solicitudCompleta = false;
-                            return;
-                        }
-                        break;
-
-                    case '28':
-                    case '29':
-                        if (valtel === '' || valima === '') {
-                            alert("Los campos teléfono y soporte son requeridos, por favor ingréselos.");
-                            solicitudCompleta = false;
-                            return;
-                        }
-                        break;
-
-                    case '30':
+                case '32':
+                    if (valdoc === '' || valnom === '' || valedad === '' || valima === '') {
+                        alert("Los campos documento, nombres, fecha de nacimiento y soportes son requeridos, por favor ingréselos.");
+                        solicitudCompleta = false;
+                    } else {
                         var hoy = new Date();
                         var fechan = new Date(valedad);
                         var diferencia = hoy.getTime() - fechan.getTime();
                         var edad = Math.abs(diferencia / (1000 * 3600 * 24 * 30 * 12));
 
-                        if (edad >= 3 && edad < 24) {
-                            if (esc != 20) {
-                                if (valdoc === '' || valnom === '' || valedad === '' || valima === '') {
-                                    alert("Los campos documento, nombres, fecha de nacimiento y soportes son requeridos, por favor ingréselos.");
-                                    solicitudCompleta = false;
-                                    return;
-                                }
-                            } else if (esc == 20 && jd == 2) {
-                                if (valdoc === '' || valnom === '' || valedad === '' || valima === '' || docjur === '') {
-                                    alert("Los campos documento, nombres, fecha de nacimiento y soportes son requeridos, por favor ingréselos.");
-                                    solicitudCompleta = false;
-                                    return;
-                                }
-                            } else {
-                                if (valdoc === '' || valnom === '' || valedad === '' || valima === '') {
-                                    alert("Los campos documento, nombres, fecha de nacimiento y soportes son requeridos, por favor ingréselos.");
-                                    solicitudCompleta = false;
-                                    return;
-                                }
-                            }
-                        } else {
-                            alert("La Edad del beneficiario no está en el rango autorizado para el beneficio, que es desde los 3 años hasta los 23 años cumplidos.");
+                        if (!(edad >= 3 && edad < 31)) {
+                            alert("La Edad del beneficiario no está en el rango autorizado para el beneficio, que es desde los 3 años hasta los 30 años cumplidos.");
                             solicitudCompleta = false;
-                            return;
                         }
-                        break;
+                    }
+                    break;
 
-                    case '31':
-                        if (valnom === '' || valima === '') {
-                            alert("Los campos nombres y soportes son requeridos, por favor ingréselos.");
-                            solicitudCompleta = false;
-                            return;
-                        }
-                        break;
+                case '33':
+                    if (conv === '0' || valima === '') {
+                        alert("Debe seleccionar la convocatoria y adjuntar el soporte...");
+                        solicitudCompleta = false;
+                    }
+                    break;
 
-                    case '32':
-                        if (valdoc === '' || valnom === '' || valedad === '' || valima === '') {
-                            alert("Los campos documento, nombres, fecha de nacimiento y soportes son requeridos, por favor ingréselos.");
-                            solicitudCompleta = false;
-                            return;
-                        } else {
-                            var hoy = new Date();
-                            var fechan = new Date(valedad);
-                            var diferencia = hoy.getTime() - fechan.getTime();
-                            var edad = Math.abs(diferencia / (1000 * 3600 * 24 * 30 * 12));
+                default:
+                    break;
+            }
 
-                            if (!(edad >= 3 && edad < 31)) {
-                                alert("La Edad del beneficiario no está en el rango autorizado para el beneficio, que es desde los 3 años hasta los 30 años cumplidos.");
-                                solicitudCompleta = false;
-                                return;
-                            }
-                        }
-                        break;
-
-                    case '33':
-                        if (conv === '0' || valima === '') {
-                            alert("Debe seleccionar la convocatoria y adjuntar el soporte...");
-                            solicitudCompleta = false;
-                            return;
-                        }
-                        break;
-
-                    default:
-                        break;
-                }
-
-                if (solicitudCompleta) {
-                    resultadoFinal = true;
-                } else {
-                    // Si no es válido, re-habilito el botón para que se pueda corregir el formulario
-                    $("#finish").prop("disabled", false);
-                    $("#finish").text("Guardar");
-                    resultadoFinal = false;
-                }
-            },
-            error: function() {
-                alert("Error consultando permisos. Intente nuevamente.");
+            if (solicitudCompleta) {
+                resultadoFinal = true;
+            } else {
                 $("#finish").prop("disabled", false);
                 $("#finish").text("Guardar");
                 resultadoFinal = false;
             }
-        });
-
-        return resultadoFinal;
+        },
+        error: function() {
+            alert("Error consultando permisos. Intente nuevamente.");
+            $("#finish").prop("disabled", false);
+            $("#finish").text("Guardar");
+            resultadoFinal = false;
         }
+    });
+
+    return resultadoFinal;
+}
 
        
 
@@ -1601,7 +1654,7 @@
 																			</div>
 																	</div>
 
-                                  <div class="col-sm-4" id="paren" style="display: none"> 
+                                  <div class="col-sm-2" id="paren" style="display: none"> 
 																			<div class="form-group" >
 																				<label>Parentesco</label>
                                         <select name="parentesco" id="parentesco" class="form-control">
@@ -1609,29 +1662,16 @@
 																			</div>
 																	</div>
 
+                                  <div class="col-sm-4" id="hora" style="display: none">
+																			<div class="form-group" >
+																				<label>Hora</label>
+																				<input type="datetime-local" name="horab" id="horab" class="form-control form-control-sm form-range">
+																			</div>
+																	</div>
 
-                                  <div class="col-sm-3" id="recorrido" style="display: none"> 
-                                      <div class="form-group" >
-                                         <label>Buscar Origen</label>
-                                         <input type="text" name="busruta" id="busruta" class="form-control form-control-sm" placeholder="Buscar ruta">
-                                      </div>
-                                  </div>
-                                    
-                                  <div class="col-sm-6" id="recorrido1" style="display: none"> 
-                                      <div class="form-group" >
-                                         <label>Seleccione origen</label>
-                                         <select class="form-control form-control-sm" name="ruta" id="ruta" readonly></select>
-                                      </div>
-                                  </div>
 
-                                  <div class="col-sm-6" id="recorrido2" style="display: none"> 
-                                      <div class="form-group" >
-                                         <label>Distancia</label>
-                                         <input type="text" name="disruta" id="disruta" class="form-control form-control-sm" readonly>
-                                      </div>
-                                  </div>
 
-                                  <div class="col-sm-6" id="tipov" style="display: none"> 
+                                  <div class="col-sm-3" id="tipov" style="display: none"> 
                                       <div class="form-group" >
                                          <label>Seleccione Tipo vehiculo</label>
                                          <select class="form-control form-control-sm" name="vehiculo" id="vehiculo">
@@ -1642,10 +1682,64 @@
                                       </div>
                                   </div>
 
+                                  <div class="col-sm-3" id="bmapa" style="display: none"> 
+                                      <div class="form-group" >
+                                         <label>Mostrar</label>
+                                         <button type="button" class="btn  btn-fill btn-primary btn-wd btn-sm" data-toggle="modal" data-target="#modalMapa">
+                                           <span class="glyphicon glyphicon-map-marker"></span>Mapa
+                                         </button>
+                                      </div>
+                                  </div>
+
+                                  <div class="col-sm-2" id="bdistancia" style="display: none"> 
+                                    <div class="form-group">
+                                      <label for="distancia">Distancia/km</label>
+                                      <input type="text" class="form-control form-control-sm" id="distancia" name="distancia" readonly>
+                                    </div>  
+                                  </div>   
+                                  
+                                  <div class="col-sm-5" id="borigen" style="display: none"> 
+                                    <div class="form-group">
+                                      <label for="origen">Origen</label>
+                                      <input type="text" class="form-control form-control-sm" id="origen" name="origen" readonly>
+                                    </div>
+                                  </div>
+
+                                  <div class="col-sm-4" id="bdestino" style="display: none"> 
+                                    <div class="form-group">
+                                      <label for="destino">Destino</label>
+                                      <input type="text" class="form-control form-control-sm" id="destino" name="destino" readonly>
+                                    </div>
+                                  </div>   
+                                  
+                                  <div class="col-sm-2  bg-white rounded" id="tipor" style="display: none"> 
+                                    <div class="form-check" style="white-space: nowrap;">
+                                      <input class="form-check-input" type="checkbox" value="1" id="tiporuta" name="tiporuta">
+                                      <label class="form-check-label" for="tiporuta">
+                                      Ida y vuelta
+                                      </label>
+                                    </div>
+                                  </div>
+     
+                                              
+                                  <div class="col-sm-3" style="display: none"> 
+                                    <div class="form-group">
+                                      <label for="coord_origen">Coord Origen</label>
+                                      <input type="text" class="form-control form-control-sm" id="coord_origen" name="coord_origen" readonly>
+                                    </div>
+                                  </div>        
+    
+                                  <div class="col-sm-3" style="display: none"> 
+                                    <div class="form-group">
+                                      <label for="coord_destino">Coord Destino</label>
+                                      <input type="text" class="form-control form-control-sm" id="coord_destino" name="coord_destino" readonly>
+                                    </div>
+                                  </div> 
+
                                   <div class="col-sm-4" id="numcenco" style="display: none"> 
                                       <div class="form-group" >
                                          <label>Cenco a cargar</label>
-                                         <input type="text" name="cenco" id="cenco" class="form-control form-control-sm">
+                                         <input type="text" name="cenco" id="cenco" maxlength="10" class="form-control form-control-sm">
                                       </div>
                                   </div>
 
@@ -1667,12 +1761,6 @@
 																			</div>
 																	</div>
 
-                                  <div class="col-sm-3" id="hora" style="display: none">
-																			<div class="form-group" >
-																				<label>Hora</label>
-																				<input type="datetime" name="horab" id="horab" class="form-control form-control-sm form-range">
-																			</div>
-																	</div>
 
                                   <div class="col-sm-3" id="jorn" style="display: none">
 																			<div class="form-group" >
@@ -1692,12 +1780,7 @@
 																			</div>
 																	</div>
 
-                                  
-
-
 															</div>
-
-
 
                               <div class="row">
 
@@ -1830,6 +1913,43 @@
 </div>
 
 <!-- Fin modal -->
+
+<!-- Modal mapa -->
+
+<div class="modal fade" id="modalMapa" tabindex="-1" role="dialog" aria-labelledby="modalMapaLabel">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title" id="modalMapaLabel">Seleccionar Origen y Destino</h4>
+      </div>
+      <div class="modal-body">
+        <iframe id="mapFrame" src="mapa.php" style="width: 100%; height: 500px; border: none;"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Fin modal mapa-->
+
+<!-- Mostrar mapa -->
+
+<script>
+window.addEventListener('message', function (event) {
+  const data = event.data;
+  if (data.tipo === 'distancia') {
+    document.getElementById('origen').value = data.origen || '';
+    document.getElementById('coord_origen').value = data.coord_origen ? `${data.coord_origen.lat}, ${data.coord_origen.lng}` : '';
+    document.getElementById('destino').value = data.destino || '';
+    document.getElementById('coord_destino').value = data.coord_destino ? `${data.coord_destino.lat}, ${data.coord_destino.lng}` : '';
+    document.getElementById('distancia').value = data.valor + ' km';
+    // Auto cerrar modal si se desea
+    // $('#modalMapa').modal('hide');
+  }
+});
+</script>
+
+
 
 </body>
 

@@ -34,7 +34,7 @@ include("crudsegconvoca.php");
                                    INNER JOIN colaboradores c ON s.codigo = c.codigo
                                    INNER JOIN colaboradores c1 ON s.aprobador = c1.cedula
                                     LEFT JOIN convocatorias cv ON s.ids = cv.ids
-                                    LEFT JOIN combos cb ON s.beneficio = cb.idb  
+                                    LEFT JOIN combos cb ON s.escolaridad = cb.detalle 
                                        WHERE s.beneficio = 33
                                          AND cb.estado < 2
                                          AND s.estado IN ('C','A','R') 
@@ -108,7 +108,7 @@ include("crudsegconvoca.php");
 
 <div class="container">
 	<div class="content">
-			<h2>Gestión convocatorias</h2>
+			<h2>Revisión convocatorias</h2>
 			<hr />
 
 
