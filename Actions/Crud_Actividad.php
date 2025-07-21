@@ -17,7 +17,10 @@ class CrudActividad
     /* =========================== CRUD Listar ==================== */
     public function listarTodo()
     {
-        $sql = "SELECT * FROM actividades";
+        $sql = "SELECT a.*, g.beneficio AS grupo, b.beneficio AS beneficio 
+        FROM actividades a 
+        LEFT JOIN beneficios g ON a.grupo = g.idb 
+        LEFT JOIN beneficios b ON a.beneficio = b.idb ORDER BY a.id DESC;";
         $result = $this->conexion->query($sql);
         return $result->fetch_all(MYSQLI_ASSOC);
     }
@@ -31,15 +34,29 @@ class CrudActividad
         return $result->fetch_assoc();
     }
 
-
     /* ======================== CRUD Traer Relaciones ====================== */
 
-    public function obtenerRelaciones() {
-        $sql = "SELECT idb, beneficio, ids, plazact from actividades 
-        INNER JOIN beneficios ON actividades.idBeneficio = beneficios.idb 
-        INNER JOIN convocatorias on actividades.idConvocatoria = convocatorias.ids;";
+    /* public function obtenerBeneficiosPorGrupo($grupoId)
+    {
+        $safeId = $this->conexion->real_escape_string($grupoId);
+        $sql = "SELECT idb, beneficio FROM beneficios WHERE referencia = '$safeId'";
+        return $this->conexion->query($sql);
+    } */
+
+    /* ======================== CRUD Traer Combos ====================== */
+
+    /* public function obtenerCombosPorActividad()
+    {
+        $sql = "SELECT a.id, a.idCombo, c.idcb, c.idb, c.detalle, c.estado FROM actividades a
+        INNER JOIN combos c ON a.idCombo = c.idb";
         $result = $this->conexion->query($sql);
         return $result->fetch_all(MYSQLI_ASSOC);
+    } */
+
+    public function listarCombos()
+    {
+        $sql = "SELECT idcb, idb, detalle FROM combos WHERE estado = 1";
+        return $this->conexion->query($sql);
     }
 
     /* ============== CRUD Actualizar Actividad ==================== */
@@ -48,41 +65,38 @@ class CrudActividad
         $id = $this->conexion->real_escape_string($actividad->getId());
         $nombre = $this->conexion->real_escape_string($actividad->getNombre());
         $grupo = $this->conexion->real_escape_string($actividad->getGrupo());
-        $tipo = $this->conexion->real_escape_string($actividad->getTipo());
+        $beneficio = $this->conexion->real_escape_string($actividad->getBeneficio());
         $beneficiarios = $this->conexion->real_escape_string($actividad->getBeneficiarios());
-        $comentarios = $this->conexion->real_escape_string($actividad->getComentarios());
         $fechaInicio = $this->conexion->real_escape_string($actividad->getFechaInicio());
         $fechaFin = $this->conexion->real_escape_string($actividad->getFechaFin());
-        $idBeneficio = $this->conexion->real_escape_string($actividad->getIdBeneficio());
-        $idConvocatoria = $this->conexion->real_escape_string($actividad->getIdConvocatoria());
-        $adjuntos = $this->conexion->real_escape_string($actividad->getAdjuntos());
         $estado = $this->conexion->real_escape_string($actividad->getEstado());
+        $campos_adicionales = $this->conexion->real_escape_string($actividad->getCamposAdicionales());
+        $idCombo = $this->conexion->real_escape_string($actividad->getIdCombo());
+        $adjuntos = $this->conexion->real_escape_string($actividad->getAdjuntos());
 
         $sql = sprintf(
             "UPDATE actividades SET 
                 nombre = '%s',
                 grupo = '%s',
-                tipo = '%s',
+                beneficio = '%s',
                 beneficiarios = '%s',
-                comentarios = '%s',
                 fechaInicio = '%s',
                 fechaFin = '%s',
-                idBeneficio = '%s',
-                idConvocatoria = '%s',
-                adjuntos = '%s',
-                estado = '%s'
+                estado = '%s',
+                campos_adicionales = '%d',
+                idCombo ='%s',
+                adjuntos = '%s'
             WHERE id = '%s'",
             $nombre,
             $grupo,
-            $tipo,
+            $beneficio,
             $beneficiarios,
-            $comentarios,
             $fechaInicio,
             $fechaFin,
-            $idBeneficio,
-            $idConvocatoria,
-            $adjuntos,
             $estado,
+            $campos_adicionales,
+            $idCombo,
+            $adjuntos,
             $id
         );
 
@@ -92,21 +106,20 @@ class CrudActividad
     /* ========================= CRUD Crear ====================== */
     public function crearActividad($actividad)
     {
-        $idBeneficio = (int)$actividad->getIdBeneficio();
-        $idConvocatoria = (int)$actividad->getIdConvocatoria();
-
+        $id = (int)$actividad->getId();
         $nombre = $this->conexion->real_escape_string($actividad->getNombre());
         $grupo = $this->conexion->real_escape_string($actividad->getGrupo());
-        $tipo = $this->conexion->real_escape_string($actividad->getTipo());
+        $beneficio = $this->conexion->real_escape_string($actividad->getBeneficio());
         $beneficiarios = $this->conexion->real_escape_string($actividad->getBeneficiarios());
-        $comentarios = $this->conexion->real_escape_string($actividad->getComentarios());
         $fechaInicio = $this->conexion->real_escape_string($actividad->getFechaInicio());
         $fechaFin = $this->conexion->real_escape_string($actividad->getFechaFin());
-        $adjuntos = $this->conexion->real_escape_string($actividad->getAdjuntos());
         $estado = $this->conexion->real_escape_string($actividad->getEstado());
+        $campos_adicionales = $this->conexion->real_escape_string($actividad->getCamposAdicionales());
+        $idCombo = $this->conexion->real_escape_string($actividad->getIdCombo());
+        $adjuntos = $this->conexion->real_escape_string($actividad->getAdjuntos());
 
-        $sql = "INSERT INTO actividades (nombre, grupo, tipo, beneficiarios, comentarios, fechaInicio, fechaFin, idBeneficio,idConvocatoria, adjuntos, estado) 
-        VALUES ('$nombre', '$grupo', '$tipo', '$beneficiarios', '$comentarios', '$fechaInicio', '$fechaFin', $idBeneficio, $idConvocatoria, '$adjuntos', '$estado')";
+        $sql = "INSERT INTO actividades (nombre, grupo, beneficio, beneficiarios, fechaInicio, fechaFin, estado,campos_adicionales, idCombo, adjuntos ) 
+        VALUES ('$nombre', '$grupo', '$beneficio', '$beneficiarios', '$fechaInicio', '$fechaFin', '$estado', $campos_adicionales, $idCombo, '$adjuntos')";
         return $this->conexion->query($sql);
     }
 
@@ -117,18 +130,21 @@ class CrudActividad
         return $this->conexion->query($sql);
     }
 
-    /* ================== Obtener convocatorias ================== */
-    public function obtenerConvocatorias()
+    /* ================== Obtener grupos ================== */
+    public function obtenerGrupos()
     {
-        $sql = "SELECT ids, plazact FROM convocatorias";
+        $sql = "SELECT idb,beneficio FROM beneficios
+                                       WHERE referencia = 0
+                                        AND estado = 'A'
+                                      ORDER BY beneficio ASC";
         return $this->conexion->query($sql);
     }
 
     /* ====================== CRUD Eliminar (Inhabilitar) ===================== */
-    public function eliminarActividad($id)
+    /* public function eliminarActividad($id)
     {
         $safeId = $this->conexion->real_escape_string($id);
         $sql = "UPDATE actividades SET estado = 'Inactivo' WHERE id = '$safeId'";
         return $this->conexion->query($sql);
-    }
+    } */
 }

@@ -4,15 +4,14 @@ class Actividad
     private $id;
     private $nombre;
     private $grupo;
-    private $tipo;
+    private $beneficio;
     private $beneficiarios;
-    private $comentarios;
     private $fechaInicio;
     private $fechaFin;
-    private $idBeneficio;
-    private $idConvocatoria;
-    private $adjuntos;
     private $estado;
+    private $campos_adicionales;
+    private $idCombo;
+    private $adjuntos;
 
     public function __construct() {}
 
@@ -40,13 +39,13 @@ class Actividad
     {
         $this->grupo = $grupo;
     }
-    public function getTipo()
+    public function getBeneficio()
     {
-        return $this->tipo;
+        return $this->beneficio;
     }
-    public function setTipo($tipo)
+    public function setBeneficio($beneficio)
     {
-        $this->tipo = $tipo;
+        $this->beneficio = $beneficio;
     }
     public function getBeneficiarios()
     {
@@ -55,14 +54,6 @@ class Actividad
     public function setBeneficiarios($beneficiarios)
     {
         $this->beneficiarios = $beneficiarios;
-    }
-    public function getComentarios()
-    {
-        return $this->comentarios;
-    }
-    public function setComentarios($comentarios)
-    {
-        $this->comentarios = $comentarios;
     }
     public function getFechaInicio()
     {
@@ -80,21 +71,29 @@ class Actividad
     {
         $this->fechaFin = $fechaFin;
     }
-    public function getIdBeneficio()
+    public function getEstado()
     {
-        return $this->idBeneficio;
+        return $this->estado;
     }
-    public function setIdBeneficio($idBeneficio)
+    public function setEstado($estado)
     {
-        $this->idBeneficio = $idBeneficio;
+        $this->estado = $estado;
     }
-    public function getIdConvocatoria()
+    public function getCamposAdicionales()
     {
-        return $this->idConvocatoria;
+        return $this->campos_adicionales;
     }
-    public function setIdConvocatoria($idConvocatoria)
+    public function setCamposAdicionales($campos_adicionales)
     {
-        $this->idConvocatoria = $idConvocatoria;
+        $this->campos_adicionales = $campos_adicionales;
+    }
+    public function getIdCombo()
+    {
+        return $this->idCombo;
+    }
+    public function setIdCombo($idCombo)
+    {
+        $this->idCombo = $idCombo;
     }
     public function getAdjuntos()
     {
@@ -103,13 +102,5 @@ class Actividad
     public function setAdjuntos($adjuntos)
     {
         $this->adjuntos = $adjuntos;
-    }
-    public function getEstado()
-    {
-        return $this->estado;
-    }
-    public function setEstado($estado)
-    {
-        $this->estado = $estado;
     }
 }

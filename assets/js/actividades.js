@@ -11,12 +11,12 @@ document.addEventListener("DOMContentLoaded", function() {
     // Solo deshabilitar el botón en creación, no en edición
     const isEditPage = document.querySelector('input[name="action"]')?.value === 'update';
     
-    if (btnSubmit && !isEditPage) {
+    /* if (btnSubmit && !isEditPage) {
         // Deshabilitar el botón de envío inicialmente solo en creación
         btnSubmit.disabled = true;
         btnSubmit.style.opacity = "0.7";
         btnSubmit.style.cursor = "not-allowed";
-    }
+    } */
 
     // Evento para el input de archivo
     if (fileInput) {
@@ -105,11 +105,11 @@ document.addEventListener("DOMContentLoaded", function() {
             fileInfo.style.display = "block";
 
             // Habilitar botón de envío si está en modo creación
-            if (btnSubmit && !isEditPage) {
+            /* if (btnSubmit && !isEditPage) {
                 btnSubmit.disabled = false;
                 btnSubmit.style.opacity = "1";
                 btnSubmit.style.cursor = "pointer";
-            }
+            } */
         }
     }
 
@@ -162,13 +162,13 @@ document.addEventListener("DOMContentLoaded", function() {
             }
 
             // Validar que se haya seleccionado un archivo solo en creación
-            if (!isEditPage) {
+            /* if (!isEditPage) {
                 if (!fileInput.files || fileInput.files.length === 0) {
                     e.preventDefault();
                     showError("Archivo requerido", "Por favor seleccione un archivo para subir");
                     return;
                 }
-            }
+            } */
             
             // Mostrar loader durante el envío
             if (btnSubmit) {

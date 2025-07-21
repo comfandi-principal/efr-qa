@@ -60,20 +60,28 @@ $result6 = $conexion->query("SELECT idcb,detalle
                                        ORDER BY detalle ASC");
 
 $actividades = [];
-$resultAct = $conexion->query("SELECT idBeneficio, id, nombre, beneficiarios FROM actividades");
+$resultAct = $conexion->query("SELECT id, nombre, grupo, beneficio, beneficiarios, campos_adicionales, idCombo FROM actividades");
 if ($resultAct && $resultAct->num_rows > 0) {
   while ($rowAct = $resultAct->fetch_assoc()) {
-    $idBeneficio = $rowAct['idBeneficio'];
-    if (!isset($actividades[$idBeneficio])) {
-      $actividades[$idBeneficio] = [];
+    $beneficio = $rowAct['beneficio'];
+    if (!isset($actividades[$beneficio])) {
+      $actividades[$beneficio] = [];
     }
-    $actividades[$idBeneficio][] = [
+    $actividades[$beneficio][] = [
       'id' => $rowAct['id'],
       'nombre' => $rowAct['nombre'],
-      'beneficiarios' => $rowAct['beneficiarios']
+      'beneficiarios' => $rowAct['beneficiarios'],
+      'idCombo' => $rowAct['idCombo']
     ];
   }
 }
+
+$combos = [];
+$resultCombos = $conexion->query("SELECT idb, idcb, detalle FROM combos");
+while ($rowCombo = $resultCombos->fetch_assoc()) {
+  $combos[$rowCombo['idb']][] = $rowCombo;
+}
+
 ?>
 <!doctype html>
 <html lang="es">
@@ -113,7 +121,55 @@ if ($resultAct && $resultAct->num_rows > 0) {
 
     });
 
+    let combosData = <?php echo json_encode($combos); ?>;
+
     $(document).ready(function() {
+
+      $("#actividad").on('change', function() {
+        const selectedId = $(this).val();
+        const selectedOption = $(this).find('option:selected');
+        const idCombo = selectedOption.data('idcombo');
+        const comboContainer = $("#comboContainer");
+        const comboSelect = $("#comboSelect");
+        const permiteBeneficiarios = selectedOption.data('beneficiarios') === 'Si';
+
+        // Mostrar/ocultar sección de beneficiarios
+        if (permiteBeneficiarios) {
+          $("#ws-response").show();
+          $("#no-beneficiaries-msg").hide();
+        } else {
+          $("#ws-response").hide();
+          $("#no-beneficiaries-msg").show();
+          $("#selected-beneficiaries-container").hide();
+        }
+
+        // Ocultar/resetear combo
+        comboContainer.hide();
+        comboSelect.empty().append('<option value="">Seleccione una opción</option>');
+
+        if (idCombo > 0 && combosData[idCombo]) {
+          // Llenar el combo con opciones
+          combosData[idCombo].forEach(item => {
+            comboSelect.append(
+              $('<option></option>')
+              .val(item.idcb)
+              .text(item.detalle)
+            );
+          });
+
+          // Mostrar el contenedor
+          comboContainer.show();
+
+          // Actualizar etiqueta según el tipo de combo
+          const comboTypeLabels = {
+            27: "Tipo de flexible",
+            31: "Modalidad de trabajo",
+            9: "Tipo de ayuda"
+          };
+          $("#comboLabel").text(comboTypeLabels[idCombo] || "Opciones Adicionales");
+        }
+      });
+
       $("#beneficio").on('change', function() {
         $("#beneficio option:selected").each(function() {
           idb = $(this).val();
@@ -1421,7 +1477,7 @@ if ($resultAct && $resultAct->num_rows > 0) {
           <div class="wizard-container">
             <div class="card wizard-card" data-color="blue" id="wizard">
               <form method="POST" id="formulario" action="guardaregistros.php" onsubmit="return enviado()" enctype="multipart/form-data">
-              <!-- <form method="POST" id="formulario" action="testForm.php" onsubmit="return enviado()" enctype="multipart/form-data"> -->
+                <!-- <form method="POST" id="formulario" action="testForm.php" onsubmit="return enviado()" enctype="multipart/form-data"> -->
 
                 <!--        You can switch ' data-color="green" '  with one of the next bright colors: "blue", "green", "orange", "red"          -->
 
@@ -1521,9 +1577,11 @@ if ($resultAct && $resultAct->num_rows > 0) {
                           <label>Actividad</label>
                           <select class="form-control" name="actividad" id="actividad">
                             <option value="">Seleccione actividad</option>
-                            <?php foreach ($actividades as $idBeneficio => $grupo): ?>
+                            <?php foreach ($actividades as $beneficio => $grupo): ?>
                               <?php foreach ($grupo as $actividad): ?>
-                                <option class="act-option" data-idb="<?= $idBeneficio ?>"
+                                <option class="act-option" data-idb="<?= $beneficio ?>"
+                                  data-idcombo="<?= $actividad['idCombo'] ?>"
+                                  data-beneficiarios="<?= $actividad['beneficiarios'] ?>"
                                   value="<?= $actividad['id'] ?>"
                                   style="display:none">
                                   <?= $actividad['nombre'] ?>
@@ -1535,6 +1593,9 @@ if ($resultAct && $resultAct->num_rows > 0) {
                             <div id="ws-response" class="mt-3 p-3 border rounded" style="margin-top: 2em; display: none;">
                               <!-- Resultados del WS -->
                             </div>
+                            <div id="no-beneficiaries-msg" class="mt-3 text-muted" style="display: none;">
+                              No es posible añadir beneficiarios para esta actividad
+                            </div>
                             <div id="selected-beneficiaries-container" style="display:none;">
                               <h6>Beneficiarios seleccionados:</h6>
                               <div id="selected-beneficiaries-list" class="mb-3"></div>
@@ -1542,6 +1603,14 @@ if ($resultAct && $resultAct->num_rows > 0) {
                           <?php else: ?>
                             <span class="mt-3">No es posible añadir beneficiarios para esta actividad</span>
                           <?php endif; ?>
+                        </div>
+                      </div>
+                      <div class="row" id="comboContainer" style="display:none; margin-top:15px; margin-left:0.5em;">
+                        <div class="col-sm-7">
+                          <div class="form-group">
+                            <label id="comboLabel">Opciones adicionales</label>
+                            <select class="form-control" name="comboSelect" id="comboSelect"></select>
+                          </div>
                         </div>
                       </div>
                     </div>
