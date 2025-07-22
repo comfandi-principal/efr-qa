@@ -6,73 +6,47 @@ $("#btn-prev-4").click(function() {
 // Función para cargar resumen
 function loadSummary() {
     const accion = window.modoEdicion ? 'Edición de cargo' : 'Creación de nuevo cargo';
-    
-    let summaryHTML = `<tr>
-            <th>Acción:</th>
-            <td>${accion}</td>
-        </tr>
-    `;
-
     const tipo = $("#tipo_cargo").val();
     window.tipoCargo = tipo;
 
-    // Obtener campos según modo
+    let summaryHTML = `<tr><th>Acción:</th><td>${accion}</td></tr>`;
     const container = window.modoEdicion ? "#dynamic-fields-editar" : "#dynamic-fields-crear";
     
     if (tipo === "direccion") {
-        const tipoTexto = "Dirección";
         window.nombreCargo = $(`${container} [name="nombre_direccion"]`).val();
-
-        summaryHTML += `<tr>
-                        <th>Tipo de Cargo:</th>
-                        <td>${tipoTexto}</td>
-                    </tr>
-                    <tr>
-                        <th>Nombre:</th>
-                        <td>${window.nombreCargo}</td>
-                    </tr>
-                `;
+        summaryHTML += `
+            <tr><th>Tipo de Cargo:</th><td>Dirección</td></tr>
+            <tr><th>Nombre:</th><td>${window.nombreCargo}</td></tr>
+        `;
     } else if (tipo === "gerencia") {
-        const tipoTexto = "Gerencia";
         window.nombreCargo = $(`${container} [name="nombre_gerencia"]`).val();
-
+        const direccion = $(`${container} [name="direccion_gerencia"] option:selected`).text();
         summaryHTML += `
-                    <tr>
-                        <th>Tipo de Cargo:</th>
-                        <td>${tipoTexto}</td>
-                    </tr>
-                    <tr>
-                        <th>Nombre:</th>
-                        <td>${window.nombreCargo}</td>
-                    </tr>
-                `;
+            <tr><th>Tipo de Cargo:</th><td>Gerencia</td></tr>
+            <tr><th>Nombre:</th><td>${window.nombreCargo}</td></tr>
+            <tr><th>Pertenece a:</th><td>${direccion}</td></tr>
+        `;
     } else if (tipo === "jefatura") {
-        const tipoTexto = "Jefatura";
         window.nombreCargo = $(`${container} [name="nombre_jefatura"]`).val();
+        const direccion = $(`${container} [name="direccion_jefatura"] option:selected`).text();
+        const gerencia = $(`${container} [name="gerencia_jefatura"] option:selected`).text();
         summaryHTML += `
-                    <tr>
-                        <th>Tipo de Cargo:</th>
-                        <td>${tipoTexto}</td>
-                    </tr>
-                    <tr>
-                        <th>Nombre:</th>
-                        <td>${window.nombreCargo}</td>
-                    </tr>
-                `;
+            <tr><th>Tipo de Cargo:</th><td>Jefatura</td></tr>
+            <tr><th>Nombre:</th><td>${window.nombreCargo}</td></tr>
+            <tr><th>Pertenece a:</th><td>${gerencia} (${direccion})</td></tr>
+        `;
     } else if (tipo === "coordinacion") {
-        const tipoTexto = "Coordinación";
         window.nombreCargo = $(`${container} [name="nombre_coordinacion"]`).val();
+        const direccion = $(`${container} [name="direccion_coordinacion"] option:selected`).text();
+        const gerencia = $(`${container} [name="gerencia_coordinacion"] option:selected`).text();
+        const jefatura = $(`${container} [name="jefatura_coordinacion"] option:selected`).text();
         summaryHTML += `
-                    <tr>
-                        <th>Tipo de Cargo:</th>
-                        <td>${tipoTexto}</td>
-                    </tr>
-                    <tr>
-                        <th>Nombre:</th>
-                        <td>${window.nombreCargo}</td>
-                    </tr>
-                `;
+            <tr><th>Tipo de Cargo:</th><td>Coordinación</td></tr>
+            <tr><th>Nombre:</th><td>${window.nombreCargo}</td></tr>
+            <tr><th>Pertenece a:</th><td>${jefatura} > ${gerencia} > ${direccion}</td></tr>
+        `;
     }
+    
     $("#resumen-cargo").html(summaryHTML);
 }
 
@@ -141,28 +115,33 @@ function verificarNombreCargo() {
 }
 // Función para guardar el cargo
 function guardarCargo() {
-    // Mostrar carga mientras se guarda
+    const tipo = window.tipoCargo;
+    let body = `nombre=${encodeURIComponent(window.nombreCargo)}&tipo_cargo=${tipo}`;
+    
+    // Agregar referencia según el tipo de cargo
+    if (tipo === "gerencia") {
+        const idDireccion = $("#direccion_gerencia").val();
+        body += `&referencia=${idDireccion}`;
+    } else if (tipo === "jefatura") {
+        const idGerencia = $("#gerencia_jefatura").val();
+        body += `&referencia=${idGerencia}`;
+    } else if (tipo === "coordinacion") {
+        const idJefatura = $("#jefatura_coordinacion").val();
+        body += `&referencia=${idJefatura}`;
+    }
+    
     Swal.fire({
         title: 'Guardando cargo...',
         allowOutsideClick: false,
-        didOpen: () => {
-            Swal.showLoading();
-        }
+        didOpen: () => { Swal.showLoading(); }
     });
     
     fetch("Helpers/guardarCargo.php", {
         method: "POST",
-        headers: {
-            'Content-Type': 'application/x-www-form-urlencoded',
-        },
-        body: `nombre=${encodeURIComponent(window.nombreCargo)}&tipo_cargo=${window.tipoCargo}`
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: body
     })
-    .then(response => {
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        return response.json();
-    })
+    .then(response => response.json())
     .then(data => {
         if (data.success) {
             Swal.fire({
@@ -170,7 +149,6 @@ function guardarCargo() {
                 title: '¡Éxito!',
                 text: data.message,
                 willClose: () => {
-                    // Redirigir después de guardar
                     window.location.href = "estructura_organizacional.php";
                 }
             });
