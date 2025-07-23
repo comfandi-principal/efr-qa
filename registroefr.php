@@ -2166,42 +2166,42 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
                     break;
                 }
 
-                switch (b.tipoDocumento) {
+                switch (b.tipoDocumentoBen) {
                   case 'CO1C':
-                    b.tipoDocumento = 'Cédula de Ciudadanía';
+                    b.tipoDocumentoBen = 'Cédula de Ciudadanía';
                     break;
                   case 'CO1D':
-                    b.tipoDocumento = 'Carnet Diplomático';
+                    b.tipoDocumentoBen = 'Carnet Diplomático';
                     break;
                   case 'CO1E':
-                    b.tipoDocumento = 'Cédula de Extranjería';
+                    b.tipoDocumentoBen = 'Cédula de Extranjería';
                     break;
                   case 'CO1L':
-                    b.tipoDocumento = 'Registro Civil';
+                    b.tipoDocumentoBen = 'Registro Civil';
                     break;
                   case 'CO1N':
-                    b.tipoDocumento = 'NIT';
+                    b.tipoDocumentoBen = 'NIT';
                     break;
                   case 'CO1P':
-                    b.tipoDocumento = 'Pasaporte';
+                    b.tipoDocumentoBen = 'Pasaporte';
                     break;
                   case 'CO1R':
-                    b.tipoDocumento = 'Salvoconducto de Permanencia';
+                    b.tipoDocumentoBen = 'Salvoconducto de Permanencia';
                     break;
                   case 'CO1S':
-                    b.tipoDocumento = 'Sin Identificación del Exterior';
+                    b.tipoDocumentoBen = 'Sin Identificación del Exterior';
                     break;
                   case 'CO1T':
-                    b.tipoDocumento = 'Tarjeta de Identidad ';
+                    b.tipoDocumentoBen = 'Tarjeta de Identidad ';
                     break;
                   case 'CO1V':
-                    b.tipoDocumento = 'Permiso Especial de Permanencia';
+                    b.tipoDocumentoBen = 'Permiso Especial de Permanencia';
                     break;
                   case 'CO1X':
-                    b.tipoDocumento = 'Tarjeta de Extranjería';
+                    b.tipoDocumentoBen = 'Tarjeta de Extranjería';
                     break;
                   case 'CO1Y':
-                    b.tipoDocumento = 'Permiso por Protección Temporal';
+                    b.tipoDocumentoBen = 'Permiso por Protección Temporal';
                     break;
                   default:
                     break;
@@ -2209,16 +2209,16 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
 
                 const uniqueId = `benef-${b.documento}`;
                 html += `
-                        <div class="form-check p-3 mb-2 border rounded shadow-sm bg-light d-flex align-items-start gap-3">
+                        <div class="form-check border rounded shadow-sm bg-light d-flex align-items-start gap-1">
                           <input type="checkbox" class="form-check-input mt-1 beneficiary-checkbox" 
                                 id="${uniqueId}" value="${b.documento}" 
-                                data-name="${b.nombre}" data-parentesco="${b.parentesco}">
+                                data-name="${b.nombre}" data-parentesco="${b.parentesco}" data-tipodocumentoben="${b.tipoDocumentoBen}" data-catsalarial="${b.catSalarial}">
 
                           <label class="form-check-label" for="${uniqueId}">
-                            <div>
-                              <strong class="text-success-emphasis">${b.nombre}</strong> - 
-                              <small class="text-muted">(${b.tipoDocumento} ${b.documento})</small><br>
-                              <span class="badge bg-secondary">${b.parentesco}</span>
+                            <div class="alert alert-info bg-opacity-25">
+                              <h6 class="text-success-emphasis">${b.nombre}</h6> - 
+                              <small>(${b.documento} ${b.documento})</small><br>
+                              <span class="badge text-white" bg-gray bg-opacity-25>${b.parentesco}</span>
                             </div>
                           </label>
                       </div>`;
@@ -2264,6 +2264,8 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
         const doc = checkbox.value;
         const name = checkbox.dataset.name;
         const parentesco = checkbox.dataset.parentesco;
+        const catSalarial = checkbox.dataset.catsalarial;
+        const tipoDocumentoBen = checkbox.dataset.tipodocumentoben;
 
         // Crear campos ocultos para el formulario
         selectedList.innerHTML += `
@@ -2272,6 +2274,8 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
                     <input type="hidden" name="beneficiarios[${index}][documento]" value="${doc}">
                     <input type="hidden" name="beneficiarios[${index}][nombre]" value="${name}">
                     <input type="hidden" name="beneficiarios[${index}][parentesco]" value="${parentesco}">
+                    <input type="hidden" name="beneficiarios[${index}][catSalarial]" value="${catSalarial}">
+                    <input type="hidden" name="beneficiarios[${index}][tipoDocumentoBen]" value="${tipoDocumentoBen}">
                     <button type="button" class="btn btn-sm btn-danger remove-beneficiary">×</button>
                 </div>
             `;
