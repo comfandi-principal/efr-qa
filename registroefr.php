@@ -1461,6 +1461,16 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
       padding: 8px 12px;
     }
 
+    .select-beneficiary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #c9e6f3ff;
+      padding: 3px 3px;
+      border-radius: 4px;
+      border: 1px solid #bdd6f0ff;
+    }
+
     .remove-beneficiary {
       font-size: 1.2rem;
       line-height: 1;
@@ -1616,7 +1626,7 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
                             <?php endforeach; ?>
                           </select>
                           <?php if ($actividad['beneficiarios'] == 'Si'): ?>
-                            <div id="ws-response" class="mt-3 p-3 border rounded" style="margin-top: 2em; display: none;">
+                            <div id="ws-response" class="m-3 p-3 border rounded col-md-12" style="margin-top: 2em; display: none;">
                               <!-- Resultados del WS -->
                             </div>
                             <div id="no-beneficiaries-msg" class="mt-3 text-muted" style="display: none;">
@@ -2215,9 +2225,9 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
                                 data-name="${b.nombre}" data-parentesco="${b.parentesco}" data-tipodocumentoben="${b.tipoDocumentoBen}" data-catsalarial="${b.catSalarial}">
 
                           <label class="form-check-label" for="${uniqueId}">
-                            <div class="alert alert-info bg-opacity-25">
-                              <h6 class="text-success-emphasis">${b.nombre}</h6> - 
-                              <small>(${b.documento} ${b.documento})</small><br>
+                            <div class="select-beneficiary mb-2 p-2 border rounded shadow-sm bg-light">
+                              <h6 class="text-success-emphasis">${b.nombre}</h6><br>
+                              <small>${b.tipoDocumentoBen} <br> ${b.documento}</small><br>
                               <span class="badge text-white" bg-gray bg-opacity-25>${b.parentesco}</span>
                             </div>
                           </label>

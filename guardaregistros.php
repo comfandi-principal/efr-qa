@@ -48,28 +48,6 @@ $opcionper = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["
 $jornada = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["jornada"])));
 
 // Procesamiento de beneficiarios
-/* $nombreBeneficiarios = '';
-$documentoBeneficiarios = '';
-$parentescoBeneficiarios = '';
-
-if (isset($_POST['beneficiarios']) && is_array($_POST['beneficiarios'])) {
-    foreach ($_POST['beneficiarios'] as $beneficiario) {
-        $nombreBeneficiarios .= safe_value($beneficiario['nombre']) . ', ';
-        $documentoBeneficiarios .= safe_value($beneficiario['documento']) . ', ';
-        $parentescoBeneficiarios .= safe_value($beneficiario['parentesco']) . ', ';
-    }
-
-    // Eliminar la última coma y espacio
-    $nombreBeneficiarios = rtrim($nombreBeneficiarios, ', ');
-    $documentoBeneficiarios = rtrim($documentoBeneficiarios, ', ');
-    $parentescoBeneficiarios = rtrim($parentescoBeneficiarios, ', ');
-} else {
-    // Campos individuales con manejo de valores vacíos
-    $nombreBeneficiarios = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["nombreben"] ?? '')));
-    $documentoBeneficiarios = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["numdocben"] ?? '')));
-    $parentescoBeneficiarios = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["parentesco"] ?? '')));
-} */
-
 $beneficiariosArray = [];
 
 if (isset($_POST['beneficiarios']) && is_array($_POST['beneficiarios'])) {
@@ -100,6 +78,19 @@ if (isset($_POST['beneficiarios']) && is_array($_POST['beneficiarios'])) {
     ];
   }
 }
+
+if (isset($_POST['campo_adicional1']) && $_POST['campo_adicional1'] != '') {
+  $campo_adicional1 = $_POST['campo_adicional1'];
+} else {
+  $campo_adicional1 = '';
+}
+
+if (isset($_POST['campo_adicional2']) && $_POST['campo_adicional2'] != '') {
+  $campo_adicional2 = $_POST['campo_adicional2'];
+} else {
+  $campo_adicional2 = '';
+}
+
 
 // Mantener variables originales para el procedimiento almacenado
 $nombreBeneficiarios = implode(', ', array_column($beneficiariosArray, 'nombre'));
@@ -252,7 +243,7 @@ if ($ban == 0) {
     $aprob = 0;
   }
 
-  $cons = "CALL GHINSSOL_2('$codigo','$grupo','$beneficio','$actividad','$fecha','$duracion','$unidadmedida','$observacion','$fechasol','$aprob','$tel','$fechafin','$monto','$mod','$frecia','$dest_path','','','$escolaridad','','$dest_path1')";
+  $cons = "CALL GHINSSOL_2('$codigo','$grupo','$beneficio','$actividad','$fecha','$duracion','$unidadmedida','$observacion','$fechasol','$aprob','$tel','$fechafin','$monto','$mod','$frecia','$dest_path','','','$escolaridad','','$dest_path1','$campo_adicional1','$campo_adicional2')";
 
   if (!$result = $conexion->query($cons)) {
     //echo "Error: (" . $conexion->errno . ") " . $conexion->error;
