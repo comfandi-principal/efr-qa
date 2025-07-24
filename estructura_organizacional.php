@@ -7,7 +7,6 @@ session_start();
 $rol = $_SESSION['rol'] ?? null;
 
 if ($rol == 2) {
-
     include("conecta.php");
 
     // Consultas para obtener las jerarquías
@@ -17,14 +16,14 @@ if ($rol == 2) {
                                    ORDER BY descripcion asc");
 ?>
 
-    <!doctype html>
+    <!DOCTYPE html>
     <html lang="es">
 
     <head>
         <meta charset="utf-8" />
         <link rel="icon" type="image/png" href="assets/img/logoefr.png">
         <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
-        <title>Somos EFR | Gestión de Cargos</title>
+        <title>Somos EFR | Gestión de Jerarquías</title>
         <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0' name='viewport' />
         <meta name="viewport" content="width=device-width" />
         <script src="assets/js/jquery-3.6.0.min.js" type="text/javascript"></script>
@@ -32,41 +31,49 @@ if ($rol == 2) {
         <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
         <link href="assets/css/bootstrap.min.css" rel="stylesheet" />
         <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-        <!-- CSS Files -->
         <script src="assets/js/alertasswee.js"></script>
         <link href="assets/css/main.css" rel="stylesheet" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
         <style>
+            /* Estilos optimizados */
             :root {
                 --primary-color: #2c3e50;
                 --secondary-color: #3498db;
-                --accent-color: #21a6f3ff;
+                --accent-color: #21a6f3;
                 --light-color: #ecf0f1;
                 --dark-color: #34495e;
+                --success-color: #27ae60;
+                --warning-color: #f39c12;
+                --danger-color: #e74c3c;
             }
 
             body {
                 font-family: 'Outfit', sans-serif;
                 background-color: #f8f9fa;
                 color: #333;
+                padding-bottom: 30px;
             }
 
             .wizard-card {
                 border-radius: 15px;
                 box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
                 overflow: hidden;
+                background: white;
+                margin-top: 20px;
             }
 
             .card-header {
-                background: linear-gradient(135deg, var(--primary-color), var(--dark-color));
+                background: linear-gradient(135deg, #2c3e50, #3498db);
                 padding: 20px 30px;
                 border-bottom: none;
+                color: white;
             }
 
             .card-title {
                 font-weight: 700;
                 font-size: 1.8rem;
                 text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+                margin-bottom: 0;
             }
 
             .step-indicator {
@@ -103,6 +110,7 @@ if ($rol == 2) {
                 background: var(--accent-color);
                 color: white;
                 transform: scale(1.1);
+                border-color: var(--accent-color);
             }
 
             .step-number {
@@ -141,6 +149,8 @@ if ($rol == 2) {
                 border-radius: 8px;
                 border: 1px solid #ddd;
                 transition: border-color 0.3s;
+                /* padding: 12px 15px; */
+                font-size: 1.3rem;
             }
 
             .form-control:focus {
@@ -160,6 +170,7 @@ if ($rol == 2) {
                 font-weight: 600;
                 transition: all 0.3s ease;
                 border: none;
+                font-size: 1rem;
             }
 
             .btn-previous {
@@ -167,23 +178,25 @@ if ($rol == 2) {
                 color: white;
             }
 
+            .btn-previous:hover {
+                background-color: #7f8c8d;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            }
+
             .btn-next {
                 background-color: var(--secondary-color);
                 color: white;
             }
 
-            .btn-previous:hover {
-                background-color: #7f8c8d;
-                transform: translateY(-2px);
-            }
-
             .btn-next:hover {
                 background-color: #2980b9;
                 transform: translateY(-2px);
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
             }
 
             .btn-submit {
-                background-color: var(--accent-color);
+                background-color: var(--success-color);
                 color: white;
                 width: 100%;
                 padding: 12px;
@@ -191,8 +204,9 @@ if ($rol == 2) {
             }
 
             .btn-submit:hover {
-                background-color: #16a085;
+                background-color: #219653;
                 transform: translateY(-2px);
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
             }
 
             .card-option {
@@ -204,6 +218,7 @@ if ($rol == 2) {
                 transition: all 0.3s ease;
                 margin-bottom: 20px;
                 background: white;
+                height: 100%;
             }
 
             .card-option:hover {
@@ -213,7 +228,7 @@ if ($rol == 2) {
 
             .card-option.option-selected {
                 border-color: var(--accent-color);
-                background-color: rgba(26, 188, 156, 0.05);
+                background-color: rgba(33, 166, 243, 0.05);
             }
 
             .card-option i {
@@ -230,6 +245,7 @@ if ($rol == 2) {
                 font-weight: 600;
                 color: var(--primary-color);
                 margin-bottom: 10px;
+                font-size: 1.2rem;
             }
 
             .option-description {
@@ -243,11 +259,13 @@ if ($rol == 2) {
                 padding: 25px;
                 box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
                 margin-bottom: 30px;
+                border: 1px solid #e9ecef;
             }
 
             .confirmation-item {
                 padding: 15px 0;
                 border-bottom: 1px solid #eee;
+                display: flex;
             }
 
             .confirmation-item:last-child {
@@ -258,11 +276,12 @@ if ($rol == 2) {
                 font-weight: 600;
                 color: var(--dark-color);
                 width: 180px;
-                display: inline-block;
+                min-width: 180px;
             }
 
             .confirmation-value {
                 color: var(--primary-color);
+                flex-grow: 1;
             }
 
             .form-check-input:checked {
@@ -275,20 +294,8 @@ if ($rol == 2) {
                 color: var(--dark-color);
             }
 
-            .jera-container {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 15px;
-                margin-bottom: 20px;
-            }
-
-            .jera-item {
-                flex: 1;
-                min-width: 200px;
-            }
-
             .required-star {
-                color: #e74c3c;
+                color: var(--danger-color);
                 margin-left: 3px;
             }
 
@@ -302,6 +309,98 @@ if ($rol == 2) {
             .hierarchy-item {
                 flex: 1;
                 min-width: 200px;
+            }
+
+            .type-selection {
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: 30px;
+                flex-wrap: wrap;
+            }
+
+            .type-option {
+                flex: 1;
+                text-align: center;
+                padding: 20px 15px;
+                margin: 0 5px 15px;
+                border-radius: 10px;
+                border: 2px solid #e0e0e0;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                min-width: 200px;
+            }
+
+            .type-option:hover {
+                background-color: #f5f9ff;
+            }
+
+            .type-option.selected {
+                border-color: var(--accent-color);
+                background-color: rgba(33, 166, 243, 0.05);
+            }
+
+            .type-option i {
+                font-size: 2.5rem;
+                margin-bottom: 10px;
+                color: var(--secondary-color);
+            }
+
+            .type-option.selected i {
+                color: var(--accent-color);
+            }
+
+            .type-name {
+                font-weight: 600;
+                color: var(--primary-color);
+                font-size: 1.1rem;
+                margin-bottom: 5px;
+            }
+
+            .dynamic-section {
+                display: none;
+                padding: 20px 0;
+            }
+
+            .dynamic-section.active {
+                display: block;
+            }
+
+            .campos-tipo {
+                background: #f8fafc;
+                padding: 20px;
+                border-radius: 10px;
+                border: 1px solid #edf2f7;
+                margin-bottom: 20px;
+            }
+
+            #debug-panel {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background: #1e1e1e;
+                color: #d4d4d4;
+                padding: 10px;
+                font-family: monospace;
+                font-size: 14px;
+                max-height: 200px;
+                overflow-y: auto;
+                z-index: 1000;
+                display: none;
+            }
+
+            #debug-toggle {
+                position: fixed;
+                bottom: 10px;
+                right: 10px;
+                z-index: 1001;
+                background: var(--accent-color);
+                color: white;
+                border: none;
+                border-radius: 50%;
+                width: 40px;
+                height: 40px;
+                cursor: pointer;
             }
         </style>
     </head>
@@ -317,7 +416,8 @@ if ($rol == 2) {
                         <div class="wizard-container">
                             <div class="card wizard-card" data-color="blue" id="wizard">
                                 <div class="card-header">
-                                    <h3 class="card-title text-center" style="color: white;"><i class="fas fa-users-cog me-2"></i>&nbsp;Gestión de Jerarquías</h3>
+                                    <h3 class="card-title text-center"><i class="fas fa-sitemap me-2"></i>Gestión de Jerarquías</h3>
+                                    <p></p>
                                 </div>
                                 <div class="card-body">
                                     <div class="step-indicator">
@@ -327,101 +427,202 @@ if ($rol == 2) {
                                         </div>
                                         <div class="step" id="step1">
                                             <div class="step-number">2</div>
-                                            <span class="step-label">Detalles</span>
+                                            <span class="step-label">Tipo</span>
                                         </div>
                                         <div class="step" id="step2">
                                             <div class="step-number">3</div>
+                                            <span class="step-label">Detalles</span>
+                                        </div>
+                                        <div class="step" id="step3">
+                                            <div class="step-number">4</div>
                                             <span class="step-label">Confirmación</span>
                                         </div>
                                     </div>
 
-                                    <form id="cargo-form">
+                                    <form id="jerarquia-form">
                                         <!-- Sección Acción -->
-                                        <div id="section-accion" class="dynamic-section">
+                                        <div id="section-accion" class="dynamic-section active">
                                             <h5 class="section-title">Seleccione una Acción</h5>
                                             <div class="row">
                                                 <div class="col-md-6">
                                                     <div class="card-option" data-option="crear">
                                                         <i class="fas fa-plus-circle"></i>
-                                                        <h5 class="option-title">Crear Nueva Coordinación</h5>
-                                                        <p class="option-description">Registrar una nueva coordinación en la estructura organizacional</p>
+                                                        <h5 class="option-title">Crear Nueva Jerarquía</h5>
+                                                        <p class="option-description">Registrar un nuevo elemento en la estructura organizacional</p>
                                                     </div>
                                                 </div>
                                                 <div class="col-md-6">
                                                     <div class="card-option" data-option="editar">
                                                         <i class="fas fa-edit"></i>
-                                                        <h5 class="option-title">Editar Coordinación Existente</h5>
-                                                        <p class="option-description">Modificar una coordinación existente en la estructura organizacional</p>
+                                                        <h5 class="option-title">Editar Jerarquía Existente</h5>
+                                                        <p class="option-description">Modificar un elemento existente en la estructura organizacional</p>
                                                     </div>
                                                 </div>
                                             </div>
                                             <div class="navigation-buttons">
-                                                <div></div> <!-- Espacio vacío para alinear el botón a la derecha -->
+                                                <div></div>
                                                 <button type="button" class="btn btn-next" onclick="showSection(1)">Siguiente</button>
                                             </div>
                                         </div>
 
-                                        <!-- Sección Detalles (Crear) -->
-                                        <div id="section-detalles-crear" class="dynamic-section" style="display: none;">
-                                            <h5 class="section-title">Detalles de la Nueva Coordinación</h5>
-
-                                            <div class="hierarchy-container">
-                                                <div class="hierarchy-item">
-                                                    <div class="form-group">
-                                                        <label for="direccion_crear">Dirección <span class="required-star">*</span></label>
-                                                        <select class="form-control" id="direccion_crear" name="direccion_crear" required>
-                                                            <option value="">Seleccione una dirección</option>
-                                                            <?php while ($row = $resultdir->fetch_assoc()): ?>
-                                                                <option value="<?= $row['idj'] ?>"><?= $row['direccion'] ?></option>
-                                                            <?php endwhile; ?>
-                                                        </select>
-                                                    </div>
+                                        <!-- Sección Tipo -->
+                                        <div id="section-tipo" class="dynamic-section">
+                                            <h5 class="section-title">Seleccione el Tipo de Elemento</h5>
+                                            <div class="type-selection">
+                                                <div class="type-option" data-type="direccion">
+                                                    <i class="fas fa-building"></i>
+                                                    <div class="type-name">Dirección</div>
+                                                    <p class="option-description">Nivel superior de la organización</p>
                                                 </div>
-                                                <div class="hierarchy-item">
-                                                    <div class="form-group">
-                                                        <label for="gerencia_crear">Gerencia</label>
-                                                        <select class="form-control" id="gerencia_crear" name="gerencia_crear">
-                                                            <option value="">Seleccione una gerencia</option>
-                                                        </select>
-                                                    </div>
+                                                <div class="type-option" data-type="gerencia">
+                                                    <i class="fas fa-chart-line"></i>
+                                                    <div class="type-name">Gerencia</div>
+                                                    <p class="option-description">Depende de una dirección</p>
                                                 </div>
-                                                <div class="hierarchy-item">
-                                                    <div class="form-group">
-                                                        <label for="jefatura_crear">Jefatura</label>
-                                                        <select class="form-control" id="jefatura_crear" name="jefatura_crear">
-                                                            <option value="">Seleccione una jefatura</option>
-                                                        </select>
-                                                    </div>
+                                                <div class="type-option" data-type="jefatura">
+                                                    <i class="fas fa-users"></i>
+                                                    <div class="type-name">Jefatura</div>
+                                                    <p class="option-description">Depende de una gerencia</p>
+                                                </div>
+                                                <div class="type-option" data-type="coordinacion">
+                                                    <i class="fas fa-tasks"></i>
+                                                    <div class="type-name">Coordinación</div>
+                                                    <p class="option-description">Depende de una jefatura</p>
                                                 </div>
                                             </div>
-
-                                            <div class="form-group">
-                                                <label for="coordinacion_crear">Nombre de la Coordinación <span class="required-star">*</span></label>
-                                                <input type="text" class="form-control" id="coordinacion_crear" name="coordinacion_crear" placeholder="Ingrese el nombre de la coordinación" required>
-                                            </div>
-
                                             <div class="navigation-buttons">
                                                 <button type="button" class="btn btn-previous" onclick="showSection(0)">Anterior</button>
                                                 <button type="button" class="btn btn-next" onclick="showSection(2)">Siguiente</button>
                                             </div>
                                         </div>
 
+                                        <!-- Sección Detalles -->
+                                        <div id="section-detalles" class="dynamic-section">
+                                            <h5 class="section-title" id="detalles-title">Detalles del Elemento</h5>
+
+                                            <!-- Campos para Dirección -->
+                                            <div id="campos-direccion" class="campos-tipo">
+                                                <div class="form-group">
+                                                    <label for="nombre_direccion">Nombre de la Dirección <span class="required-star">*</span></label>
+                                                    <input type="text" class="form-control" id="nombre_direccion" name="nombre_direccion" placeholder="Ingrese el nombre de la dirección" required>
+                                                </div>
+                                            </div>
+
+                                            <!-- Campos para Gerencia -->
+                                            <div id="campos-gerencia" class="campos-tipo" style="display:none;">
+                                                <div class="form-group">
+                                                    <label for="direccion_gerencia">Dirección <span class="required-star">*</span></label>
+                                                    <select class="form-control" id="direccion_gerencia" name="direccion_gerencia" required>
+                                                        <option value="">Seleccione una dirección</option>
+                                                        <?php while ($row = $resultdir->fetch_assoc()): ?>
+                                                            <option value="<?= $row['idj'] ?>"><?= $row['direccion'] ?></option>
+                                                        <?php endwhile; ?>
+                                                    </select>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="nombre_gerencia">Nombre de la Gerencia <span class="required-star">*</span></label>
+                                                    <input type="text" class="form-control" id="nombre_gerencia" name="nombre_gerencia" placeholder="Ingrese el nombre de la gerencia" required>
+                                                </div>
+                                            </div>
+
+                                            <!-- Campos para Jefatura -->
+                                            <div id="campos-jefatura" class="campos-tipo" style="display:none;">
+                                                <div class="hierarchy-container">
+                                                    <div class="hierarchy-item">
+                                                        <div class="form-group">
+                                                            <label for="direccion_jefatura">Dirección <span class="required-star">*</span></label>
+                                                            <select class="form-control" id="direccion_jefatura" name="direccion_jefatura" required>
+                                                                <option value="">Seleccione una dirección</option>
+                                                                <?php
+                                                                $resultdir->data_seek(0);
+                                                                while ($row = $resultdir->fetch_assoc()):
+                                                                ?>
+                                                                    <option value="<?= $row['idj'] ?>"><?= $row['direccion'] ?></option>
+                                                                <?php endwhile; ?>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="hierarchy-item">
+                                                        <div class="form-group">
+                                                            <label for="gerencia_jefatura">Gerencia <span class="required-star">*</span></label>
+                                                            <select class="form-control" id="gerencia_jefatura" name="gerencia_jefatura" required>
+                                                                <option value="">Seleccione una gerencia</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="nombre_jefatura">Nombre de la Jefatura <span class="required-star">*</span></label>
+                                                    <input type="text" class="form-control" id="nombre_jefatura" name="nombre_jefatura" placeholder="Ingrese el nombre de la jefatura" required>
+                                                </div>
+                                            </div>
+
+                                            <!-- Campos para Coordinación -->
+                                            <div id="campos-coordinacion" class="campos-tipo" style="display:none;">
+                                                <div class="hierarchy-container">
+                                                    <div class="hierarchy-item">
+                                                        <div class="form-group">
+                                                            <label for="direccion_coordinacion">Dirección <span class="required-star">*</span></label>
+                                                            <select class="form-control" id="direccion_coordinacion" name="direccion_coordinacion" required>
+                                                                <option value="">Seleccione una dirección</option>
+                                                                <?php
+                                                                $resultdir->data_seek(0);
+                                                                while ($row = $resultdir->fetch_assoc()):
+                                                                ?>
+                                                                    <option value="<?= $row['idj'] ?>"><?= $row['direccion'] ?></option>
+                                                                <?php endwhile; ?>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="hierarchy-item">
+                                                        <div class="form-group">
+                                                            <label for="gerencia_coordinacion">Gerencia</label>
+                                                            <select class="form-control" id="gerencia_coordinacion" name="gerencia_coordinacion">
+                                                                <option value="">Seleccione una gerencia</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                    <div class="hierarchy-item">
+                                                        <div class="form-group">
+                                                            <label for="jefatura_coordinacion">Jefatura</label>
+                                                            <select class="form-control" id="jefatura_coordinacion" name="jefatura_coordinacion">
+                                                                <option value="">Seleccione una jefatura</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="nombre_coordinacion">Nombre de la Coordinación <span class="required-star">*</span></label>
+                                                    <input type="text" class="form-control" id="nombre_coordinacion" name="nombre_coordinacion" placeholder="Ingrese el nombre de la coordinación" required>
+                                                </div>
+                                            </div>
+
+                                            <div class="navigation-buttons">
+                                                <button type="button" class="btn btn-previous" onclick="showSection(1)">Anterior</button>
+                                                <button type="button" class="btn btn-next" onclick="showSection(3)">Siguiente</button>
+                                            </div>
+                                        </div>
+
                                         <!-- Sección Confirmación -->
-                                        <div id="section-confirmacion" class="dynamic-section" style="display: none;">
+                                        <div id="section-confirmacion" class="dynamic-section">
                                             <h5 class="section-title">Confirmación de Datos</h5>
 
                                             <div class="confirmation-box">
                                                 <div class="confirmation-item">
                                                     <span class="confirmation-label">Acción:</span>
-                                                    <span class="confirmation-value" id="conf-accion">Crear Nueva Coordinación</span>
+                                                    <span class="confirmation-value" id="conf-accion">Crear Nueva Jerarquía</span>
+                                                </div>
+                                                <div class="confirmation-item">
+                                                    <span class="confirmation-label">Tipo:</span>
+                                                    <span class="confirmation-value" id="conf-tipo">-</span>
                                                 </div>
                                                 <div class="confirmation-item">
                                                     <span class="confirmation-label">Ubicación:</span>
-                                                    <span class="confirmation-value" id="conf-ubicacion">Dirección Ejecutiva → Gerencia de Proyectos → Jefatura de Desarrollo</span>
+                                                    <span class="confirmation-value" id="conf-ubicacion">-</span>
                                                 </div>
                                                 <div class="confirmation-item">
-                                                    <span class="confirmation-label">Coordinación:</span>
-                                                    <span class="confirmation-value" id="conf-coordinacion">Coordinación de Desarrollo Web</span>
+                                                    <span class="confirmation-label">Nombre:</span>
+                                                    <span class="confirmation-value" id="conf-nombre">-</span>
                                                 </div>
                                             </div>
 
@@ -435,8 +636,10 @@ if ($rol == 2) {
                                             </div>
 
                                             <div class="navigation-buttons">
-                                                <button type="button" class="btn btn-previous" onclick="showSection(1)">Anterior</button>
-                                                <button type="submit" class="btn btn-submit">Guardar Coordinación</button>
+                                                <button type="button" class="btn btn-previous" onclick="showSection(2)">Anterior</button>
+                                                <button type="submit" class="btn btn-submit" id="btn-submit">
+                                                    <i class="fas fa-save me-2"></i>Guardar
+                                                </button>
                                             </div>
                                         </div>
                                     </form>
@@ -448,61 +651,85 @@ if ($rol == 2) {
             </div>
         </div>
 
+        <!-- Panel de depuración -->
+        <!-- <button id="debug-toggle">Debug</button>
+        <div id="debug-panel">
+            <div id="debug-content"></div>
+        </div> -->
+
         <script>
             // Variables globales
             window.currentSection = 0;
-            window.totalSections = 3;
+            window.totalSections = 4;
             window.modoEdicion = false;
             window.selectedOption = null;
+            window.selectedType = null;
+            window.selectedLevel = null;
+
+            // Función para actualizar atributos required
+            function actualizarRequeridos() {
+                // Remover required de todos los campos
+                $('.campos-tipo input, .campos-tipo select').prop('required', false);
+
+                // Agregar required solo a los campos visibles
+                if (window.selectedType) {
+                    $(`#campos-${window.selectedType} input, #campos-${window.selectedType} select`)
+                        .prop('required', true);
+                }
+            }
+
+
+            // Función para agregar mensajes de depuración
+            /* function debugLog(message) {
+                const debugPanel = document.getElementById('debug-content');
+                const timestamp = new Date().toLocaleTimeString();
+                debugPanel.innerHTML += `<div><span style="color: #4CAF50;">[${timestamp}]</span> ${message}</div>`;
+                debugPanel.scrollTop = debugPanel.scrollHeight;
+            } */
+
+            // Toggle panel de depuración
+            document.getElementById('debug-toggle').addEventListener('click', function() {
+                const panel = document.getElementById('debug-panel');
+                panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+            });
 
             // Inicializar todas las secciones como ocultas
-            $('.dynamic-section').hide();
-
-            // Mostrar sección inicial
-            $('#section-accion').show();
+            $('.dynamic-section').removeClass('active');
+            $('#section-accion').addClass('active');
 
             // Función para mostrar secciones
             window.showSection = function(sectionNumber) {
                 // Validar que se haya seleccionado una opción en la sección de acción
-                if (sectionNumber > 0 && !window.selectedOption) {
-                    Swal.fire('Seleccione una acción', 'Por favor seleccione si desea crear o editar una coordinación', 'warning');
+                if (sectionNumber >= 1 && !window.selectedOption) {
+                    Swal.fire('Seleccione una acción', 'Por favor seleccione si desea crear o editar una jerarquía', 'warning');
+                    return;
+                }
+
+                // Validar que se haya seleccionado un tipo en la sección de tipo
+                if (sectionNumber >= 2 && !window.selectedType) {
+                    Swal.fire('Seleccione un tipo', 'Por favor seleccione el tipo de elemento que desea crear', 'warning');
                     return;
                 }
 
                 window.currentSection = sectionNumber;
 
                 // Ocultar todas las secciones
-                $('.dynamic-section').hide();
+                $('.dynamic-section').removeClass('active');
 
-                // Mostrar la sección actual según el modo
-                if (sectionNumber === 1) {
-                    if (window.modoEdicion) {
-                        // Implementar lógica de edición si es necesario
-                        $('#section-detalles-crear').show();
-                    } else {
-                        $('#section-detalles-crear').show();
-                    }
-                } else {
-                    $(`#section-${getSectionName(sectionNumber)}`).show();
-                }
+                // Mostrar la sección actual
+                if (sectionNumber === 0) $('#section-accion').addClass('active');
+                else if (sectionNumber === 1) $('#section-tipo').addClass('active');
+                else if (sectionNumber === 2) $('#section-detalles').addClass('active');
+                else if (sectionNumber === 3) $('#section-confirmacion').addClass('active');
 
                 // Actualizar indicadores de paso
                 $('.step').removeClass('active');
                 $(`#step${sectionNumber}`).addClass('active');
 
                 // Actualizar confirmación si estamos en la última sección
-                if (sectionNumber === 2) {
+                if (sectionNumber === 3) {
                     actualizarConfirmacion();
                 }
-            }
-
-            function getSectionName(sectionNumber) {
-                const names = {
-                    0: 'accion',
-                    1: 'detalles-crear',
-                    2: 'confirmacion'
-                };
-                return names[sectionNumber];
             }
 
             // Selección de opción (Crear/Editar)
@@ -511,23 +738,79 @@ if ($rol == 2) {
                 $(this).addClass('option-selected');
                 window.selectedOption = $(this).data('option');
                 window.modoEdicion = (window.selectedOption === 'editar');
+                // debugLog(`Acción seleccionada: ${window.selectedOption}`);
 
                 // Actualizar texto de confirmación según selección
                 if (window.modoEdicion) {
-                    $('#conf-accion').text('Editar Coordinación Existente');
-                    $('.btn-submit').text('Actualizar Coordinación');
+                    $('#conf-accion').text('Editar Jerarquía Existente');
+                    $('.btn-submit').html('<i class="fas fa-sync-alt me-2"></i>Actualizar');
                 } else {
-                    $('#conf-accion').text('Crear Nueva Coordinación');
-                    $('.btn-submit').text('Guardar Coordinación');
+                    $('#conf-accion').text('Crear Nueva Jerarquía');
+                    $('.btn-submit').html('<i class="fas fa-save me-2"></i>Guardar');
                 }
             });
 
-            // Carga jerárquica de selects
-            // Carga jerárquica de selects
-            $('#direccion_crear').change(function() {
+            // Selección de tipo de elemento
+            $('.type-option').click(function() {
+                $('.type-option').removeClass('selected');
+                $(this).addClass('selected');
+                window.selectedType = $(this).data('type');
+                // debugLog(`Tipo seleccionado: ${window.selectedType}`);
+
+                // Determinar el nivel según el tipo
+                const levelMap = {
+                    'direccion': 1,
+                    'gerencia': 2,
+                    'jefatura': 3,
+                    'coordinacion': 4
+                };
+                window.selectedLevel = levelMap[window.selectedType];
+
+                // Actualizar título de detalles
+                const typeNames = {
+                    'direccion': 'Dirección',
+                    'gerencia': 'Gerencia',
+                    'jefatura': 'Jefatura',
+                    'coordinacion': 'Coordinación'
+                };
+                $('#detalles-title').text(`Detalles de la Nueva ${typeNames[window.selectedType]}`);
+
+                // Mostrar campos correspondientes
+                $('.campos-tipo').hide();
+                $(`#campos-${window.selectedType}`).show();
+
+                // Actualizar confirmación
+                $('#conf-tipo').text(typeNames[window.selectedType]);
+                actualizarRequeridos();
+                
+            });
+
+            // Carga jerárquica de selects para Jefatura
+            $('#direccion_jefatura').change(function() {
                 const direccionId = $(this).val();
-                const $gerencia = $('#gerencia_crear');
-                const $jefatura = $('#jefatura_crear');
+                const $gerencia = $('#gerencia_jefatura');
+                // debugLog(`Dirección cambiada (Jefatura): ${direccionId}`);
+
+                // Resetear selects dependientes
+                $gerencia.html('<option value="">Seleccione una gerencia</option>');
+
+                if (!direccionId) return;
+
+                // Cargar gerencias según dirección seleccionada
+                $.post("gerenciadd.php", {
+                    idj: direccionId
+                }, function(data) {
+                    $("#gerencia_jefatura").html(data);
+                    // debugLog(`Gerencias cargadas para dirección ${direccionId}`);
+                });
+            });
+
+            // Carga jerárquica de selects para Coordinación
+            $('#direccion_coordinacion').change(function() {
+                const direccionId = $(this).val();
+                const $gerencia = $('#gerencia_coordinacion');
+                const $jefatura = $('#jefatura_coordinacion');
+                // debugLog(`Dirección cambiada (Coordinación): ${direccionId}`);
 
                 // Resetear selects dependientes
                 $gerencia.html('<option value="">Seleccione una gerencia</option>');
@@ -539,13 +822,15 @@ if ($rol == 2) {
                 $.post("gerenciadd.php", {
                     idj: direccionId
                 }, function(data) {
-                    $("#gerencia_crear").html(data);
+                    $("#gerencia_coordinacion").html(data);
+                    // debugLog(`Gerencias cargadas para dirección ${direccionId}`);
                 });
             });
 
-            $('#gerencia_crear').change(function() {
+            $('#gerencia_coordinacion').change(function() {
                 const gerenciaId = $(this).val();
-                const $jefatura = $('#jefatura_crear');
+                const $jefatura = $('#jefatura_coordinacion');
+                // debugLog(`Gerencia cambiada (Coordinación): ${gerenciaId}`);
 
                 // Resetear selects dependientes
                 $jefatura.html('<option value="">Seleccione una jefatura</option>');
@@ -556,23 +841,52 @@ if ($rol == 2) {
                 $.post("jefaturadd.php", {
                     idj: gerenciaId
                 }, function(data) {
-                    $("#jefatura_crear").html(data);
+                    $("#jefatura_coordinacion").html(data);
+                    // debugLog(`Jefaturas cargadas para gerencia ${gerenciaId}`);
                 });
             });
 
             // Actualizar datos en la sección de confirmación
             function actualizarConfirmacion() {
-                const direccion = $('#direccion_crear option:selected').text();
-                const gerencia = $('#gerencia_crear option:selected').text();
-                const jefatura = $('#jefatura_crear option:selected').text();
-                const coordinacion = $('#coordinacion_crear').val();
+                let ubicacion = '';
+                let nombre = '';
 
-                let ubicacion = direccion;
-                if (gerencia) ubicacion += ' → ' + gerencia;
-                if (jefatura) ubicacion += ' → ' + jefatura;
+                switch (window.selectedType) {
+                    case 'direccion':
+                        nombre = $('#nombre_direccion').val();
+                        ubicacion = 'Nivel superior';
+                        break;
 
-                $('#conf-ubicacion').text(ubicacion || 'Sin ubicación definida');
-                $('#conf-coordinacion').text(coordinacion || 'Sin nombre de coordinación');
+                    case 'gerencia':
+                        const dirGerencia = $('#direccion_gerencia option:selected').text();
+                        nombre = $('#nombre_gerencia').val();
+                        ubicacion = dirGerencia;
+                        break;
+
+                    case 'jefatura':
+                        const dirJefatura = $('#direccion_jefatura option:selected').text();
+                        const gerJefatura = $('#gerencia_jefatura option:selected').text();
+                        nombre = $('#nombre_jefatura').val();
+                        ubicacion = `${dirJefatura} → ${gerJefatura}`;
+                        break;
+
+                    case 'coordinacion':
+                        const dirCoord = $('#direccion_coordinacion option:selected').text();
+                        const gerCoord = $('#gerencia_coordinacion option:selected').text() || '';
+                        const jefCoord = $('#jefatura_coordinacion option:selected').text() || '';
+
+                        // Construir ubicación jerárquica
+                        ubicacion = dirCoord;
+                        if (gerCoord) ubicacion += ` → ${gerCoord}`;
+                        if (jefCoord) ubicacion += ` → ${jefCoord}`;
+
+                        nombre = $('#nombre_coordinacion').val();
+                        break;
+                }
+
+                $('#conf-ubicacion').text(ubicacion);
+                $('#conf-nombre').text(nombre);
+                // debugLog(`Confirmación actualizada: ${nombre} en ${ubicacion}`);
             }
 
             // Evento para actualizar confirmación al cambiar datos
@@ -584,85 +898,127 @@ if ($rol == 2) {
                 actualizarConfirmacion();
             });
 
-            // Envío del formulario
-            $("#cargo-form").submit(function(e) {
+            // Envío del formulario con sistema de depuración
+            $("#jerarquia-form").submit(function(e) {
                 e.preventDefault();
+                actualizarRequeridos();
+                // debugLog("Iniciando envío del formulario...");
 
                 if (!$("#confirmacion").prop("checked")) {
+                    // debugLog("Error: Confirmación no marcada");
                     Swal.fire("Error", "Debe confirmar que los datos son correctos", "error");
                     return;
                 }
 
-                // Recoger datos del formulario
+                // Recoger datos del formulario según el tipo seleccionado
                 const formData = {
                     accion: window.selectedOption,
-                    direccion: $("#direccion_crear").val(),
-                    gerencia: $("#gerencia_crear").val(),
-                    jefatura: $("#jefatura_crear").val(),
-                    coordinacion: $("#coordinacion_crear").val()
+                    tipo: window.selectedType,
+                    nivel: window.selectedLevel
                 };
 
-                // Mostrar loader mientras se procesa
-                Swal.fire({
-        title: 'Procesando',
-        text: 'Guardando coordinación...',
-        allowOutsideClick: false,
-        didOpen: () => {
-            Swal.showLoading();
-        }
-    });
+                // Agregar datos específicos según el tipo
+                switch (window.selectedType) {
+                    case 'direccion':
+                        formData.nombre = $('#nombre_direccion').val();
+                        break;
+
+                    case 'gerencia':
+                        formData.direccion = $("#direccion_gerencia").val();
+                        formData.nombre = $("#nombre_gerencia").val();
+                        break;
+
+                    case 'jefatura':
+                        formData.direccion = $("#direccion_jefatura").val();
+                        formData.gerencia = $("#gerencia_jefatura").val();
+                        formData.nombre = $("#nombre_jefatura").val();
+                        break;
+
+                    case 'coordinacion':
+                        formData.direccion = $("#direccion_coordinacion").val();
+                        formData.gerencia = $("#gerencia_coordinacion").val() || null;
+                        formData.jefatura = $("#jefatura_coordinacion").val() || null;
+                        formData.nombre = $("#nombre_coordinacion").val();
+                        break;
+                }
+
+                // Mostrar datos en consola de depuración
+                /* debugLog("Datos a enviar:");
+                debugLog(JSON.stringify(formData, null, 2)); */
+
+                // Cambiar texto del botón durante el envío
+                const submitBtn = $('#btn-submit');
+                submitBtn.prop('disabled', true);
+                submitBtn.html('<i class="fas fa-spinner fa-spin me-2"></i>Guardando...');
 
                 // Enviar datos por AJAX
                 $.ajax({
-        type: "POST",
-        url: "testForm.php", // Archivo que procesará los datos
-        data: formData,
-        dataType: "json",
-        success: function(response) {
-            Swal.close();
-            if (response.success) {
-                Swal.fire({
-                    title: "¡Éxito!",
-                    text: response.message,
-                    icon: "success",
-                    confirmButtonText: "Aceptar"
-                }).then(() => {
-                    // Resetear formulario
-                    $("#cargo-form")[0].reset();
-                    $(".card-option").removeClass("option-selected");
-                    window.selectedOption = null;
-                    showSection(0);
-                });
-            } else {
-                Swal.fire("Error", response.message, "error");
-            }
-        },
-        error: function(xhr, status, error) {
-            Swal.fire("Error", "Error al enviar los datos: " + error, "error");
-            console.error("Error en AJAX:", status, error);
-        }
-    });
+                    type: "POST",
+                    url: "testForm.php",
+                    data: formData,
+                    dataType: "json",
+                    success: function(response) {
+                        console.log("Respuesta del servidor recibida:");
+                        console.log(JSON.stringify(response, null, 2));
+                        console.log(response);
 
-                // Mostrar mensaje de éxito
-                Swal.fire({
-                    title: "¡Éxito!",
-                    text: window.modoEdicion ?
-                        "La coordinación ha sido actualizada correctamente." : "La coordinación ha sido creada correctamente.",
-                    icon: "success",
-                    confirmButtonText: "Aceptar"
-                }).then(() => {
-                    // Resetear formulario y volver al inicio
-                    $("#cargo-form")[0].reset();
-                    $(".card-option").removeClass("option-selected");
-                    window.selectedOption = null;
-                    showSection(0);
+
+                        submitBtn.prop('disabled', false);
+
+                        if (response.success) {
+                            console.log("Operación exitosa");
+                            Swal.fire({
+                                title: "¡Éxito!",
+                                text: response.message,
+                                icon: "success",
+                                confirmButtonText: "Aceptar"
+                            }).then(() => {
+                                // Resetear formulario
+                                $("#jerarquia-form")[0].reset();
+                                $(".card-option").removeClass("option-selected");
+                                $(".type-option").removeClass("selected");
+                                window.selectedOption = null;
+                                window.selectedType = null;
+
+                                // Restaurar botón
+                                if (window.modoEdicion) {
+                                    submitBtn.html('<i class="fas fa-sync-alt me-2"></i>Actualizar');
+                                } else {
+                                    submitBtn.html('<i class="fas fa-save me-2"></i>Guardar');
+                                }
+
+                                showSection(0);
+                            });
+                        } else {
+                            console.error("Error en la operación: " + response.message);
+                            Swal.fire("Error", response.message, "error");
+                            if (window.modoEdicion) {
+                                submitBtn.html('<i class="fas fa-sync-alt me-2"></i>Actualizar');
+                            } else {
+                                submitBtn.html('<i class="fas fa-save me-2"></i>Guardar');
+                            }
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        console.error("Error en la solicitud AJAX:");
+                        console.error("Estado: " + status);
+                        console.error("Error: " + error);
+                        console.error("Respuesta del servidor: " + xhr.responseText);
+
+                        Swal.fire("Error", "Error al enviar los datos: " + error, "error");
+                        submitBtn.prop('disabled', false);
+                        if (window.modoEdicion) {
+                            submitBtn.html('<i class="fas fa-sync-alt me-2"></i>Actualizar');
+                        } else {
+                            submitBtn.html('<i class="fas fa-save me-2"></i>Guardar');
+                        }
+                    }
                 });
             });
 
-
-
             // Inicializar datos de confirmación
             actualizarConfirmacion();
+            console.log("Aplicación iniciada correctamente ✅");
         </script>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     </body>
@@ -672,4 +1028,3 @@ if ($rol == 2) {
 } else {
     header('location: login.php');
 }
-?>
