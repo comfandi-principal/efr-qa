@@ -37,10 +37,10 @@ while ($row = $result->fetch_assoc()) {
                 </div>
                 <div class='registro-acciones'>
                     <button class='btn btn-editar btn-editar-registro' data-id='{$row['idj']}'>
-                        <i class='fas fa-edit me-1'></i>Editar
+                        <i class='fas fa-edit me-1'></i>&nbsp;Editar
                     </button>
                     <button class='btn btn-eliminar btn-eliminar-registro' data-id='{$row['idj']}'>
-                        <i class='fas fa-trash me-1'></i>Eliminar
+                        <i class='fas fa-trash me-1'></i>&nbsp;Eliminar
                     </button>
                 </div>
               </div>";
