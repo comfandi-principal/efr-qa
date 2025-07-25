@@ -459,6 +459,11 @@ if ($rol == 2) {
             display: none;
         }
         
+        /* Ajustar línea del indicador de pasos en modo edición */
+        body.modo-edicion .step-indicator:before {
+            width: 66%;
+        }
+        
         #debug-panel, #debug-toggle {
             display: none;
             visibility: hidden;
@@ -876,6 +881,112 @@ if ($rol == 2) {
             actualizarRequeridos();
         });
 
+        // Carga jerárquica de selects para Jefatura (Creación)
+        $('#direccion_jefatura').change(function() {
+            const direccionId = $(this).val();
+            const $gerencia = $('#gerencia_jefatura');
+
+            // Resetear selects dependientes
+            $gerencia.html('<option value="">Seleccione una gerencia</option>');
+
+            if (!direccionId) return;
+
+            // Cargar gerencias según dirección seleccionada
+            $.post("gerenciadd.php", {
+                idj: direccionId
+            }, function(data) {
+                $("#gerencia_jefatura").html(data);
+            });
+        });
+
+        // Carga jerárquica de selects para Coordinación (Creación)
+        $('#direccion_coordinacion').change(function() {
+            const direccionId = $(this).val();
+            const $gerencia = $('#gerencia_coordinacion');
+            const $jefatura = $('#jefatura_coordinacion');
+
+            // Resetear selects dependientes
+            $gerencia.html('<option value="">Seleccione una gerencia</option>');
+            $jefatura.html('<option value="">Seleccione una jefatura</option>');
+
+            if (!direccionId) return;
+
+            // Cargar gerencias según dirección seleccionada
+            $.post("gerenciadd.php", {
+                idj: direccionId
+            }, function(data) {
+                $("#gerencia_coordinacion").html(data);
+            });
+        });
+
+        $('#gerencia_coordinacion').change(function() {
+            const gerenciaId = $(this).val();
+            const $jefatura = $('#jefatura_coordinacion');
+
+            // Resetear selects dependientes
+            $jefatura.html('<option value="">Seleccione una jefatura</option>');
+
+            if (!gerenciaId) return;
+
+            // Cargar jefaturas según gerencia seleccionada
+            $.post("jefaturadd.php", {
+                idj: gerenciaId
+            }, function(data) {
+                $("#jefatura_coordinacion").html(data);
+            });
+        });
+
+        // Actualizar datos en la sección de confirmación
+        function actualizarConfirmacion() {
+            let ubicacion = '';
+            let nombre = '';
+
+            switch (window.selectedType) {
+                case 'direccion':
+                    nombre = $('#nombre_direccion').val();
+                    ubicacion = 'Nivel superior';
+                    break;
+
+                case 'gerencia':
+                    const dirGerencia = $('#direccion_gerencia option:selected').text();
+                    nombre = $('#nombre_gerencia').val();
+                    ubicacion = dirGerencia;
+                    break;
+
+                case 'jefatura':
+                    const dirJefatura = $('#direccion_jefatura option:selected').text();
+                    const gerJefatura = $('#gerencia_jefatura option:selected').text();
+                    nombre = $('#nombre_jefatura').val();
+                    ubicacion = `${dirJefatura} → ${gerJefatura}`;
+                    break;
+
+                case 'coordinacion':
+                    const dirCoord = $('#direccion_coordinacion option:selected').text();
+                    const gerCoord = $('#gerencia_coordinacion option:selected').text() || '';
+                    const jefCoord = $('#jefatura_coordinacion option:selected').text() || '';
+
+                    // Construir ubicación jerárquica
+                    ubicacion = dirCoord;
+                    if (gerCoord) ubicacion += ` → ${gerCoord}`;
+                    if (jefCoord) ubicacion += ` → ${jefCoord}`;
+
+                    nombre = $('#nombre_coordinacion').val();
+                    break;
+            }
+
+            $('#conf-ubicacion').text(ubicacion);
+            $('#conf-nombre').text(nombre);
+        }
+
+        // Evento para actualizar confirmación al cambiar datos
+        $('select, input').change(function() {
+            actualizarConfirmacion();
+        });
+
+        $('input').keyup(function() {
+            actualizarConfirmacion();
+        });
+
         // ================================================
         // FUNCIONALIDAD PARA EDICIÓN DE REGISTROS
         // ================================================
@@ -1191,57 +1302,6 @@ if ($rol == 2) {
                     submitBtn.html('<i class="fas fa-save me-2"></i>Guardar');
                 }
             });
-        });
-
-        // Actualizar datos en la sección de confirmación
-        function actualizarConfirmacion() {
-            let ubicacion = '';
-            let nombre = '';
-
-            switch (window.selectedType) {
-                case 'direccion':
-                    nombre = $('#nombre_direccion').val();
-                    ubicacion = 'Nivel superior';
-                    break;
-
-                case 'gerencia':
-                    const dirGerencia = $('#direccion_gerencia option:selected').text();
-                    nombre = $('#nombre_gerencia').val();
-                    ubicacion = dirGerencia;
-                    break;
-
-                case 'jefatura':
-                    const dirJefatura = $('#direccion_jefatura option:selected').text();
-                    const gerJefatura = $('#gerencia_jefatura option:selected').text();
-                    nombre = $('#nombre_jefatura').val();
-                    ubicacion = `${dirJefatura} → ${gerJefatura}`;
-                    break;
-
-                case 'coordinacion':
-                    const dirCoord = $('#direccion_coordinacion option:selected').text();
-                    const gerCoord = $('#gerencia_coordinacion option:selected').text() || '';
-                    const jefCoord = $('#jefatura_coordinacion option:selected').text() || '';
-
-                    // Construir ubicación jerárquica
-                    ubicacion = dirCoord;
-                    if (gerCoord) ubicacion += ` → ${gerCoord}`;
-                    if (jefCoord) ubicacion += ` → ${jefCoord}`;
-
-                    nombre = $('#nombre_coordinacion').val();
-                    break;
-            }
-
-            $('#conf-ubicacion').text(ubicacion);
-            $('#conf-nombre').text(nombre);
-        }
-
-        // Evento para actualizar confirmación al cambiar datos
-        $('select, input').change(function() {
-            actualizarConfirmacion();
-        });
-
-        $('input').keyup(function() {
-            actualizarConfirmacion();
         });
 
         // Inicializar

@@ -90,7 +90,7 @@ try {
     } else {
         // Creación de nuevo registro (código existente)
         if ($referencia === null) {
-            $sql = "INSERT INTO jeranquia (descripcion, tipo, estado) VALUES (?, ?, 1)";
+            $sql = "INSERT INTO jeranquia (descripcion, tipo) VALUES (?, ?)";
             $stmt = $conexion->prepare($sql);
             
             if (!$stmt) {
@@ -99,7 +99,7 @@ try {
             
             $stmt->bind_param("si", $nombre, $nivel);
         } else {
-            $sql = "INSERT INTO jeranquia (descripcion, tipo, referencia, estado) VALUES (?, ?, ?, 1)";
+            $sql = "INSERT INTO jeranquia (descripcion, tipo, referencia) VALUES (?, ?, ?)";
             $stmt = $conexion->prepare($sql);
             
             if (!$stmt) {
