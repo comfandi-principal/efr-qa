@@ -5,6 +5,7 @@ session_start();
 
 include("conecta.php");
 $cli = $_SESSION['cli'];
+echo $cli;
 $tipo = $_SESSION['tipo'];
 $rol = $_SESSION['rol'];
 

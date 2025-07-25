@@ -74,7 +74,7 @@ if (isset($_POST['beneficiarios']) && is_array($_POST['beneficiarios'])) {
       'documento' => safe_value($_POST["numdocben"] ?? ''),
       'parentesco' => safe_value($_POST["parentesco"] ?? ''),
       'catSalarial' => safe_value($_POST["catSalarial"] ?? ''),
-      'tipoDocumentoBen' => safe_value($_POST["tipoDocumentoBen"] ?? ''), 
+      'tipoDocumentoBen' => safe_value($_POST["tipoDocumentoBen"] ?? ''),
     ];
   }
 }
@@ -243,7 +243,8 @@ if ($ban == 0) {
     $aprob = 0;
   }
 
-  $cons = "CALL GHINSSOL_2('$codigo','$grupo','$beneficio','$actividad','$fecha','$duracion','$unidadmedida','$observacion','$fechasol','$aprob','$tel','$fechafin','$monto','$mod','$frecia','$dest_path','','','$escolaridad','','$dest_path1','$campo_adicional1','$campo_adicional2')";
+  $cons = "CALL GHINSSOL_2('$codigo','$grupo','$beneficio','$actividad','$fecha','$duracion','$unidadmedida','$observacion', '$fechasol','$aprob','$aprob', '$fechafin', '$monto',
+  '$mod', '$frecia','$dest_path','','','','','', '$dest_path1','$campo_adicional1','$campo_adicional2')";
 
   if (!$result = $conexion->query($cons)) {
     //echo "Error: (" . $conexion->errno . ") " . $conexion->error;
@@ -260,10 +261,10 @@ if ($ban == 0) {
     $result->free();
 
     while ($conexion->more_results()) {
-        $conexion->next_result();
-        if ($result = $conexion->store_result()) {
-            $result->free();
-        }
+      $conexion->next_result();
+      if ($result = $conexion->store_result()) {
+        $result->free();
+      }
     }
 
     if ($con > 0) {
@@ -272,24 +273,24 @@ if ($ban == 0) {
       exit;
     } elseif ($aux > 0) {
 
-        // INSERTAR BENEFICIARIOS EN NUEVA TABLA
-        if (!empty($beneficiariosArray)) {
-                foreach ($beneficiariosArray as $beneficiario) {
-                    $nombre = mysqli_real_escape_string($conexion, $beneficiario['nombre']);
-                    $doc = mysqli_real_escape_string($conexion, $beneficiario['documento']);
-                    $parent = mysqli_real_escape_string($conexion, $beneficiario['parentesco']);
-                    $catSalarial = mysqli_real_escape_string($conexion, $beneficiario['catSalarial'] ?? '');
-                    $tipoDocumentoBen = mysqli_real_escape_string($conexion, $beneficiario['tipoDocumentoBen'] ?? '');
-                    
-                    $sqlBenef = "INSERT INTO beneficiarios 
+      // INSERTAR BENEFICIARIOS EN NUEVA TABLA
+      if (!empty($beneficiariosArray)) {
+        foreach ($beneficiariosArray as $beneficiario) {
+          $nombre = mysqli_real_escape_string($conexion, $beneficiario['nombre']);
+          $doc = mysqli_real_escape_string($conexion, $beneficiario['documento']);
+          $parent = mysqli_real_escape_string($conexion, $beneficiario['parentesco']);
+          $catSalarial = mysqli_real_escape_string($conexion, $beneficiario['catSalarial'] ?? '');
+          $tipoDocumentoBen = mysqli_real_escape_string($conexion, $beneficiario['tipoDocumentoBen'] ?? '');
+
+          $sqlBenef = "INSERT INTO beneficiarios 
                                 (solicitud_id, tipo_documento, numero_documento, nombres, parentezco, categoria_salarial)
                                 VALUES
                                 ('$aux', '$tipoDocumentoBen', '$doc', '$nombre', '$parent', '$catSalarial')";
-                    
-                    $conexion->query($sqlBenef);
-                }
-            }
-      
+
+          $conexion->query($sqlBenef);
+        }
+      }
+
       $ms = 1;
       $_SESSION['jefe'] = $aprob;
       $_SESSION['nombres'] = $nombres;
