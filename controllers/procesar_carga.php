@@ -68,7 +68,7 @@ try {
         throw new Exception('No se pudo abrir el archivo CSV');
     }
     // Leer cabeceras
-    if (($headers = fgetcsv($handle)) === false) {
+    if (($headers = fgetcsv($handle, 0, ';')) === false) {
         throw new Exception('El archivo CSV está vacío');
     }
     // Normalizar cabeceras
@@ -97,7 +97,7 @@ try {
     $correos = [];
     $rowsToInsert = [];
 
-    while (($data = fgetcsv($handle)) !== false) {
+    while (($data = fgetcsv($handle, 0, ';')) !== false) {
         $rowCount++;
         $rowData = [];
         $erroresFila = [];
