@@ -126,6 +126,9 @@ if ($rol == 2) {
                                         <button type="button" class="btn-sm mt-3" onclick="descargaPlantilla()">
                                             <i class="fa-solid fa-file-csv me-2"></i>&nbsp;Descarga plantilla
                                         </button>
+                                        <button type="button" class="btn-sm mt-3" onclick="descargaJerarquia()">
+                                            <i class="fa-solid fa-file-csv me-2"></i>&nbsp;Descarga Códigos Jerarquías
+                                        </button>
                                     </div>
                                     
                                     <div class="instructions">

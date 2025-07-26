@@ -898,3 +898,12 @@ function descargaPlantilla() {
   enlace.click();
   document.body.removeChild(enlace);
 }
+
+function descargaJerarquia() {
+  const enlace = document.createElement("a");
+  enlace.href = "archivos/codigos_jerarquias.xlsx";
+  enlace.download = "codigos_jerarquias.xlsx";
+  document.body.appendChild(enlace);
+  enlace.click();
+  document.body.removeChild(enlace);
+}
