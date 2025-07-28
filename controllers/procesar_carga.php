@@ -7,9 +7,9 @@ header('Content-Type: application/json');
 /* ======================================================
    === Incluye el modelo y sus manejadores (CRUDS) === */
 
-    require_once("../conecta.php");
-    require_once '../Models/Colaborador.php';
-    require_once '../Actions/Crud_Colaborador.php';
+require_once("../conecta.php");
+require_once '../Models/Colaborador.php';
+require_once '../Actions/Crud_Colaborador.php';
 
 $response = [
     'status' => 'error',
@@ -69,23 +69,11 @@ try {
         throw new Exception('El archivo CSV está vacío');
     }
     // Normalizar cabeceras
-    $normalizedHeaders = array_map(function($header) {
+    $normalizedHeaders = array_map(function ($header) {
         return trim(mb_strtolower($header));
     }, $headers);
     // Columnas requeridas
-    $requiredColumns = [
-        'codigo',
-        'cedula',
-        'nombre completo',
-        'cargo',
-        'direccion',
-        'gerencia',
-        'jefatura',
-        'coordinacion',
-        'codigo lider',
-        'contrasena',
-        'correo'
-    ];
+    $requiredColumns = ['codigo', 'cedula', 'nombre completo', 'cargo', 'direccion', 'gerencia', 'jefatura', 'coordinacion', 'codigo lider', 'contrasena', 'correo'];
 
     // Verificar columnas faltantes
     $missingColumns = [];
@@ -97,7 +85,6 @@ try {
     if (!empty($missingColumns)) {
         throw new Exception('Faltan las siguientes columnas: ' . implode(', ', $missingColumns) . ', ¡Verifica los campos requeridos!');
     }
-
     // Procesar filas
     $rowCount = 0;
     $batchSize = 200;
@@ -111,6 +98,7 @@ try {
         $rowCount++;
         $rowData = [];
         $erroresFila = [];
+        $rowData['numero_fila'] = $rowCount;
 
         // Asociar datos con cabeceras
         foreach ($normalizedHeaders as $index => $header) {
@@ -263,10 +251,10 @@ try {
         echo json_encode($response);
         exit;
     }
-    
+
     /* ================= Envío de data hacia Modelo =============
        =========== para crear colaboradores en bdd (Insert) ===== */
-    
+
     $insertedCount = 0;
     $updatedCount = 0;
     $insertErrors = [];
@@ -280,7 +268,7 @@ try {
         foreach ($rowsToInsert as $rowInfo) {
             $row = $rowInfo['data'];
             $rowNumber = $rowInfo['row_number'];
-            
+
             // Buscar por código, cédula o correo
             $colaboradorExistente = $crud->buscarPorIdentificadores(
                 $row['codigo'],
@@ -291,13 +279,10 @@ try {
             if ($colaboradorExistente) {
                 // Verificar si hay cambios en los campos
                 $camposCambiados = [];
-                
+
                 // Definir campos a comparar
-                $camposComparar = [
-                    'codigo', 'cedula', 'nombres', 'cargo', 'direccion',
-                    'gerencia', 'jefatura', 'coordinacion', 'codcargo', 'correo'
-                ];
-                
+                $camposComparar = ['codigo', 'cedula', 'nombres', 'cargo', 'direccion', 'gerencia', 'jefatura', 'coordinacion', 'codcargo', 'correo'];
+
                 foreach ($camposComparar as $campo) {
                     $valorBD = $colaboradorExistente[$campo] ?? '';
                     // Mapear campo 'nombres' a 'nombre completo' del CSV
@@ -307,7 +292,7 @@ try {
                     ];
                     $campoCSV = isset($mapeoCampos[$campo]) ? $mapeoCampos[$campo] : $campo;
                     $valorCSV = $row[$campoCSV];
-                    
+
                     if ($valorBD != $valorCSV) {
                         $camposCambiados[$campo] = [
                             'bd' => $valorBD,
@@ -315,7 +300,7 @@ try {
                         ];
                     }
                 }
-                
+
                 // Verificar contraseña
                 $passwordCambiada = false;
                 if (!password_verify($row['contrasena'], $colaboradorExistente['contrasena'])) {
@@ -335,7 +320,7 @@ try {
                     $colabActualizar->setCoordinacion($row['coordinacion']);
                     $colabActualizar->setCodCargo($row['codigo lider']);
                     $colabActualizar->setCorreo($row['correo']);
-                    
+
                     // Actualizar contraseña solo si cambió
                     if ($passwordCambiada) {
                         $hashedPassword = password_hash($row['contrasena'], PASSWORD_DEFAULT);
@@ -382,10 +367,10 @@ try {
             $colaborador->setCoordinacion($row['coordinacion']);
             $colaborador->setCodCargo($row['codigo lider']);
             $colaborador->setCorreo($row['correo']);
-            
+
             $hashedPassword = password_hash($row['contrasena'], PASSWORD_DEFAULT);
             $colaborador->setContrasena($hashedPassword);
-            
+
             if ($crud->crearColaborador($colaborador)) {
                 $insertedCount++;
             } else {
@@ -397,10 +382,7 @@ try {
 
         // Actualizar registros existentes
         foreach ($rowsToUpdate as $updateInfo) {
-            if ($crud->actualizarColaborador(
-                $updateInfo['colaborador'], 
-                $updateInfo['codigo_original']
-            )) {
+            if ($crud->actualizarColaborador($updateInfo['colaborador'], $updateInfo['codigo_original'])) {
                 $updatedCount++;
             } else {
                 $errorMsg = "Fila {$updateInfo['row_number']}: " . $conexion->error;
@@ -417,19 +399,19 @@ try {
         $updatedCountVal = $updatedCount;
         $duplicateCount = $response['summary']['duplicates'];
         $errorCount = $response['summary']['errors'];
-        
-        $message = "Resumen de carga: ";
-        $message .= "<strong>$newCount nuevos</strong> colaboradores. ";
-        $message .= "<strong>$updatedCountVal actualizados</strong>. ";
-        
+
+        $message = "Resumen de carga: </br>";
+        $message .= "<span><strong>$newCount nuevos</strong> colaboradores. </span></br>";
+        $message .= "<span><strong>$updatedCountVal actualizados</strong>. </span></br>";
+
         if ($duplicateCount > 0) {
             $message .= "<strong>$duplicateCount duplicados</strong> (sin cambios). ";
         }
-        
+
         if ($errorCount > 0) {
             $message .= "<strong>$errorCount errores</strong> durante el cargue. ";
         }
-        
+
         $response['message'] = $message;
 
         if ($insertedCount > 0 || $updatedCountVal > 0) {
@@ -445,6 +427,76 @@ try {
             }
         }
 
+        $response['detailed_data'] = [];
+
+        // Recorrer todas las filas procesadas
+        foreach ($rowsToInsert as $rowInfo) {
+            $row = $rowInfo['data'];
+            $rowNumber = $rowInfo['row_number'];
+
+            $estado = 'pendiente';
+            $errores = [];
+
+            // Buscar si la fila tiene errores
+            foreach ($erroresGenerales as $error) {
+                if (strpos($error, "Fila $rowNumber:") === 0) {
+                    $errores[] = $error;
+                }
+            }
+
+            // Determinar estado
+            if (!empty($errores)) {
+                $estado = 'error';
+            } else {
+                // Verificar si fue insertada o actualizada
+                $encontrado = false;
+                foreach ($newRows as $newRow) {
+                    if ($newRow['row_number'] === $rowNumber) {
+                        $estado = 'nuevo';
+                        $encontrado = true;
+                        break;
+                    }
+                }
+                if (!$encontrado) {
+                    foreach ($rowsToUpdate as $updateRow) {
+                        if ($updateRow['row_number'] === $rowNumber) {
+                            $estado = 'actualizado';
+                            break;
+                        }
+                    }
+                }
+            }
+
+            $response['detailed_data'][] = [
+                'datos' => $row,
+                'estado' => $estado,
+                'errores' => implode('; ', $errores)
+            ];
+        }
+
+        // Agregar filas con errores que no están en rowsToInsert
+        foreach ($erroresGenerales as $error) {
+            if (preg_match('/Fila (\d+):/', $error, $matches)) {
+                $rowNum = (int) $matches[1];
+                $existe = false;
+
+                foreach ($response['detailed_data'] as $item) {
+                    if ($item['datos']['numero_fila'] === $rowNum) {
+                        $existe = true;
+                        break;
+                    }
+                }
+
+                if (!$existe) {
+                    $response['detailed_data'][] = [
+                        'datos' => ['numero_fila' => $rowNum],
+                        'estado' => 'error',
+                        'errores' => $error
+                    ];
+                }
+            }
+        }
+
     } catch (Exception $e) {
         error_log("Error en proceso de creación/actualización de colaboradores: " . $e->getMessage());
         $response['insert_errors'] = $e->getMessage();
@@ -452,7 +504,6 @@ try {
         // Agregar mensaje de error a la respuesta
         $response['message'] = 'Error durante el procesamiento: ' . $e->getMessage();
         $response['status'] = 'error';
-
     }
     // Limpiar estado de sesión
     unset($_SESSION['upload_progress']);
