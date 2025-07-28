@@ -28,7 +28,7 @@ session_start();
                                            c.direccion DIRECCION,j1.descripcion as NDIRECCION,c.gerencia GERENCIA,
                                            j2.descripcion as NGERENCIA,c.jefatura JEFATURA,j3.descripcion as NJEFATURA,
                                            c.coordinacion COORDINACION,j4.descripcion as NCOORDINACION,c.estado ESTADO,
-                                           c.jefe JEFE,c1.nombres NJEFE
+                                           c.jefe JEFE,c1.nombres NJEFE,c.correo
                                       FROM colaboradores c
                                      LEFT JOIN jeranquia j ON c.cargo = j.idj
                                      LEFT JOIN jeranquia j1 ON c.direccion = j1.idj
@@ -48,7 +48,7 @@ session_start();
 
           $filename = "reportes/colaboradores.csv"; //le doy un nombre al archivo
           file_put_contents($filename, ""); //creamos el archivo
-          $cab = "CODIGO;CEDULA;NOMBREC;CARGO;NCARGO;DIRECCION;NDIRECCION;GERENCIA;NGERENCIA;JEFATURA;NJEFATURA;COORDINACION;NCOORDINACION;ESTADO;JEFE;NJEFE";
+          $cab = "CODIGO;CEDULA;NOMBREC;CARGO;NCARGO;DIRECCION;NDIRECCION;GERENCIA;NGERENCIA;JEFATURA;NJEFATURA;COORDINACION;NCOORDINACION;ESTADO;JEFE;NJEFE;CORREO";
           file_put_contents($filename,$cab, FILE_APPEND);
           file_put_contents($filename, PHP_EOL, FILE_APPEND); //agrego un salto de linea
           for($i = 0; $i < count($arreglo); $i++)
