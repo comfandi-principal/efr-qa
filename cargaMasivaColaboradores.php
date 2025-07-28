@@ -118,7 +118,7 @@ if ($rol == 2) {
                                             </div>
                                             
                                             <!-- Vista previa de datos -->
-                                            <div class="table-responsive" id="previewTableContainer" style="display:none;">
+                                            <div class="table-responsive mb-3" id="previewTableContainer" style="display:none;">
                                                 <table class="preview-table" id="previewTable">
                                                     <!-- La tabla se generará dinámicamente -->
                                                 </table>

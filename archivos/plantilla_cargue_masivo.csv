@@ -1,6 +1,3 @@
-cedula,codigo,nombre completo,direccion,gerencia,jefatura,coordinacion,codigo lider
-12345678,EMP001,Juan Mendez,Av. Siempre Viva 123,Gerencia General,Jefatura TI,Coordinacion de Desarrollo,LD001
-87654321,EMP002,Ana Martinez,Calle Falsa 456,Gerencia de Operaciones,Jefatura de Logistica,Coordinacion de Distribucion,LD002
-11223344,EMP003,Carlos Ramirez,Carrera 10 #45-67,Gerencia de Finanzas,Jefatura Contable,Coordinacion de Presupuesto,LD003
-44332211,EMP004,Luisa Gomez,Calle 20 #30-40,Gerencia Comercial,Jefatura de Ventas,Coordinacion de Clientes,LD004
-55667788,EMP005,Maria Rodriguez,Av. Las Palmas 789,Gerencia de Tecnologia,Jefatura de Sistemas,Coordinacion de Infraestructura,LD005
+codigo,cedula,nombre completo,cargo,direccion,gerencia,jefatura,coordinacion,codigo lider,contrasena,correo
+8001,23784591,Liam Johnson,Analista,Maple Street 45,Gerencia3,Jefatura B,Coordinacion 5,1122,pass123,liam.johnson@empresa.com
+8011,26481359,Sophia Martinez,Coordinador,Redwood Way 45,Gerencia3,Jefatura A,Coordinacion 5,1010,summer21,sophia.martinez@empresa.com
