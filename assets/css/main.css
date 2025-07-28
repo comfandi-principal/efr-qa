@@ -232,6 +232,131 @@ body {
   }
 }
 
+/* Estilos para errores */
+.table-danger {
+  background-color: #ffe6e6 !important;
+  position: relative;
+}
+
+.table-danger:hover {
+  background-color: #ffcccc !important;
+}
+
+.cell-error {
+  position: relative;
+  border: 2px solid #ff5252 !important;
+  animation: pulseError 1.5s infinite;
+}
+
+@keyframes pulseError {
+  0% { border-color: #ff5252; }
+  50% { border-color: #ff8a80; }
+  100% { border-color: #ff5252; }
+}
+
+.cell-error::after {
+  content: "!";
+  position: absolute;
+  top: 2px;
+  right: 5px;
+  color: #d32f2f;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+/* Barra de progreso */
+.progress-container {
+  margin-top: 20px;
+  padding: 10px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  display: none;
+}
+
+.progress {
+  height: 20px;
+  margin-bottom: 10px;
+}
+
+.status-text {
+  text-align: center;
+  font-size: 14px;
+  color: #6c757d;
+}
+
+/* Tooltip */
+.tooltip-inner {
+  max-width: 300px;
+  text-align: left;
+}
+
+/* Nuevos estilos para el sistema de estados */
+.status-container {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.status-card {
+  padding: 20px;
+  border-radius: 10px;
+  background: #f8f9fa;
+  border: 1px solid #eee;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 150px;
+}
+
+.status-card i {
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+
+.status-text {
+  font-size: 18px;
+  font-weight: 500;
+  color: #343a40;
+}
+
+.progress-container {
+  margin: 20px 0;
+}
+
+.status-info {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: 14px;
+  color: #6c757d;
+}
+
+.spinner-border {
+  width: 3rem;
+  height: 3rem;
+}
+
+/* Animaciones */
+@keyframes pulse {
+  0% { opacity: 0.8; }
+  50% { opacity: 1; }
+  100% { opacity: 0.8; }
+}
+
+.status-card {
+  animation: pulse 2s infinite;
+}
+
+/* Colores de barra de progreso */
+.progress-bar {
+  transition: width 0.5s ease, background-color 0.5s ease;
+}
+
+.bg-primary { background-color: #3498db; }
+.bg-warning { background-color: #f39c12; }
+.bg-success { background-color: #2ecc71; }
+.bg-danger { background-color: #e74c3c; }
+
 @media (max-width: 768px) {
   .col-sm-8 {
     width: 95%;
