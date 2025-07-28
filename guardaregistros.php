@@ -9,8 +9,9 @@ include("csrf.php");
 $ban = 0;
 
 // Función para sanitizar y asignar valores por defecto
-function safe_value($value) {
-    return isset($value) && !empty($value) ? $value : '';
+function safe_value($value)
+{
+  return isset($value) && !empty($value) ? $value : '';
 }
 
 // Sanitizar y asignar valores con manejo de valores vacíos
@@ -47,27 +48,56 @@ $opcionper = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["
 $jornada = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["jornada"])));
 
 // Procesamiento de beneficiarios
-$nombreBeneficiarios = '';
-$documentoBeneficiarios = '';
-$parentescoBeneficiarios = '';
+$beneficiariosArray = [];
 
 if (isset($_POST['beneficiarios']) && is_array($_POST['beneficiarios'])) {
-    foreach ($_POST['beneficiarios'] as $beneficiario) {
-        $nombreBeneficiarios .= safe_value($beneficiario['nombre']) . ', ';
-        $documentoBeneficiarios .= safe_value($beneficiario['documento']) . ', ';
-        $parentescoBeneficiarios .= safe_value($beneficiario['parentesco']) . ', ';
-    }
+  foreach ($_POST['beneficiarios'] as $beneficiario) {
+    $ben = [
+      'nombre' => safe_value($beneficiario['nombre'] ?? ''),
+      'documento' => safe_value($beneficiario['documento'] ?? ''),
+      'parentesco' => safe_value($beneficiario['parentesco'] ?? ''),
+      'catSalarial' => safe_value($beneficiario['catSalarial'] ?? ''),
+      'tipoDocumentoBen' => safe_value($beneficiario['tipoDocumentoBen'] ?? '')
+    ];
 
-    // Eliminar la última coma y espacio
-    $nombreBeneficiarios = rtrim($nombreBeneficiarios, ', ');
-    $documentoBeneficiarios = rtrim($documentoBeneficiarios, ', ');
-    $parentescoBeneficiarios = rtrim($parentescoBeneficiarios, ', ');
+    // Solo agregar si hay nombre (campo mínimo requerido)
+    if (!empty($ben['nombre'])) {
+      $beneficiariosArray[] = $ben;
+    }
+  }
 } else {
-    // Campos individuales con manejo de valores vacíos
-    $nombreBeneficiarios = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["nombreben"] ?? '')));
-    $documentoBeneficiarios = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["numdocben"] ?? '')));
-    $parentescoBeneficiarios = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["parentesco"] ?? '')));
+  // Campos individuales - solo agregar si hay nombre
+  $nombre = safe_value($_POST["nombreben"] ?? '');
+  if (!empty($nombre)) {
+    $beneficiariosArray[] = [
+      'nombre' => $nombre,
+      'documento' => safe_value($_POST["numdocben"] ?? ''),
+      'parentesco' => safe_value($_POST["parentesco"] ?? ''),
+      'catSalarial' => safe_value($_POST["catSalarial"] ?? ''),
+      'tipoDocumentoBen' => safe_value($_POST["tipoDocumentoBen"] ?? ''),
+    ];
+  }
 }
+
+if (isset($_POST['campo_adicional1']) && $_POST['campo_adicional1'] != '') {
+  $campo_adicional1 = $_POST['campo_adicional1'];
+} else {
+  $campo_adicional1 = '';
+}
+
+if (isset($_POST['campo_adicional2']) && $_POST['campo_adicional2'] != '') {
+  $campo_adicional2 = $_POST['campo_adicional2'];
+} else {
+  $campo_adicional2 = '';
+}
+
+
+// Mantener variables originales para el procedimiento almacenado
+$nombreBeneficiarios = implode(', ', array_column($beneficiariosArray, 'nombre'));
+$documentoBeneficiarios = implode(', ', array_column($beneficiariosArray, 'documento'));
+$parentescoBeneficiarios = implode(', ', array_column($beneficiariosArray, 'parentesco'));
+$catSalarialBeneficiarios = implode(', ', array_column($beneficiariosArray, 'catSalarial'));
+$tipoDocumentoBen = implode(', ', array_column($beneficiariosArray, 'tipoDocumentoBen'));
 
 // Asegurar que todas las variables tengan valor
 $dest_path = safe_value($dest_path ?? '');
@@ -213,12 +243,9 @@ if ($ban == 0) {
     $aprob = 0;
   }
 
-    $cons = "CALL GHINSSOL_2('$codigo','$grupo','$beneficio','$actividad','$fecha','$duracion','$unidadmedida','$observacion','$fechasol','$aprob','$tel','$fechafin','$monto','$mod','$frecia','$dest_path','$documentoBeneficiarios','$nombreBeneficiarios','$escolaridad','$parentescoBeneficiarios','$dest_path1')";
+  $cons = "CALL GHINSSOL_2('$codigo','$grupo','$beneficio','$actividad','$fecha','$duracion','$unidadmedida','$observacion', '$fechasol','$aprob','$aprob', '$fechafin', '$monto',
+  '$mod', '$frecia','$dest_path','','','','','', '$dest_path1','$campo_adicional1','$campo_adicional2')";
 
-    /* $cons = "CALL GHINSSOL_2('4555','2','8','7','2023-05-11','3','H','test', '2023-07-11','test','311564667', '2023-07-11', '700000','test', 'frecuencia','test',
-                      '4545454','testben','bachillerato','primo', '')";
-
- */
   if (!$result = $conexion->query($cons)) {
     //echo "Error: (" . $conexion->errno . ") " . $conexion->error;
     $ms = 3;
@@ -230,11 +257,40 @@ if ($ban == 0) {
     $aux = $row['valor'];
     $con = $row['contar'];
 
+    // Liberar el resultado  - IMPORTANTE!
+    $result->free();
+
+    while ($conexion->more_results()) {
+      $conexion->next_result();
+      if ($result = $conexion->store_result()) {
+        $result->free();
+      }
+    }
+
     if ($con > 0) {
       $ms = 2;
       header("Location: seguimiento.php?r=" . $ms);
       exit;
     } elseif ($aux > 0) {
+
+      // INSERTAR BENEFICIARIOS EN NUEVA TABLA
+      if (!empty($beneficiariosArray)) {
+        foreach ($beneficiariosArray as $beneficiario) {
+          $nombre = mysqli_real_escape_string($conexion, $beneficiario['nombre']);
+          $doc = mysqli_real_escape_string($conexion, $beneficiario['documento']);
+          $parent = mysqli_real_escape_string($conexion, $beneficiario['parentesco']);
+          $catSalarial = mysqli_real_escape_string($conexion, $beneficiario['catSalarial'] ?? '');
+          $tipoDocumentoBen = mysqli_real_escape_string($conexion, $beneficiario['tipoDocumentoBen'] ?? '');
+
+          $sqlBenef = "INSERT INTO beneficiarios 
+                                (solicitud_id, tipo_documento, numero_documento, nombres, parentezco, categoria_salarial)
+                                VALUES
+                                ('$aux', '$tipoDocumentoBen', '$doc', '$nombre', '$parent', '$catSalarial')";
+
+          $conexion->query($sqlBenef);
+        }
+      }
+
       $ms = 1;
       $_SESSION['jefe'] = $aprob;
       $_SESSION['nombres'] = $nombres;
@@ -262,11 +318,6 @@ if ($ban == 0) {
 mysqli_close($conexion);
 
 // Confirmamos que el registro ha sido insertado con exito
-
-
-
-
-
 
 ?>
 <!doctype html>

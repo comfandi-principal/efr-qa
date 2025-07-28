@@ -13,11 +13,8 @@ if ($rol != 2) {
 require_once("conecta.php");
 require_once('Actions/Crud_Actividad.php');
 $crud = new CrudActividad($conexion);
-
 $beneficios = $crud->obtenerBeneficios();
-$convocatorias = $crud->obtenerConvocatorias();
 $actividades = $crud->listarTodo();
-
 $idb = isset($_POST['idb']) ? (int)$_POST['idb'] : 0;
 
 $query = "SELECT id, nombre 
@@ -29,8 +26,8 @@ $result = $conexion->query($query);
 $options = '<option value="">Seleccione actividad</option>';
 
 if ($result && $result->num_rows > 0) {
-    while($row = $result->fetch_assoc()) {
-        $options .= "<option value='".$row['id']."'>".$row['nombre']."</option>";
+    while ($row = $result->fetch_assoc()) {
+        $options .= "<option value='" . $row['id'] . "'>" . $row['nombre'] . "</option>";
     }
 }
 
@@ -42,11 +39,6 @@ while ($beneficio = $beneficios->fetch_assoc()) {
     $beneficiosArray[$beneficio['idb']] = $beneficio['beneficio'];
 }
 
-$convocatoriasArray = [];
-while ($convocatoria = $convocatorias->fetch_assoc()) {
-    $convocatoriasArray[$convocatoria['ids']] = $convocatoria['plazact'];
-}
-
 // Mensajes de éxito/error
 $successMessage = $_GET['success'] ?? null;
 $errorMessage = $_GET['error'] ?? null;
@@ -54,6 +46,7 @@ $errorMessage = $_GET['error'] ?? null;
 
 <!doctype html>
 <html lang="es">
+
 <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/png" href="assets/img/logoefr.png">
@@ -81,7 +74,7 @@ $errorMessage = $_GET['error'] ?? null;
                 });
             });
         <?php endif; ?>
-        
+
         <?php if ($errorMessage): ?>
             document.addEventListener('DOMContentLoaded', function() {
                 Swal.fire({
@@ -94,11 +87,29 @@ $errorMessage = $_GET['error'] ?? null;
         <?php endif; ?>
     </script>
 </head>
+
 <body>
     <nav class="navbar navbar-default navbar-fixed-top">
         <?php include('nav_sin_bootstrap.php'); ?>
     </nav>
-    <div class="image-container set-full-height" style="background-image: url('assets/img/fondoint.jpg')" width="94%" height="100%">
+    <?php if (isset($_GET['success'])): ?>
+        <script>
+            Swal.fire({
+                icon: 'success',
+                title: '¡Éxito!',
+                text: 'Operación realizada correctamente.'
+            });
+        </script>
+    <?php elseif (isset($_GET['error'])): ?>
+        <script>
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: 'Hubo un problema en la operación.'
+            });
+        </script>
+    <?php endif; ?>
+    <div class="image-container set-full-height" style="background-image: url('assets/img/fondoint.jpg'); background-size:cover" width="90%">
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-xl-8">
@@ -123,54 +134,51 @@ $errorMessage = $_GET['error'] ?? null;
                                                             <tr>
                                                                 <th style="text-align: center; width: 5%;">Nombre</th>
                                                                 <th style="text-align: center;">Grupo</th>
-                                                                <th style="text-align: center;">Tipo</th>
+                                                                <th style="text-align: center; width: 5%;">Beneficio</th>
                                                                 <th style="text-align: center;">Beneficiarios</th>
                                                                 <th style="text-align: center;">Fecha Inicio</th>
                                                                 <th style="text-align: center;">Fecha Fin</th>
-                                                                <th style="text-align: center; width: 5%;">Beneficio</th>
-                                                                <th style="text-align: center;">Convocatoria</th>
-                                                                <th style="text-align: center;">Adjuntos</th>
                                                                 <th style="text-align: center;">Estado</th>
+                                                                <th style="text-align: center;">Campos Adicionales</th>
+                                                                <th style="text-align: center;">Adjuntos</th>
                                                                 <th style="text-align: center;">Acciones</th>
                                                             </tr>
                                                         </thead>
                                                         <tbody>
-                                                        <?php
-                                                        foreach ($actividades as $actividad):
-                                                        ?>
-                                                            <tr class="column-center">
-                                                                <td style="width: 5%; vertical-align: middle"><?= htmlspecialchars($actividad['nombre']) ?></td>
-                                                                <td style="vertical-align: middle"><?= htmlspecialchars($actividad['grupo']) ?></td>
-                                                                <td style="vertical-align: middle"><?= htmlspecialchars($actividad['tipo']) ?></td>
-                                                                <td style="vertical-align: middle"><?= htmlspecialchars($actividad['beneficiarios']) ?></td>
-                                                                <td style="vertical-align: middle"><?= $actividad['fechaInicio'] ?></td>
-                                                                <td style="vertical-align: middle"><?= $actividad['fechaFin'] ?></td>
-                                                                <td style="vertical-align: middle; width: 5%;">
-                                                                    <?= $beneficiosArray[$actividad['idBeneficio']] ?? 'No Existe' ?>
-                                                                </td>
-                                                                <td style="vertical-align: middle">
-                                                                    <?= $convocatoriasArray[$actividad['idConvocatoria']] ?? 'No Existe' ?>
-                                                                </td>
-                                                                <td style="vertical-align: middle">
-                                                                    <?php if ($actividad['adjuntos']): ?>
-                                                                        <img src="<?= $actividad['adjuntos'] ?>" width="50em">
+                                                            <?php
+                                                            foreach ($actividades as $actividad):
+                                                            ?>
+                                                                <tr class="column-center">
+                                                                    <td style="width: 5%; vertical-align: middle"><?= htmlspecialchars($actividad['nombre']) ?></td>
+                                                                    <td style="vertical-align: middle"><?= htmlspecialchars($actividad['grupo']) ?></td>
+                                                                    <td style="vertical-align: middle"><?= htmlspecialchars($actividad['beneficio']) ?></td>
+                                                                    <td style="vertical-align: middle"><?= htmlspecialchars($actividad['beneficiarios']) ?></td>
+                                                                    <td style="vertical-align: middle"><?= $actividad['fechaInicio'] ?></td>
+                                                                    <td style="vertical-align: middle"><?= $actividad['fechaFin'] ?></td>
+                                                                    <td style="vertical-align: middle"><?= $actividad['estado'] ?></td>
+                                                                    <td style="vertical-align: middle"><?= $actividad['campos_adicionales'] == 1 ? 'Si' : 'No' ?></td>
+                                                                    <td style="vertical-align: middle">
+                                                                        <?php if ($actividad['adjuntos']): ?>
+                                                                            <img src="<?= $actividad['adjuntos'] ?>" width="50em">
+                                                                        <?php else: ?>
+                                                                            <span class="text-danger">Sin Adjunto</span>
+                                                                        <?php endif; ?>
+                                                                    </td>
+                                                                    <td style="vertical-align: middle">
+                                                                        <?php if ($actividad['estado'] == 'Activo'): ?>
+                                                                        <button type="button" class="btn btn-sm btn-danger"
+                                                                        onclick="editarActividad(<?= $actividad['id'] ?>)">
+                                                                        <i class="fas fa-edit"></i> Editar/Inhabiliar
+                                                                    </button>
                                                                     <?php else: ?>
-                                                                        <span class="text-danger">Sin Adjunto</span> 
-                                                                    <?php endif; ?>
-                                                                </td>
-                                                                <td style="vertical-align: middle"><?= $actividad['estado'] ?></td>
-                                                                <td style="vertical-align: middle">
-                                                                    <button type="button" class="btn btn-sm btn-warning" 
-                                                                            onclick="editarActividad(<?= $actividad['id'] ?>)">
-                                                                        <i class="fas fa-edit"></i> Editar
+                                                                        <button type="button" class="btn btn-sm btn-success"
+                                                                        onclick="editarActividad(<?= $actividad['id'] ?>)">
+                                                                        <i class="fas fa-edit"></i> Editar/Habilitar
                                                                     </button>
-                                                                    <button type="button" class="btn btn-sm btn-danger" 
-                                                                            onclick="eliminarActividad(<?= $actividad['id'] ?>)">
-                                                                        <i class="fa-solid fa-ban"></i> Inactivar
-                                                                    </button>
-                                                                </td>
-                                                            </tr>
-                                                        <?php endforeach; ?>
+                                                                    <?php endif ?>
+                                                                    </td>
+                                                                </tr>
+                                                            <?php endforeach; ?>
                                                         </tbody>
                                                     </table>
                                                 </div>
@@ -212,4 +220,5 @@ $errorMessage = $_GET['error'] ?? null;
     </script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 </html>

@@ -15,7 +15,8 @@ require_once('../Actions/Crud_Actividad.php');
 $crud = new CrudActividad($conexion);
 
 $beneficios = $crud->obtenerBeneficios();
-$convocatorias = $crud->obtenerConvocatorias();
+$grupos = $crud->obtenerGrupos();
+$combos = $crud->listarCombos();
 ?>
 
 <!doctype html>
@@ -42,6 +43,15 @@ $convocatorias = $crud->obtenerConvocatorias();
     <nav class="navbar navbar-default navbar-fixed-top">
         <?php include('../nav_sin_bootstrap.php'); ?>
     </nav>
+    <?php if (isset($_GET['error'])): ?>
+        <script>
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: '¡Error al crear la actividad!'
+            });
+        </script>
+    <?php endif; ?>
     <div class="image-container set-full-height" style="background-image: url('../assets/img/fondoint.jpg')">
         <div class="container">
             <div class="row justify-content-center">
@@ -55,6 +65,8 @@ $convocatorias = $crud->obtenerConvocatorias();
                             </div>
                             <div class="card-body">
                                 <form method="POST" id="formActividades" action="../Controllers/actividadesController.php" enctype="multipart/form-data">
+                                    <!-- <form method="POST" id="formActividades" action="../testForm.php" enctype="multipart/form-data"> -->
+
                                     <input type="hidden" name="action" value="create">
                                     <div class="form-grid">
                                         <div class="form-group">
@@ -63,44 +75,29 @@ $convocatorias = $crud->obtenerConvocatorias();
                                         </div>
                                         <div class="form-group">
                                             <label for="grupo">Grupo</label>
-                                            <input type="text" class="form-control" id="grupo" name="grupo" placeholder="Ingrese el grupo" required>
+                                            <!-- <input type="text" class="form-control" id="grupo" name="grupo" placeholder="Ingrese el grupo" required> -->
+                                            <select class="form-control" id="grupo" name="grupo" required>
+                                                <option value="">Seleccione un grupo</option>
+                                                <?php while ($grupo = $grupos->fetch_assoc()): ?>
+                                                    <option value="<?= $grupo['idb'] ?>">
+                                                        <?= htmlspecialchars($grupo['beneficio']) ?>
+                                                    </option>
+                                                <?php endwhile; ?>
+                                            </select>
                                         </div>
                                         <div class="form-group">
-                                            <label for="tipoEvento">Tipo de evento</label>
-                                            <input type="text" class="form-control" id="tipoEvento" name="tipoEvento" placeholder="Seleccione el tipo de evento" required>
+                                            <label>Beneficio</label>
+                                            <select class="form-control" name="beneficio" id="beneficio" required>
+                                            </select>
                                         </div>
                                         <div class="form-group">
-                                            <label for="beneficiarios">Beneficiarios</label>
+                                            <label for="beneficiarios">Requiere beneficiarios?</label>
                                             <select class="form-control" id="beneficiarios" name="beneficiarios">
                                                 <option value="">Seleccione una opción</option>
-                                                <option value="1">Beneficiario 1</option>
-                                                <option value="2">Beneficiario 2</option>
-                                                <option value="3">Beneficiario 3</option>
+                                                <option value="Si">Si</option>
+                                                <option value="No">No</option>
                                             </select>
                                         </div>
-                                        <div class="form-group">
-                                            <label for="convocatoria">Convocatoria</label>
-                                            <select class="form-control" id="convocatoria" name="convocatoria" required>
-                                                <option value="">Seleccione una convocatoria</option>
-                                                <?php while ($convocatoria = $convocatorias->fetch_assoc()): ?>
-                                                    <option value="<?= $convocatoria['ids'] ?>">
-                                                        <?= htmlspecialchars($convocatoria['plazact']) ?>
-                                                    </option>
-                                                <?php endwhile; ?>
-                                            </select>
-                                        </div>
-                                        <div class="form-group">
-                                            <label for="beneficio">Beneficio</label>
-                                            <select class="form-control" id="beneficio" name="beneficio" required>
-                                                <option value="">Seleccione un beneficio</option>
-                                                <?php while ($beneficio = $beneficios->fetch_assoc()): ?>
-                                                    <option value="<?= $beneficio['idb'] ?>">
-                                                        <?= htmlspecialchars($beneficio['beneficio']) ?>
-                                                    </option>
-                                                <?php endwhile; ?>
-                                            </select>
-                                        </div>
-
                                         <div class="form-group">
                                             <label for="fechaInicio">Fecha Inicio</label>
                                             <input type="date" class="form-control" id="fechaInicio" name="fechaInicio" required>
@@ -110,19 +107,34 @@ $convocatorias = $crud->obtenerConvocatorias();
                                             <label for="fechaFin">Fecha fin</label>
                                             <input type="date" class="form-control" id="fechaFin" name="fechaFin" required>
                                         </div>
-                                    </div>
-                                    <div class="form-group">
-                                        <label for="comentario">Comentarios</label>
-                                        <textarea class="form-control" id="comentario" name="comentario" rows="3">Comentarios adicionales?, beneficiarios?</textarea>
-                                    </div>
-                                    <div class="form-group">
-                                        <label for="estado">Estado Actividad</label>
+                                        <div class="form-group ">
+                                            <label for="estado">Estado Actividad</label>
                                         <select class="form-control" id="estado" name="estado" required>
                                             <option value="Activo" selected>Activo</option>
                                             <option value="Inactivo">Inactivo</option>
                                             <option value="Completado">Completado</option>
                                         </select>
                                     </div>
+                                    <div class="form-group align-items-center">
+                                        <label for="campos_adicionales" style="margin-top: 2.4em;">
+                                            <input type="checkbox" id="campos_adicionales" name="campos_adicionales" /> Habilitar campos adicionales?
+                                        </label><br />
+                                    </div>
+                                    <div class="form-group ">
+                                        <label for="estado">Asignar Combo:</label>
+                                        <select class="form-control" id="idCombo" name="idCombo" required>
+                                                <option value="">Seleccione un combo</option>
+                                                <option value="0" class="text-danger">- Sin Combo -</option>
+                                                <?php while ($combo = $combos->fetch_assoc()): ?>
+                                                    <option value="<?= $combo['idb'] ?>">
+                                                        <?= htmlspecialchars($combo['detalle']) ?>
+                                                    </option>
+                                                <?php endwhile; ?>
+                                            </select>
+                                    </div>
+                                    
+                                </div>
+                                    
                                     <div class="drop-area" id="dropArea">
                                         <i class="fas fa-file-pdf"></i>
                                         <h4>Arrastra y suelta tu archivo aquí</h4>
@@ -140,7 +152,12 @@ $convocatorias = $crud->obtenerConvocatorias();
                                             </div>
                                         </div>
                                     </div>
-                                    <button type="submit" class="btn-submit">Crear Actividad</button>
+                                    <div class="col-md-4"></div>
+                                    <div class="col-md-4">
+                                        <button type="submit" class="btn-submit">Crear Actividad</button>
+                                    </div>
+
+                                    <div class="col-md-4"></div>
                                 </form>
                             </div>
                         </div>
@@ -149,7 +166,23 @@ $convocatorias = $crud->obtenerConvocatorias();
             </div>
         </div>
     </div>
+    <script>
+        $(document).ready(function() {
+            $("#grupo").on('change', function() {
+                $("#grupo option:selected").each(function() {
+                    idb = $(this).val();
+                    $.post("../beneficio.php", {
+                        idb: idb
+                    }, function(data) {
+                        $("#beneficio").html(data);
+                    });
+                });
+            });
+
+        });
+    </script>
     <script src="../assets/js/actividades.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 </html>

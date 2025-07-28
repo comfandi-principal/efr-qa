@@ -5,6 +5,7 @@ session_start();
 
 include("conecta.php");
 $cli = $_SESSION['cli'];
+echo $cli;
 $tipo = $_SESSION['tipo'];
 $rol = $_SESSION['rol'];
 
@@ -60,20 +61,29 @@ $result6 = $conexion->query("SELECT idcb,detalle
                                        ORDER BY detalle ASC");
 
 $actividades = [];
-$resultAct = $conexion->query("SELECT idBeneficio, id, nombre, beneficiarios FROM actividades");
+$resultAct = $conexion->query("SELECT id, nombre, grupo, beneficio, beneficiarios, campos_adicionales, idCombo FROM actividades");
 if ($resultAct && $resultAct->num_rows > 0) {
   while ($rowAct = $resultAct->fetch_assoc()) {
-    $idBeneficio = $rowAct['idBeneficio'];
-    if (!isset($actividades[$idBeneficio])) {
-      $actividades[$idBeneficio] = [];
+    $beneficio = $rowAct['beneficio'];
+    if (!isset($actividades[$beneficio])) {
+      $actividades[$beneficio] = [];
     }
-    $actividades[$idBeneficio][] = [
+    $actividades[$beneficio][] = [
       'id' => $rowAct['id'],
       'nombre' => $rowAct['nombre'],
-      'beneficiarios' => $rowAct['beneficiarios']
+      'beneficiarios' => $rowAct['beneficiarios'],
+      'campos_adicionales' => $rowAct['campos_adicionales'],
+      'idCombo' => $rowAct['idCombo']
     ];
   }
 }
+
+$combos = [];
+$resultCombos = $conexion->query("SELECT idb, idcb, detalle FROM combos");
+while ($rowCombo = $resultCombos->fetch_assoc()) {
+  $combos[$rowCombo['idb']][] = $rowCombo;
+}
+
 ?>
 <!doctype html>
 <html lang="es">
@@ -113,7 +123,79 @@ if ($resultAct && $resultAct->num_rows > 0) {
 
     });
 
+    let combosData = <?php echo json_encode($combos); ?>;
+
     $(document).ready(function() {
+
+      $("#actividad").on('change', function() {
+        const selectedId = $(this).val();
+        const selectedOption = $(this).find('option:selected');
+        const idCombo = selectedOption.data('idcombo');
+        const comboSelect = $("#comboSelect");
+        const permiteBeneficiarios = selectedOption.data('beneficiarios') === 'Si';
+        const requiereCamposAdicionales = selectedOption.data('campos-adicionales') == 1;
+
+        // Contenedores
+        const comboContainer = $("#comboContainer");
+        const camposContainer = $("#camposAdicionalesContainer");
+        const wsContainer = $("#ws-response");
+        const noBenefMsg = $("#no-beneficiaries-msg");
+
+        // Mostrar/ocultar según requiereCamposAdicionales
+        if (requiereCamposAdicionales) {
+          camposContainer.show();
+        }
+
+        // Mostrar/ocultar sección de beneficiarios
+        if (permiteBeneficiarios) {
+          wsContainer.show();
+          noBenefMsg.hide();
+        } else {
+          wsContainer.hide();
+          noBenefMsg.show();
+          $("#selected-beneficiaries-container").hide();
+        }
+        comboSelect.empty().append('<option value="">Seleccione una opción</option>');
+        $("#campo_adicional1").val('');
+        $("#campo_adicional2").val('');
+
+        // Mostrar/ocultar sección de beneficiarios
+        /* if (permiteBeneficiarios) {
+          $("#ws-response").show();
+          $("#no-beneficiaries-msg").hide();
+        } else {
+          $("#ws-response").hide();
+          $("#no-beneficiaries-msg").show();
+          $("#selected-beneficiaries-container").hide();
+        } */
+
+        // Ocultar/resetear combo
+        comboContainer.hide();
+        comboSelect.empty().append('<option value="">Seleccione una opción</option>');
+
+        if (idCombo > 0 && combosData[idCombo]) {
+          // Llenar el combo con opciones
+          combosData[idCombo].forEach(item => {
+            comboSelect.append(
+              $('<option></option>')
+              .val(item.idcb)
+              .text(item.detalle)
+            );
+          });
+
+          // Mostrar el contenedor
+          comboContainer.show();
+
+          // Actualizar etiqueta según el tipo de combo
+          const comboTypeLabels = {
+            27: "Tipo de flexible",
+            31: "Modalidad de trabajo",
+            9: "Tipo de ayuda"
+          };
+          // $("#comboLabel").text(comboTypeLabels[idCombo] || "Opciones Adicionales");
+        }
+      });
+
       $("#beneficio").on('change', function() {
         $("#beneficio option:selected").each(function() {
           idb = $(this).val();
@@ -1380,6 +1462,16 @@ if ($resultAct && $resultAct->num_rows > 0) {
       padding: 8px 12px;
     }
 
+    .select-beneficiary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #c9e6f3ff;
+      padding: 3px 3px;
+      border-radius: 4px;
+      border: 1px solid #bdd6f0ff;
+    }
+
     .remove-beneficiary {
       font-size: 1.2rem;
       line-height: 1;
@@ -1421,7 +1513,7 @@ if ($resultAct && $resultAct->num_rows > 0) {
           <div class="wizard-container">
             <div class="card wizard-card" data-color="blue" id="wizard">
               <form method="POST" id="formulario" action="guardaregistros.php" onsubmit="return enviado()" enctype="multipart/form-data">
-              <!-- <form method="POST" id="formulario" action="testForm.php" onsubmit="return enviado()" enctype="multipart/form-data"> -->
+                <!-- <form method="POST" id="formulario" action="testForm.php" onsubmit="return enviado()" enctype="multipart/form-data"> -->
 
                 <!--        You can switch ' data-color="green" '  with one of the next bright colors: "blue", "green", "orange", "red"          -->
 
@@ -1521,9 +1613,12 @@ if ($resultAct && $resultAct->num_rows > 0) {
                           <label>Actividad</label>
                           <select class="form-control" name="actividad" id="actividad">
                             <option value="">Seleccione actividad</option>
-                            <?php foreach ($actividades as $idBeneficio => $grupo): ?>
+                            <?php foreach ($actividades as $beneficio => $grupo): ?>
                               <?php foreach ($grupo as $actividad): ?>
-                                <option class="act-option" data-idb="<?= $idBeneficio ?>"
+                                <option class="act-option" data-idb="<?= $beneficio ?>"
+                                  data-idcombo="<?= $actividad['idCombo'] ?>"
+                                  data-beneficiarios="<?= $actividad['beneficiarios'] ?>"
+                                  data-campos-adicionales="<?= $actividad['campos_adicionales'] ?>"
                                   value="<?= $actividad['id'] ?>"
                                   style="display:none">
                                   <?= $actividad['nombre'] ?>
@@ -1532,8 +1627,11 @@ if ($resultAct && $resultAct->num_rows > 0) {
                             <?php endforeach; ?>
                           </select>
                           <?php if ($actividad['beneficiarios'] == 'Si'): ?>
-                            <div id="ws-response" class="mt-3 p-3 border rounded" style="margin-top: 2em; display: none;">
+                            <div id="ws-response" class="m-3 p-3 border rounded col-md-12" style="margin-top: 2em; display: none;">
                               <!-- Resultados del WS -->
+                            </div>
+                            <div id="no-beneficiaries-msg" class="mt-3 text-muted" style="display: none;">
+                              No es posible añadir beneficiarios para esta actividad
                             </div>
                             <div id="selected-beneficiaries-container" style="display:none;">
                               <h6>Beneficiarios seleccionados:</h6>
@@ -1542,6 +1640,31 @@ if ($resultAct && $resultAct->num_rows > 0) {
                           <?php else: ?>
                             <span class="mt-3">No es posible añadir beneficiarios para esta actividad</span>
                           <?php endif; ?>
+                        </div>
+                      </div>
+                      <div class="row" id="comboContainer" style="display:none; margin-top:15px; margin-left:0.5em;">
+                        <div class="col-sm-7">
+                          <div class="form-group">
+                            <label id="comboLabel">Combos:</label>
+                            <select class="form-control" name="comboSelect" id="comboSelect"></select>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div id="camposAdicionalesContainer" style="display: none; margin-top: 15px;">
+                      <div class="row">
+                        <div class="col-sm-6">
+                          <div class="form-group">
+                            <label>Campo Adicional 1</label>
+                            <input type="text" class="form-control" name="campo_adicional1" id="campo_adicional1">
+                          </div>
+                        </div>
+                        <div class="col-sm-6">
+                          <div class="form-group">
+                            <label>Campo Adicional 2</label>
+                            <input type="text" class="form-control" name="campo_adicional2" id="campo_adicional2">
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -2018,7 +2141,7 @@ if ($resultAct && $resultAct->num_rows > 0) {
 
             if (data.total > 0) {
               html += `<div class="mt-3">
-                        <h5 class="text-info">Beneficiarios registrados (${data.total}):</h5>
+                        <h5 class="text-primary">Beneficiarios registrados (${data.total}):</h5>
                         <ul class="list-group">`;
 
               data.beneficiarios.forEach(b => {
@@ -2053,16 +2176,63 @@ if ($resultAct && $resultAct->num_rows > 0) {
                   default:
                     break;
                 }
+
+                switch (b.tipoDocumentoBen) {
+                  case 'CO1C':
+                    b.tipoDocumentoBen = 'Cédula de Ciudadanía';
+                    break;
+                  case 'CO1D':
+                    b.tipoDocumentoBen = 'Carnet Diplomático';
+                    break;
+                  case 'CO1E':
+                    b.tipoDocumentoBen = 'Cédula de Extranjería';
+                    break;
+                  case 'CO1L':
+                    b.tipoDocumentoBen = 'Registro Civil';
+                    break;
+                  case 'CO1N':
+                    b.tipoDocumentoBen = 'NIT';
+                    break;
+                  case 'CO1P':
+                    b.tipoDocumentoBen = 'Pasaporte';
+                    break;
+                  case 'CO1R':
+                    b.tipoDocumentoBen = 'Salvoconducto de Permanencia';
+                    break;
+                  case 'CO1S':
+                    b.tipoDocumentoBen = 'Sin Identificación del Exterior';
+                    break;
+                  case 'CO1T':
+                    b.tipoDocumentoBen = 'Tarjeta de Identidad ';
+                    break;
+                  case 'CO1V':
+                    b.tipoDocumentoBen = 'Permiso Especial de Permanencia';
+                    break;
+                  case 'CO1X':
+                    b.tipoDocumentoBen = 'Tarjeta de Extranjería';
+                    break;
+                  case 'CO1Y':
+                    b.tipoDocumentoBen = 'Permiso por Protección Temporal';
+                    break;
+                  default:
+                    break;
+                }
+
                 const uniqueId = `benef-${b.documento}`;
                 html += `
-                        <div class="form-check">
-                            <input type="checkbox" class="form-check-input beneficiary-checkbox" 
-                                   id="${uniqueId}" value="${b.documento}" 
-                                   data-name="${b.nombre}" data-parentesco="${b.parentesco}">
-                            <label class="form-check-label" for="${uniqueId}">
-                                ${b.nombre} (${b.documento}) - ${b.parentesco}
-                            </label>
-                        </div>`;
+                        <div class="form-check border rounded shadow-sm bg-light d-flex align-items-start gap-1">
+                          <input type="checkbox" class="form-check-input mt-1 beneficiary-checkbox" 
+                                id="${uniqueId}" value="${b.documento}" 
+                                data-name="${b.nombre}" data-parentesco="${b.parentesco}" data-tipodocumentoben="${b.tipoDocumentoBen}" data-catsalarial="${b.catSalarial}">
+
+                          <label class="form-check-label" for="${uniqueId}">
+                            <div class="select-beneficiary mb-2 p-2 border rounded shadow-sm bg-light">
+                              <h6 class="text-success-emphasis">${b.nombre}</h6><br>
+                              <small>${b.tipoDocumentoBen} <br> ${b.documento}</small><br>
+                              <span class="badge text-white" bg-gray bg-opacity-25>${b.parentesco}</span>
+                            </div>
+                          </label>
+                      </div>`;
               });
 
               html += `</div>
@@ -2105,6 +2275,8 @@ if ($resultAct && $resultAct->num_rows > 0) {
         const doc = checkbox.value;
         const name = checkbox.dataset.name;
         const parentesco = checkbox.dataset.parentesco;
+        const catSalarial = checkbox.dataset.catsalarial;
+        const tipoDocumentoBen = checkbox.dataset.tipodocumentoben;
 
         // Crear campos ocultos para el formulario
         selectedList.innerHTML += `
@@ -2113,6 +2285,8 @@ if ($resultAct && $resultAct->num_rows > 0) {
                     <input type="hidden" name="beneficiarios[${index}][documento]" value="${doc}">
                     <input type="hidden" name="beneficiarios[${index}][nombre]" value="${name}">
                     <input type="hidden" name="beneficiarios[${index}][parentesco]" value="${parentesco}">
+                    <input type="hidden" name="beneficiarios[${index}][catSalarial]" value="${catSalarial}">
+                    <input type="hidden" name="beneficiarios[${index}][tipoDocumentoBen]" value="${tipoDocumentoBen}">
                     <button type="button" class="btn btn-sm btn-danger remove-beneficiary">×</button>
                 </div>
             `;

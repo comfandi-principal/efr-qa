@@ -56,9 +56,12 @@ if ($response) {
     foreach ($xml->xpath('//pacs') as $pac) {
         if (!empty(trim((string)$pac->PACNumeroDocumento))) {
             $beneficiarios[] = [
+                'tipoDocumentoBen' => (string)$pac->PACTipoDocumento,
                 'documento' => (string)$pac->PACNumeroDocumento,
                 'nombre' => trim((string)$pac->PACPrimerNombre . ' ' . $pac->PACPrimerApellido),
-                'parentesco' => (string)$pac->DescripcionParentesco
+                'parentesco' => (string)$pac->Parentesco,
+                'catSalarial' => (string)$pac->PACCategoriaSalarial
+
             ];
         }
     }

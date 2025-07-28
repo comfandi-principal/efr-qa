@@ -85,9 +85,9 @@
                     <li class="dropdown-submenu">
                       <a class="dropdown-item dropdown-toggle" href="#"><?php echo $m; ?></a>
                       <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="cargaMasivaColaboradores.php">Carga masiva de colaboradores</a>
-                        </li>
-                        <li><a class="dropdown-item" href="logEnvioCorreos.php">Log envío de correos</a></li>
+                        <li><a class="dropdown-item" href="../cargaMasivaColaboradores.php">Carga masiva de colaboradores</a></li>
+                        <li><a class="dropdown-item" href="../cargaMasivaBeneficios.php">Carga Masiva Beneficios</a></li>
+                        <li><a class="dropdown-item" href="./logEnvioCorreos.php">Log envío de correos</a></li>
                       </ul>
                     </li>
                   <?php } else { ?>

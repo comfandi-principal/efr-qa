@@ -23,11 +23,10 @@ switch ($action) {
         
     case 'update':
         actualizarActividad($crud);
-        break;
-        
-    case 'delete':
+        break; 
+    /* case 'delete':
         eliminarActividad($crud);
-        break;
+        break; */
 
     default:
         header('Location: ../actividades.php');
@@ -40,14 +39,14 @@ function crearActividad($crud) {
     // Asignar valores
     $actividad->setNombre($_POST['inputName'] ?? '');
     $actividad->setGrupo($_POST['grupo'] ?? '');
-    $actividad->setTipo($_POST['tipoEvento'] ?? '');
+    $actividad->setBeneficio($_POST['beneficio'] ?? 0);
     $actividad->setBeneficiarios($_POST['beneficiarios'] ?? '');
-    $actividad->setComentarios($_POST['comentario'] ?? '');
     $actividad->setFechaInicio($_POST['fechaInicio'] ?? '');
     $actividad->setFechaFin($_POST['fechaFin'] ?? '');
-    $actividad->setIdBeneficio($_POST['beneficio'] ?? 0);
-    $actividad->setIdConvocatoria($_POST['convocatoria'] ?? 0);
     $actividad->setEstado($_POST['estado'] ?? 'Activo');
+    $camposAdicionales = isset($_POST['campos_adicionales']) ? 1 : 0;
+    $actividad->setCamposAdicionales($camposAdicionales);
+    $actividad->setIdCombo($_POST['idCombo'] ?? '');
     
     // Manejar archivo adjunto
     $adjuntosPath = '';
@@ -58,7 +57,7 @@ function crearActividad($crud) {
         }
         
         $fileExtension = pathinfo($_FILES['archivo']['name'], PATHINFO_EXTENSION);
-        $fechaHora = date('d-m-Y_H-i-s'); // Formato: 05-07-2025_15-45-34
+        $fechaHora = date('d-m-Y_H-i-s');
         $newFilename = uniqid() . '_' . $fechaHora . '.' . $fileExtension;
         
         $uploadFile = $uploadDir . $newFilename;
@@ -71,26 +70,26 @@ function crearActividad($crud) {
     
     if ($crud->crearActividad($actividad)) {
         header('Location: ../actividades.php?success=1');
-    } else {
+    } /* else {
         header('Location: ../Views/crearActividad.php?error=1');
-    }
+    } */
     exit;
 }
 
 function actualizarActividad($crud) {
     $actividad = new Actividad();
     $actividad->setId($_POST['id']);
-    $actividad->setNombre($_POST['inputName']);
-    $actividad->setGrupo($_POST['grupo']);
-    $actividad->setTipo($_POST['tipoEvento']);
-    $actividad->setBeneficiarios($_POST['beneficiarios']);
-    $actividad->setComentarios($_POST['comentario']);
-    $actividad->setFechaInicio($_POST['fechaInicio']);
-    $actividad->setFechaFin($_POST['fechaFin']);
-    $actividad->setIdBeneficio($_POST['beneficio']);
-    $actividad->setIdConvocatoria($_POST['convocatoria']);
-    $actividad->setEstado($_POST['estado']);
-    
+    $actividad->setNombre($_POST['inputName'] ?? '');
+    $actividad->setGrupo($_POST['grupo'] ?? '');
+    $actividad->setBeneficio($_POST['beneficio'] ?? 0);
+    $actividad->setBeneficiarios($_POST['beneficiarios'] ?? '');
+    $actividad->setFechaInicio($_POST['fechaInicio'] ?? '');
+    $actividad->setFechaFin($_POST['fechaFin'] ?? '');
+    $actividad->setEstado($_POST['estado'] ?? 'Activo');
+    $camposAdicionales = isset($_POST['campos_adicionales']) ? 1 : 0;
+    $actividad->setCamposAdicionales($camposAdicionales);
+    $actividad->setIdCombo($_POST['idCombo'] ?? '');
+
     // Obtener actividad actual para el archivo
     $actividadActual = $crud->buscarPorId($_POST['id']);
     
@@ -120,13 +119,13 @@ function actualizarActividad($crud) {
     
     if ($crud->actualizarActividad($actividad)) {
         header('Location: ../actividades.php?success=1');
-    } else {
+    } /* else {
         header('Location: ../Views/editarActividad.php?id=' . $_POST['id'] . '&error=1');
-    }
+    } */
     exit;
 }
 
-function eliminarActividad($crud) {
+/* function eliminarActividad($crud) {
     $id = $_GET['id'] ?? 0;
     if ($id) {
         // Obtener actividad para eliminar archivo adjunto
@@ -144,4 +143,4 @@ function eliminarActividad($crud) {
         header('Location: ../actividades.php?error=1');
     }
     exit;
-}
+} */
