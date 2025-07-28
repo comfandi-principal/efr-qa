@@ -588,10 +588,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (finalProgress >= 100) {
                   clearInterval(finalInterval);
 
-                  // Manejar respuesta - NUEVA IMPLEMENTACIÓN
-                  if (response.status === "success" ||
-                    response.status === "error"
-                  ) {
+                  // Manejar respuesta
+                  if (response.status === "success" || response.status === "error") {
                     // Construir tabla de resumen
                     let summaryHtml = `
                                         <div class="table-responsive mt-3">
@@ -606,23 +604,21 @@ document.addEventListener("DOMContentLoaded", function () {
                                                     <tr>
                                                         <td>Nuevos registros creados</td>
                                                         <td class="text-center">${
-                                                          response.summary
-                                                            .new || 0
-                                                        }</td>
+                                                          response.summary.new || 0}
+                                                        </td>
                                                     </tr>
                                                     <tr>
                                                         <td>Registros actualizados</td>
                                                         <td class="text-center">${
-                                                          response.summary
-                                                            .updated || 0
-                                                        }</td>
+                                                          response.summary.updated || 0}
+                                                        </td>
                                                     </tr>
                                                     <tr>
                                                         <td>Registros duplicados (sin cambios)</td>
                                                         <td class="text-center">${
                                                           response.summary
-                                                            .duplicates || 0
-                                                        }</td>
+                                                            .duplicates || 0}
+                                                        </td>
                                                     </tr>
                                                     <tr>
                                                         <td>Errores durante la carga</td>
@@ -892,3 +888,13 @@ document.addEventListener("DOMContentLoaded", function () {
   }, 100);
 }
 });
+
+// Genera descarga de CSV de ejemplo
+function descargaPlantilla() {
+  const enlace = document.createElement("a");
+  enlace.href = "archivos/plantilla_cargue_masivo.csv";
+  enlace.download = "plantilla_cargue_masivo.csv";
+  document.body.appendChild(enlace);
+  enlace.click();
+  document.body.removeChild(enlace);
+}
