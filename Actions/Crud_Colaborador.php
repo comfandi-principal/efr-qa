@@ -1,6 +1,7 @@
 <?php
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
+date_default_timezone_set('America/Bogota'); 
 
 require_once('../Models/Colaborador.php');
 
@@ -81,7 +82,8 @@ class CrudColaborador
     public function actualizarColaborador($colaborador, $codigoOriginal)
     {
         $sql = sprintf(
-            "UPDATE colaboradores SET codigo = '%s', cedula = '%s', nombres = '%s', cargo = '%s', direccion = '%s', gerencia = '%s', jefatura = '%s', coordinacion = '%s', codcargo = '%s', contrasena = '%s', correo = '%s'
+            "UPDATE colaboradores SET codigo = '%s', cedula = '%s', nombres = '%s', cargo = '%s', direccion = '%s', gerencia = '%s', jefatura = '%s', 
+            coordinacion = '%s', fecha = '%s', codcargo = '%s', contrasena = '%s', correo = '%s'
             WHERE codigo = '%s'",
             $this->conexion->real_escape_string($colaborador->getCodigo()),
             $this->conexion->real_escape_string($colaborador->getCedula()),
@@ -91,6 +93,7 @@ class CrudColaborador
             $this->conexion->real_escape_string($colaborador->getGerencia()),
             $this->conexion->real_escape_string($colaborador->getJefatura()),
             $this->conexion->real_escape_string($colaborador->getCoordinacion()),
+            $this->conexion->real_escape_string($colaborador->getFecha()),
             $this->conexion->real_escape_string($colaborador->getCodCargo()),
             $this->conexion->real_escape_string($colaborador->getContrasena()),
             $this->conexion->real_escape_string($colaborador->getCorreo()),
@@ -104,15 +107,8 @@ class CrudColaborador
     public function crearColaborador($colaborador)
     {
         $sql = sprintf(
-            "INSERT INTO colaboradores (
-                codigo, cedula, nombres, cargo, direccion, 
-                gerencia, jefatura, coordinacion, tipo, 
-                codcargo, estado, jefe, contrasena, correo, menu
-            ) VALUES (
-                '%s', '%s', '%s', '%s', '%s', 
-                '%s', '%s', '%s', 1, 
-                '%s', 'A', 0, '%s', '%s', 1
-            )",
+            "INSERT INTO colaboradores (codigo, cedula, nombres, cargo, direccion, gerencia, jefatura, coordinacion, fecha, tipo, codcargo, 
+            estado, jefe, contrasena, correo, menu) VALUES ('%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', 1, '%s', 'A', 0, '%s', '%s', 1)",
             $this->conexion->real_escape_string($colaborador->getCodigo()),
             $this->conexion->real_escape_string($colaborador->getCedula()),
             $this->conexion->real_escape_string($colaborador->getNombres()),
@@ -121,6 +117,7 @@ class CrudColaborador
             $this->conexion->real_escape_string($colaborador->getGerencia()),
             $this->conexion->real_escape_string($colaborador->getJefatura()),
             $this->conexion->real_escape_string($colaborador->getCoordinacion()),
+            $this->conexion->real_escape_string($colaborador->getFecha()),
             $this->conexion->real_escape_string($colaborador->getCodCargo()),
             $this->conexion->real_escape_string($colaborador->getContrasena()),
             $this->conexion->real_escape_string($colaborador->getCorreo())
