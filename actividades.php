@@ -166,7 +166,7 @@ $errorMessage = $_GET['error'] ?? null;
                                                                     </button>
                                                                     <button type="button" class="btn btn-sm btn-danger" 
                                                                             onclick="eliminarActividad(<?= $actividad['id'] ?>)">
-                                                                        <i class="fas fa-trash"></i> Eliminar
+                                                                        <i class="fa-solid fa-ban"></i> Inactivar
                                                                     </button>
                                                                 </td>
                                                             </tr>
