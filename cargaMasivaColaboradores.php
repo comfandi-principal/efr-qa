@@ -4,7 +4,7 @@ ini_set('display_errors', 1);
 date_default_timezone_set("America/Lima");
 session_start();
 
-$rol = $_SESSION['rol'] ?? null;
+$rol = $_SESSION['rol'];
 
 if ($rol == 2) {
 ?>
@@ -29,7 +29,6 @@ if ($rol == 2) {
     <link href="assets/css/main.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
-
 <body>
     <nav class="navbar navbar-default navbar-fixed-top">
         <?php include('nav.php'); ?>
@@ -42,18 +41,34 @@ if ($rol == 2) {
                         <div class="card wizard-card" data-color="blue" id="wizard">
                             <div class="card-header">
                                 <h3><i class="fas fa-cloud-upload-alt me-2"></i>&nbsp;Carga masiva colaboradores</h3>
-                                <p class="mb-0">Carga información de colaboradores de forma rápida y segura</p>
+                                <p class="mb-0">Sube información de colaboradores de forma rápida y segura</p>
                             </div>
-                            <form method="POST" id="formCargaMasiva" action="controllers/procesar_carga.php" enctype="multipart/form-data">
+                            <form method="POST" id="formCargaMasiva" action="Controllers/procesar_carga.php" enctype="multipart/form-data">
                                 <div class="card-body">
                                     <div class="mb-4">
+                                        <!-- Área de alerta de errores globales -->
+                                        <div class="alert-container" id="globalAlertContainer" style="display: none;">
+                                            <div class="alert alert-danger" role="alert">
+                                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                                <span id="globalAlertText"></span>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Área de alerta para errores de validación -->
+                                        <div class="alert-container" id="validationAlertContainer" style="display: none;">
+                                            <div class="alert alert-danger" role="alert">
+                                                <i class="fas fa-exclamation-circle me-2"></i>
+                                                <span id="validationAlertText"></span>
+                                            </div>
+                                        </div>
+                                        
                                         <div class="drop-area" id="dropArea">
                                             <i class="fas fa-file-csv"></i>
                                             <h4>Arrastra y suelta tu archivo CSV aquí</h4>
-                                            <p class="text-muted">o haz clic para buscar en tu dispositivo</p>
+                                            <p class="text-muted">o haz clic para buscar en tu equipo</p>
                                             <input type="file" id="fileInput" class="file-input" name="archivo" accept=".csv">
                                         </div>
-                                        <div class="file-info" id="fileInfo">
+                                        <div class="file-info mb-2" id="fileInfo">
                                             <div class="d-flex align-items-center">
                                                 <i class="fas fa-file-csv fa-2x me-3 text-primary"></i>
                                                 <div>
@@ -99,7 +114,6 @@ if ($rol == 2) {
                                                 </div>
                                                 <div class="status-info">
                                                     <span id="statusText">Iniciando...</span>
-                                                    <span id="statusCount">0/0 registros</span>
                                                 </div>
                                             </div>
                                             
@@ -110,7 +124,7 @@ if ($rol == 2) {
                                                 </table>
                                             </div>
                                         </div>
-                                        <button type="button" class="btn-sm" onclick="descargaPlantilla()">
+                                        <button type="button" class="btn-sm mt-3" onclick="descargaPlantilla()">
                                             <i class="fa-solid fa-file-csv me-2"></i>&nbsp;Descarga plantilla
                                         </button>
                                     </div>
