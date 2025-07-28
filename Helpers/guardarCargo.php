@@ -28,7 +28,9 @@ try {
     $idc = $mapTipoToIdc[$tipoCargo];
 
     // Obtener conexión PDO
-    global $conexion;
+    // global $conexion;
+    $conexion;
+
     $crudJeranquia = new CrudJeranquia($conexion);
 
     // Insertar nuevo cargo

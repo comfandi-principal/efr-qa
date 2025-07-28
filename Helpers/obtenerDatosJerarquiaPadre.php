@@ -17,7 +17,8 @@ $mapTipoToIdc = [
 ];
 
 try {
-    global $conexion;
+    $conexion;
+
     $crudJeranquia = new CrudJeranquia($conexion);
 
     // Obtener acción
