@@ -2,6 +2,8 @@
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 session_start();
+set_time_limit(300); // 5 minutos
+ini_set('memory_limit', '512M');
 header('Content-Type: application/json');
 
 /* ======================================================
@@ -10,6 +12,7 @@ header('Content-Type: application/json');
 require_once("../conecta.php");
 require_once '../Models/Colaborador.php';
 require_once '../Actions/Crud_Colaborador.php';
+require_once '../Services/EmailService.php';
 
 $response = [
     'status' => 'error',
@@ -202,7 +205,7 @@ try {
             $progress = [
                 'total' => $totalRows,
                 'processed' => $rowCount,
-                'status' => 'processing',
+                'status' => 'Procesando',
                 'message' => "Validados $rowCount/$totalRows registros"
             ];
             $_SESSION['upload_progress'] = $progress;
@@ -321,13 +324,8 @@ try {
                     $colabActualizar->setCodCargo($row['codigo lider']);
                     $colabActualizar->setCorreo($row['correo']);
 
-                    // Actualizar contraseña solo si cambió
-                    if ($passwordCambiada) {
-                        $hashedPassword = password_hash($row['contrasena'], PASSWORD_DEFAULT);
-                        $colabActualizar->setContrasena($hashedPassword);
-                    } else {
-                        $colabActualizar->setContrasena($colaboradorExistente['contrasena']);
-                    }
+                    // Actualizar contraseña 
+                    $colabActualizar->setContrasena($colaboradorExistente['contrasena']);
 
                     $rowsToUpdate[] = [
                         'colaborador' => $colabActualizar,
@@ -352,6 +350,9 @@ try {
         $response['summary']['new'] = count($newRows);
 
         // Insertar nuevos registros
+
+        $emailService = new EmailService($conexion);
+
         foreach ($newRows as $rowInfo) {
             $row = $rowInfo['data'];
             $rowNumber = $rowInfo['row_number'];
@@ -368,16 +369,35 @@ try {
             $colaborador->setCodCargo($row['codigo lider']);
             $colaborador->setCorreo($row['correo']);
 
-            $hashedPassword = password_hash($row['contrasena'], PASSWORD_DEFAULT);
+            // Guardar contraseña en claro para el correo
+            $contrasenaClara = $row['contrasena'];
+            // Encriptar según dominio - SOLO UNA VEZ
+            $dominio = explode('@', $row['correo'])[1] ?? '';
+            if ($dominio === 'comfandi.edu.co') {
+                $hashedPassword = md5($contrasenaClara);
+            } else {
+                $hashedPassword = password_hash($contrasenaClara, PASSWORD_DEFAULT);
+            }
+
             $colaborador->setContrasena($hashedPassword);
 
             if ($crud->crearColaborador($colaborador)) {
                 $insertedCount++;
+                $emailService->agregarACola($colaborador, $contrasenaClara);
+
             } else {
                 $errorMsg = "Fila $rowNumber: " . $conexion->error;
                 $insertErrors[] = $errorMsg;
                 $response['summary']['errors']++;
             }
+        }
+
+        // Procesar cola de correos después de insertar todos los registros
+        if ($insertedCount > 0) {
+            $resultadosCorreos = $emailService->procesarCola();
+
+            // Agregar resultados a la respuesta
+            $response['email_results'] = $resultadosCorreos;
         }
 
         // Actualizar registros existentes
