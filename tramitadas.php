@@ -102,6 +102,9 @@ $result1 = $conexion ->query("SELECT idb,beneficio
 							if($filter > 0){
 
 								if ($rol >= 1) {
+									 /* ============================ ❗Importante ❗==================================
+									 ============== Se modificó esta consulta para mostrar ========================= 
+									 ===== el estado ('P' Pendiente, 'A' Aprobado, 'T' Tramitado (solicitado)) ===== */
 
 									$result = $conexion ->query("SELECT b.beneficio grupo,s.beneficio codb,b1.beneficio,s.fecha,duracion,
 										                                CASE when unidadmedida = 'H' then 'Horas'
@@ -110,7 +113,8 @@ $result1 = $conexion ->query("SELECT idb,beneficio
 										                                observacion2 as observacion,fechasolicitud,
 																		CASE when s.estado = 'P' then 'Pendiente'
 																		     when s.estado = 'A' then 'Aprobado'
-																			 when s.estado = 'R' then 'Rechazado' end estado,s.ids,
+																			 when s.estado = 'R' then 'Rechazado'
+																			 when s.estado = 'T' then 'Tramitado (Solicitado)' end estado,s.ids,
 																		nombres,cedula,s.codigo,telefono,fechaaprob,calificacion
 																   FROM solicitud s
 																  INNER JOIN beneficios b ON s.grupo = b.idb
