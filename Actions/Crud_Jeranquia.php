@@ -77,10 +77,14 @@ class CrudJeranquia
     }
 
     /* =================== Crear nuevo cargo ===================== */
-    public function crearJeranquia($nombre, $idc)
+    public function crearJeranquia($nombre, $idc, $referencia = 0)
     {
         $nombreEscapado = $this->conexion->real_escape_string($nombre);
-        $sql = "INSERT INTO jeranquia (descripcion, tipo, estado) VALUES (UPPER('$nombreEscapado'), $idc, 'Activo')";
+        $referencia = (int)$referencia;
+
+        $sql = "INSERT INTO jeranquia (descripcion, tipo, referencia, estado) 
+            VALUES (UPPER('$nombreEscapado'), $idc, $referencia, 'Activo')";
+
         if (!$this->conexion->query($sql)) {
             throw new Exception("Error al crear el cargo: " . $this->conexion->error);
         }
