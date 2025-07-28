@@ -18,6 +18,25 @@ $beneficios = $crud->obtenerBeneficios();
 $convocatorias = $crud->obtenerConvocatorias();
 $actividades = $crud->listarTodo();
 
+$idb = isset($_POST['idb']) ? (int)$_POST['idb'] : 0;
+
+$query = "SELECT id, nombre 
+          FROM actividades 
+          WHERE idBeneficio = $idb";
+
+$result = $conexion->query($query);
+
+$options = '<option value="">Seleccione actividad</option>';
+
+if ($result && $result->num_rows > 0) {
+    while($row = $result->fetch_assoc()) {
+        $options .= "<option value='".$row['id']."'>".$row['nombre']."</option>";
+    }
+}
+
+echo $options;
+
+
 $beneficiosArray = [];
 while ($beneficio = $beneficios->fetch_assoc()) {
     $beneficiosArray[$beneficio['idb']] = $beneficio['beneficio'];

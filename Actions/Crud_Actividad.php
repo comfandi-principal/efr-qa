@@ -113,7 +113,7 @@ class CrudActividad
     /* ================== Obtener beneficios ===================== */
     public function obtenerBeneficios()
     {
-        $sql = "SELECT idb, beneficio FROM beneficios";
+        $sql = "SELECT idb, beneficio FROM beneficios WHERE referencia > 0";
         return $this->conexion->query($sql);
     }
 

@@ -17,6 +17,9 @@
   $coordina = mysqli_real_escape_string($conexion,(strip_tags($_POST["coordina"],ENT_QUOTES)));
   $grupo = mysqli_real_escape_string($conexion,(strip_tags($_POST["grupo"],ENT_QUOTES)));
   $beneficio = mysqli_real_escape_string($conexion,(strip_tags($_POST["beneficio"],ENT_QUOTES)));
+  /* ========== Nuevo campo =============== */
+  $actividad = mysqli_real_escape_string($conexion,(strip_tags($_POST["actividad"],ENT_QUOTES)));
+ /* ========================================== */
   $fecha = mysqli_real_escape_string($conexion,(strip_tags($_POST["fecha"],ENT_QUOTES)));
   $duracion = mysqli_real_escape_string($conexion,(strip_tags($_POST["duracion"],ENT_QUOTES)));
   $unidadmedida = mysqli_real_escape_string($conexion,(strip_tags($_POST["unidadmedida"],ENT_QUOTES)));
@@ -195,7 +198,7 @@ if ($ban == 0) {
       }
   
 
-      $cons = "CALL GHINSSOL('$codigo','$grupo','$beneficio','$fecha','$duracion','$unidadmedida',
+      $cons = "CALL GHINSSOL('$codigo','$grupo','$beneficio', '$actividad', '$fecha','$duracion','$unidadmedida',
                                   '$observacion','$aprob','$tel','$fechafin','$monto','$mod','$frecia','$dest_path','$tipoc',
                                   '$beneficiario','$docben','$escolaridad','$parentesco','$dest_path1','$totalrec','$fechareg')";
 
