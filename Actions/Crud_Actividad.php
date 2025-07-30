@@ -141,10 +141,11 @@ class CrudActividad
     }
 
     /* ====================== CRUD Eliminar (Inhabilitar) ===================== */
-    /* public function eliminarActividad($id)
+    public function eliminarActividad($id)
     {
         $safeId = $this->conexion->real_escape_string($id);
-        $sql = "UPDATE actividades SET estado = 'Inactivo' WHERE id = '$safeId'";
+        // $sql = "UPDATE actividades SET estado = 'Inactivo' WHERE id = '$safeId'";
+        $sql = "DELETE FROM actividades WHERE id = '$safeId'";
         return $this->conexion->query($sql);
-    } */
+    } 
 }

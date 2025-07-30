@@ -165,17 +165,14 @@ $errorMessage = $_GET['error'] ?? null;
                                                                         <?php endif; ?>
                                                                     </td>
                                                                     <td style="vertical-align: middle">
-                                                                        <?php if ($actividad['estado'] == 'Activo'): ?>
-                                                                        <button type="button" class="btn btn-sm btn-danger"
+                                                                    <button type="button" class="btn btn-sm btn-warning" 
                                                                         onclick="editarActividad(<?= $actividad['id'] ?>)">
-                                                                        <i class="fas fa-edit"></i> Editar/Inhabiliar
+                                                                        <i class="fas fa-edit"></i> Editar
                                                                     </button>
-                                                                    <?php else: ?>
-                                                                        <button type="button" class="btn btn-sm btn-success"
-                                                                        onclick="editarActividad(<?= $actividad['id'] ?>)">
-                                                                        <i class="fas fa-edit"></i> Editar/Habilitar
+                                                                    <button type="button" class="btn btn-sm btn-danger" 
+                                                                        onclick="eliminarActividad(<?= $actividad['id'] ?>)">
+                                                                        <i class="fas fa-trash"></i> Eliminar
                                                                     </button>
-                                                                    <?php endif ?>
                                                                     </td>
                                                                 </tr>
                                                             <?php endforeach; ?>
@@ -201,6 +198,22 @@ $errorMessage = $_GET['error'] ?? null;
             window.location.href = 'Views/editarActividad.php?id=' + id;
         }
 
+        function eliminarActividad(id) {
+            Swal.fire({
+                title: '¿Estás seguro?',
+                text: "¡No podrás revertir esta acción!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Sí, eliminar',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = 'Controllers/actividadesController.php?action=delete&id=' + id;
+                }
+            });
+        }
         function eliminarActividad(id) {
             Swal.fire({
                 title: '¿Estás seguro?',

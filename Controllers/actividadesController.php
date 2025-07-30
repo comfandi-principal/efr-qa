@@ -24,9 +24,9 @@ switch ($action) {
     case 'update':
         actualizarActividad($crud);
         break; 
-    /* case 'delete':
+    case 'delete':
         eliminarActividad($crud);
-        break; */
+        break; 
 
     default:
         header('Location: ../actividades.php');
@@ -125,7 +125,7 @@ function actualizarActividad($crud) {
     exit;
 }
 
-/* function eliminarActividad($crud) {
+function eliminarActividad($crud) {
     $id = $_GET['id'] ?? 0;
     if ($id) {
         // Obtener actividad para eliminar archivo adjunto
@@ -143,4 +143,4 @@ function actualizarActividad($crud) {
         header('Location: ../actividades.php?error=1');
     }
     exit;
-} */
+} 

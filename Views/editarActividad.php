@@ -101,7 +101,7 @@ if (!$actividad) {
                                 </h3>
                             </div>
                             <div class="card-body">
-                                <form method="POST" id="formActividades" action="./Controllers/actividadesController.php" enctype="multipart/form-data">
+                                <form method="POST" id="formActividades" action="../Controllers/actividadesController.php" enctype="multipart/form-data">
                                     <input type="hidden" name="action" value="update">
                                     <input type="hidden" name="id" value="<?= $actividad['id'] ?>">
                                     <div class="form-grid">
