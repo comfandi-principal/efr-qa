@@ -25,7 +25,7 @@ class EmailService
 
     // ============== Para Producción ===================
 
-    /* private function inicializarMailer()
+    private function inicializarMailer()
     {
         $this->mailer = new PHPMailer(true);
         $this->mailer->SMTPDebug = 0;
@@ -37,11 +37,11 @@ class EmailService
         $this->mailer->setFrom('gestionefr@comfandi.com.co', 'Somos efr', true);
         $this->mailer->isHTML(true);
         $this->mailer->AllowEmpty = false;
-    } */
+    }
 
     // ============== Para Pruebas ===================
 
-    private function inicializarMailer()
+    /* private function inicializarMailer()
     {
         $this->mailer = new PHPMailer(true);
         $this->mailer->SMTPDebug = 3;
@@ -53,12 +53,12 @@ class EmailService
         $this->mailer->Port = 587;
         $this->mailer->SMTPSecure = 'tls';
         $this->mailer->SMTPAuth = true;
-        $this->mailer->Username = 'camilo.quirogam@gmail.com'; // Poner email (gmail) 
-        $this->mailer->Password = 'rsfh bsbl ottb kevs'; // Contraseña de aplicación (configurar en gmail)
+        $this->mailer->Username = ''; // Poner email (gmail) 
+        $this->mailer->Password = ''; // Contraseña de aplicación (configurar en gmail)
         $this->mailer->setFrom('gestionefr@comfandi.com.co', 'Somos efr', true);
         $this->mailer->isHTML(true);
         $this->mailer->AllowEmpty = false;
-    }
+    } */
 
 
     public function agregarACola(Colaborador $colaborador, $contrasenaClara)
