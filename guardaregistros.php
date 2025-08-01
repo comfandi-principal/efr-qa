@@ -15,37 +15,42 @@ function safe_value($value)
 }
 
 // Sanitizar y asignar valores con manejo de valores vacíos
-$codigo = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["codigo"])));
-$nombres = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["nombres"])));
-$direccion = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["direccion"])));
-$gerencia = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["gerencia"])));
-$jefatura = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["jefatura"])));
-$coordina = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["coordina"])));
-$grupo = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["grupo"])));
-$beneficio = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["beneficio"])));
-$actividad = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["actividad"])));
-$fecha = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["fecha"])));
-$duracion = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["duracion"])));
-$unidadmedida = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["unidadmedida"])));
-$observacion = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["observacion"])));
-$aprob = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["cargos"])));
-$tel = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["telefono"])));
-$fechafin = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["fechaf"])));
-$tipoc = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["tipoc"])));
-$monto = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["monto"])));
-$mod = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["mod"])));
-$frecia = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["frecia"])));
-$hora = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["horab"])));
-$njefe = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["njefe"])));
-$jefe = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["jefe"])));
-$flexible = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["flexible"])));
-$beneficiario = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["nombreben"])));
-$docben = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["numdocben"])));
-$fechanac = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["edadben"])));
-$escolaridad = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["escolaridad"])));
-$parentesco = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["parentesco"])));
-$opcionper = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["opcionper"])));
-$jornada = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["jornada"])));
+$codigo = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["codigo"] ?? '')));
+$nombres = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["nombres"] ?? '')));
+$direccion = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["direccion"] ?? '')));
+$gerencia = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["gerencia"] ?? '')));
+$jefatura = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["jefatura"] ?? '')));
+$coordina = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["coordina"] ?? '')));
+$grupo = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["grupo"] ?? '')));
+$beneficio = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["beneficio"] ?? '')));
+$actividad = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["actividad"] ?? 'No Aplica actividad para este beneficio')));
+$fecha = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["fecha"] ?? '')));
+$duracion = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["duracion"] ?? '')));
+$unidadmedida = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["unidadmedida"] ?? '')));
+$observacion = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["observacion"] ?? '')));
+$aprob = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["cargos"] ?? '')));
+$tel = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["telefono"] ?? '')));
+$fechafin = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["fechaf"] ?? '')));
+$tipoc = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["tipoc"] ?? '')));
+$monto = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["monto"] ?? '')));
+$mod = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["mod"] ?? '')));
+$frecia = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["frecia"] ?? '')));
+$hora = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["horab"] ?? '')));
+$njefe = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["njefe"] ?? '')));
+$jefe = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["jefe"] ?? '')));
+$flexible = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["flexible"] ?? '')));
+$beneficiario = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["nombreben"] ?? '')));
+$docben = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["numdocben"] ?? '')));
+$fechanac = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["edadben"] ?? '')));
+$escolaridad = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["escolaridad"] ?? '')));
+$parentesco = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["parentesco"] ?? '')));
+$opcionper = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["opcionper"] ?? '')));
+$jornada = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["jornada"] ?? '')));
+$convocatoria = mysqli_real_escape_string($conexion, strip_tags(safe_value($_POST["convocatoria"] ?? '')));
+//$recorrido = mysqli_real_escape_string($conexion,(strip_tags($_POST["ruta"],ENT_QUOTES)));
+//$vehiculo = mysqli_real_escape_string($conexion,(strip_tags($_POST["vehiculo"],ENT_QUOTES)));
+//$cenco = mysqli_real_escape_string($conexion,(strip_tags($_POST["cenco"],ENT_QUOTES)));
+$fechareg = date("Y-m-d H:i");
 
 // Procesamiento de beneficiarios
 $beneficiariosArray = [];
@@ -104,12 +109,6 @@ $dest_path = safe_value($dest_path ?? '');
 $dest_path1 = safe_value($dest_path1 ?? '');
 $fechasol = safe_value($fechasol ?? date('Y-m-d')); // Valor por defecto para fecha
 
-//$recorrido = mysqli_real_escape_string($conexion,(strip_tags($_POST["ruta"],ENT_QUOTES)));
-//$vehiculo = mysqli_real_escape_string($conexion,(strip_tags($_POST["vehiculo"],ENT_QUOTES)));
-//$cenco = mysqli_real_escape_string($conexion,(strip_tags($_POST["cenco"],ENT_QUOTES)));
-
-
-
 //$nombreimg = $_FILES['image']['name']; //obtiene nombre del archivo
 //$archivo = $_FILES['image']['tmp_name']; //Contiene el Archivo
 
@@ -117,8 +116,7 @@ $ruta = "reportes";
 //$ruta = $ruta."/".$nombreimg; //   /images.nombre.jpg
 //move_uploaded_file($archivo,$ruta);
 
-
-
+$totalrec = 0; // Inicializar
 
 if (!isset($tel)) {
   $tel = "NA";
@@ -178,13 +176,14 @@ if ($beneficio == 34) {
   $docben = $cenco;
 }
 
+// Calcular edad correctamente
 if ($beneficio == 30 || $beneficio == 32) {
-  $fechanac =  new DateTime($fechanac);
-  $fecha_actual = new DateTime();
-  $diferencia = $fecha_actual->diff($fechanac);
-  $duracion = $diferencia->y;
+  $fechanac = new DateTime($fechanac);
+  $hoy = new DateTime();
+  $duracion = $hoy->diff($fechanac)->y;
   $unidadmedida = 'A';
 }
+
 if (!isset($tipoc)) {
   $tipoc = "";
 }
@@ -243,11 +242,24 @@ if ($ban == 0) {
     $aprob = 0;
   }
 
-  $cons = "CALL GHINSSOL_2('$codigo','$grupo','$beneficio','$actividad','$fecha','$duracion','$unidadmedida','$observacion', '$fechasol','$aprob','$tel', '$fechafin', '$monto',
-  '$mod', '$frecia','$dest_path','','','','','', '$dest_path1','$campo_adicional1','$campo_adicional2')";
+  /* if ($grupo == 3 && $beneficio == 30 ) {
+    $cons = "CALL GHINSSOL_2('$codigo','$grupo','$beneficio','$actividad','$fecha','$duracion','$unidadmedida',
+    '$observacion', '$fechareg','$aprob','$tel', '$fechafin', '$monto', '$mod', '$frecia','$dest_path'
+    ,'$tipoc','$nombreBeneficiarios','$documentoBeneficiarios','$escolaridad','$parentescoBeneficiarios', '$dest_path1','$campo_adicional1','$campo_adicional2')";
+  } else {
+    $cons = "CALL GHINSSOL_2('$codigo','$grupo','$beneficio','$actividad','$fecha','$duracion','$unidadmedida',
+    '$observacion', '$fechareg','$aprob','$tel', '$fechafin', '$monto', '$mod', '$frecia','$dest_path'
+    ,'','','','','', '$dest_path1','$campo_adicional1','$campo_adicional2')";
+  }
+ */
+
+  $cons = "CALL GHINSSOL_2('$codigo','$grupo','$beneficio','$actividad','$fecha','$duracion','$unidadmedida',
+    '$observacion', '$fechareg','$aprob','$tel', '$fechafin', '$monto', '$mod', '$frecia','$dest_path'
+    ,'$tipoc','$nombreBeneficiarios','$documentoBeneficiarios','$escolaridad','$parentescoBeneficiarios', '$dest_path1','$campo_adicional1','$campo_adicional2')";
+    
 
   if (!$result = $conexion->query($cons)) {
-    //echo "Error: (" . $conexion->errno . ") " . $conexion->error;
+    echo "Error: (" . $conexion->errno . ") " . $conexion->error;
     $ms = 3;
     header("Location: seguimiento.php?r=" . $ms);
     exit;
@@ -303,7 +315,7 @@ if ($ban == 0) {
         exit;
       }
     } else {
-      //echo "Se presento un error al registrar el beneficio";
+      echo "Se presento un error al registrar el beneficio";
       $ms = 3;
       header("Location: seguimiento.php?r=" . $ms);
       exit;

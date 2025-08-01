@@ -92,7 +92,7 @@ $result1 = $conexion ->query("SELECT idb,beneficio
 
 					<script>
 						Swal.fire(
-									'Su solicitud no puedo ser creada',
+									'Su solicitud no pudo ser creada',
 									'Informe al administrador del sistema ..',
 									'error'
 								)

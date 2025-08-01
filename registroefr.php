@@ -5,7 +5,7 @@ session_start();
 
 include("conecta.php");
 $cli = $_SESSION['cli'];
-echo $cli;
+// echo $cli;
 $tipo = $_SESSION['tipo'];
 $rol = $_SESSION['rol'];
 
@@ -1778,18 +1778,18 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
 
                       <div class="col-sm-5" id="beneficiario" style="display: none">
                         <div class="form-group">
-                          <label id='lesc' style="display: none">Nombres beneficiario</label>
-                          <label id='ldifc' style="display: none">Nombre del familiar</label>
-                          <label id='ldif' style="display: none">Nombre del familiar fallecido</label>
-                          <input type="text" name="nombreben" id="nombreben" class="form-control form-control-sm form-range">
+                          <label id='lesc' style="display: none"> <span class="text text-danger">*</span> Nombres beneficiario</label>
+                          <label id='ldifc' style="display: none"> <span class="text text-danger">*</span> Nombre del familiar</label>
+                          <label id='ldif' style="display: none"> <span class="text text-danger">*</span> Nombre del familiar fallecido</label>
+                          <input type="text" name="nombreben" id="nombreben" class="form-control form-control-sm form-range" required>
                         </div>
                       </div>
 
                       <div class="col-sm-3" id="docben" style="display: none">
                         <div class="form-group">
-                          <label>Doc beneficiario</label>
+                          <label><span class="text text-danger">*</span> Doc beneficiario</label>
                           <input type="number" name="numdocben" id="numdocben" class="form-control form-control-sm form-range"
-                            onblur="validabenef()">
+                            onblur="validabenef()" required>
                         </div>
                       </div>
 
