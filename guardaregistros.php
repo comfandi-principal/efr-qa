@@ -243,7 +243,7 @@ if ($ban == 0) {
     $aprob = 0;
   }
 
-  $cons = "CALL GHINSSOL_2('$codigo','$grupo','$beneficio','$actividad','$fecha','$duracion','$unidadmedida','$observacion', '$fechasol','$aprob','$aprob', '$fechafin', '$monto',
+  $cons = "CALL GHINSSOL_2('$codigo','$grupo','$beneficio','$actividad','$fecha','$duracion','$unidadmedida','$observacion', '$fechasol','$aprob','$tel', '$fechafin', '$monto',
   '$mod', '$frecia','$dest_path','','','','','', '$dest_path1','$campo_adicional1','$campo_adicional2')";
 
   if (!$result = $conexion->query($cons)) {

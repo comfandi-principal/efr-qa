@@ -10,7 +10,8 @@ if (empty($cc_colaborador) || empty($tipo_cc)) {
     exit;
 }
 
-$url = "http://kamet.comfandi.com.co:50000/XISOAPAdapter/MessageServlet?senderParty=&senderService=BS_VERIFICADOR_DE_DERECHOS_P&receiverParty=&receiverService=&interface=Verificador_convenios_Out&interfaceNamespace=urn:tcajas.adepcon.com:verificador_convenios:pscd_verificarderecho";
+// $url = "http://kamet.comfandi.com.co:50000/XISOAPAdapter/MessageServlet?senderParty=&senderService=BS_VERIFICADOR_DE_DERECHOS_P&receiverParty=&receiverService=&interface=Verificador_convenios_Out&interfaceNamespace=urn:tcajas.adepcon.com:verificador_convenios:pscd_verificarderecho";
+$url = "http://10.205.100.21:50000/XISOAPAdapter/MessageServlet?senderParty=&senderService=BS_VERIFICADOR_DE_DERECHOS_P&receiverParty=&receiverService=&interface=os_VERIFICADOR_DE_DERECHOS_PSCD_VerificarDerecho_SI&interfaceNamespace=urn:tcajas.adepcon.com:verificador_de_derechos:pscd_verificarderecho";
 
 $xml = <<<XML
 <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:urn="urn:tcajas.adepcon.com:verificador_de_derechos:pscd_verificarderecho">
