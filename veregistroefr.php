@@ -64,7 +64,9 @@
 
         $row1 = $result1 -> fetch_assoc();
 
-
+        $fech = $row1['fecha'];
+        $dt = new DateTime($fech);
+        $fechanw =  $dt->format("d/m/Y H:i");
 
  ?>
 <!doctype html>
@@ -643,7 +645,7 @@
 																	<div class="col-sm-3" id="fec">
 																			<div class="form-group">
 																					<label>Fecha</label>
-																					<input type="text" class="form-control" name="fecha" id="fecha" value="<?php echo $row1['fecha'];?>" readonly>
+																					<input type="text" class="form-control" name="fecha" id="fecha" value="<?php echo  $fechanw; ?>" readonly>
 																			</div>
 																	</div>
 

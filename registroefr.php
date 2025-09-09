@@ -261,8 +261,6 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
               document.getElementById('carga1').style.display = 'none';
               document.getElementById('ljefe').style.display = 'none';
               document.getElementById('convoca').style.display = 'none';
-              document.getElementById('recorrido').style.display = 'none';
-              document.getElementById('recorrido1').style.display = 'none';
               document.getElementById('tipov').style.display = 'none';
               document.getElementById('numcenco').style.display = 'none';
               document.getElementById('ldifc').style.display = 'none';
@@ -295,8 +293,6 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
               document.getElementById('carga1').style.display = 'none';
               document.getElementById('ljefe').style.display = 'none';
               document.getElementById('convoca').style.display = 'none';
-              document.getElementById('recorrido').style.display = 'none';
-              document.getElementById('recorrido1').style.display = 'none';
               document.getElementById('tipov').style.display = 'none';
               document.getElementById('numcenco').style.display = 'none';
               document.getElementById('ldifc').style.display = 'none';
@@ -329,8 +325,6 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
               document.getElementById('carga1').style.display = 'none';
               document.getElementById('ljefe').style.display = 'block';
               document.getElementById('convoca').style.display = 'none';
-              document.getElementById('recorrido').style.display = 'none';
-              document.getElementById('recorrido1').style.display = 'none';
               document.getElementById('tipov').style.display = 'none';
               document.getElementById('numcenco').style.display = 'none';
               document.getElementById('ldifc').style.display = 'none';
@@ -362,8 +356,6 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
               document.getElementById('carga1').style.display = 'none';
               document.getElementById('ljefe').style.display = 'block';
               document.getElementById('convoca').style.display = 'none';
-              document.getElementById('recorrido').style.display = 'none';
-              document.getElementById('recorrido1').style.display = 'none';
               document.getElementById('tipov').style.display = 'none';
               document.getElementById('numcenco').style.display = 'none';
               document.getElementById('ldifc').style.display = 'none';
@@ -402,8 +394,6 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
               document.getElementById('carga1').style.display = 'none';
               document.getElementById('ljefe').style.display = 'block';
               document.getElementById('convoca').style.display = 'none';
-              document.getElementById('recorrido').style.display = 'none';
-              document.getElementById('recorrido1').style.display = 'none';
               document.getElementById('tipov').style.display = 'none';
               document.getElementById('numcenco').style.display = 'none';
               document.getElementById('ldifc').style.display = 'none';
@@ -435,8 +425,6 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
               document.getElementById('carga1').style.display = 'none';
               document.getElementById('ljefe').style.display = 'block';
               document.getElementById('convoca').style.display = 'none';
-              document.getElementById('recorrido').style.display = 'none';
-              document.getElementById('recorrido1').style.display = 'none';
               document.getElementById('tipov').style.display = 'none';
               document.getElementById('numcenco').style.display = 'none';
               document.getElementById('ldif').style.display = 'none';
@@ -475,8 +463,6 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
               document.getElementById('carga1').style.display = 'none';
               document.getElementById('ljefe').style.display = 'none';
               document.getElementById('convoca').style.display = 'none';
-              document.getElementById('recorrido').style.display = 'none';
-              document.getElementById('recorrido1').style.display = 'none';
               document.getElementById('tipov').style.display = 'none';
               document.getElementById('numcenco').style.display = 'none';
               document.getElementById('ldifc').style.display = 'none';
@@ -514,8 +500,6 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
               document.getElementById('carga1').style.display = 'none';
               document.getElementById('ljefe').style.display = 'block';
               document.getElementById('convoca').style.display = 'none';
-              document.getElementById('recorrido').style.display = 'none';
-              document.getElementById('recorrido1').style.display = 'none';
               document.getElementById('tipov').style.display = 'none';
               document.getElementById('numcenco').style.display = 'none';
               document.getElementById('ldifc').style.display = 'none';
@@ -552,8 +536,6 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
               document.getElementById('carga1').style.display = 'none';
               document.getElementById('ljefe').style.display = 'block';
               document.getElementById('convoca').style.display = 'none';
-              document.getElementById('recorrido').style.display = 'none';
-              document.getElementById('recorrido1').style.display = 'none';
               document.getElementById('tipov').style.display = 'none';
               document.getElementById('numcenco').style.display = 'none';
               document.getElementById('ldifc').style.display = 'none';
@@ -602,8 +584,6 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
               document.getElementById('carga1').style.display = 'none';
               document.getElementById('ljefe').style.display = 'block';
               document.getElementById('convoca').style.display = 'none';
-              document.getElementById('recorrido').style.display = 'none';
-              document.getElementById('recorrido1').style.display = 'none';
               document.getElementById('tipov').style.display = 'none';
               document.getElementById('numcenco').style.display = 'none';
               document.getElementById('ldifc').style.display = 'none';
@@ -636,8 +616,6 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
               document.getElementById('carga1').style.display = 'none';
               document.getElementById('ljefe').style.display = 'none';
               document.getElementById('convoca').style.display = 'none';
-              document.getElementById('recorrido').style.display = 'none';
-              document.getElementById('recorrido1').style.display = 'none';
               document.getElementById('tipov').style.display = 'none';
               document.getElementById('numcenco').style.display = 'none';
               document.getElementById('ldifc').style.display = 'none';
@@ -689,8 +667,6 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
               document.getElementById('carga1').style.display = 'none';
               document.getElementById('ljefe').style.display = 'block';
               document.getElementById('convoca').style.display = 'none';
-              document.getElementById('recorrido').style.display = 'none';
-              document.getElementById('recorrido1').style.display = 'none';
               document.getElementById('tipov').style.display = 'none';
               document.getElementById('numcenco').style.display = 'none';
               document.getElementById('ldifc').style.display = 'none';
@@ -722,8 +698,6 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
               document.getElementById('carga1').style.display = 'none';
               document.getElementById('ljefe').style.display = 'block';
               document.getElementById('convoca').style.display = 'none';
-              document.getElementById('recorrido').style.display = 'none';
-              document.getElementById('recorrido1').style.display = 'none';
               document.getElementById('tipov').style.display = 'none';
               document.getElementById('numcenco').style.display = 'none';
               document.getElementById('ldifc').style.display = 'none';
@@ -755,8 +729,6 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
               document.getElementById('carga1').style.display = 'none';
               document.getElementById('ljefe').style.display = 'block';
               document.getElementById('convoca').style.display = 'none';
-              document.getElementById('recorrido').style.display = 'none';
-              document.getElementById('recorrido1').style.display = 'none';
               document.getElementById('tipov').style.display = 'none';
               document.getElementById('numcenco').style.display = 'none';
               document.getElementById('ldifc').style.display = 'none';
@@ -788,8 +760,6 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
               document.getElementById('carga1').style.display = 'none';
               document.getElementById('ljefe').style.display = 'block';
               document.getElementById('convoca').style.display = 'none';
-              document.getElementById('recorrido').style.display = 'none';
-              document.getElementById('recorrido1').style.display = 'none';
               document.getElementById('tipov').style.display = 'none';
               document.getElementById('numcenco').style.display = 'none';
               document.getElementById('ldifc').style.display = 'none';
@@ -823,8 +793,6 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
               document.getElementById('carga1').style.display = 'none';
               document.getElementById('ljefe').style.display = 'block';
               document.getElementById('convoca').style.display = 'none';
-              document.getElementById('recorrido').style.display = 'none';
-              document.getElementById('recorrido1').style.display = 'none';
               document.getElementById('tipov').style.display = 'none';
               document.getElementById('numcenco').style.display = 'none';
               document.getElementById('ldifc').style.display = 'none';
@@ -858,8 +826,6 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
               document.getElementById('opcionesper').style.display = 'none';
               document.getElementById('ljefe').style.display = 'none';
               document.getElementById('convoca').style.display = 'none';
-              document.getElementById('recorrido').style.display = 'none';
-              document.getElementById('recorrido1').style.display = 'none';
               document.getElementById('tipov').style.display = 'none';
               document.getElementById('numcenco').style.display = 'none';
               document.getElementById('ldifc').style.display = 'none';
@@ -926,8 +892,6 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
               document.getElementById('carga1').style.display = 'none';
               document.getElementById('ljefe').style.display = 'none';
               document.getElementById('convoca').style.display = 'none';
-              document.getElementById('recorrido').style.display = 'none';
-              document.getElementById('recorrido1').style.display = 'none';
               document.getElementById('tipov').style.display = 'none';
               document.getElementById('numcenco').style.display = 'none';
               document.getElementById('ldifc').style.display = 'none';
@@ -970,14 +934,13 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
               document.getElementById('jefe').style.display = 'block';
               document.getElementById('convoca').style.display = 'block';
               document.getElementById('convocatoria').setAttribute('required', 'required');
-              document.getElementById('recorrido').style.display = 'none';
-              document.getElementById('recorrido1').style.display = 'none';
               document.getElementById('tipov').style.display = 'none';
               document.getElementById('numcenco').style.display = 'none';
               document.getElementById('ldifc').style.display = 'none';
               $.post("linea.php", {
                 idb: idb
               }, function(data) {
+                
                 $("#convocatoria").html(data);
 
                 $("#convocatoria").on('change', function() {
@@ -1004,54 +967,50 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
                 })
 
               })
-            } else if (idb == 34) {
-              document.getElementById('telef').style.display = 'none';
-              document.getElementById('lineacd').style.display = 'none';
-              document.getElementById('dur').style.display = 'none';
-              document.getElementById('fec').style.display = 'block';
-              document.getElementById('fecf').style.display = 'none';
-              document.getElementById('tiem').style.display = 'none';
-              document.getElementById('horas').style.display = 'none';
-              document.getElementById('valor').style.display = 'none';
-              document.getElementById('modali').style.display = 'none';
-              document.getElementById('frec').style.display = 'none';
-              document.getElementById('carga').style.display = 'none';
-              document.getElementById('limage').style.display = 'none';
-              document.getElementById('limage1').style.display = 'none';
-              document.getElementById('link').style.display = 'none';
-              document.getElementById('link1').style.display = 'none';
-              document.getElementById('hora').style.display = 'none';
-              document.getElementById('flexi').style.display = 'none';
-              document.getElementById('beneficiario').style.display = 'none';
-              document.getElementById('docben').style.display = 'none';
-              document.getElementById('edad').style.display = 'none';
-              document.getElementById('escol').style.display = 'none';
-              document.getElementById('paren').style.display = 'none';
-              document.getElementById('lesc').style.display = 'none';
-              document.getElementById('ldif').style.display = 'none';
-              document.getElementById('obs').style.display = 'block';
-              document.getElementById('finish').style.display = 'block';
-              document.getElementById('opcionesper').style.display = 'none';
-              document.getElementById('jorn').style.display = 'none';
-              document.getElementById('carga1').style.display = 'none';
-              document.getElementById('ljefe').style.display = 'block';
-              document.getElementById('convoca').style.display = 'none';
-              document.getElementById('recorrido').style.display = 'block';
-              document.getElementById('recorrido1').style.display = 'block';
-              document.getElementById('tipov').style.display = 'block';
-              document.getElementById('numcenco').style.display = 'block';
-              document.getElementById('ldifc').style.display = 'none';
-              $("#busruta").on('change blur', function() {
-                var origen = $("#busruta").val();
-                $.post("recorridos.php", {
-                  origen: origen
-                }, function(data) {
-                  $("#ruta").html(data);
-                });
-              });
-
-
-            } else {
+            } else if(idb == 34)
+                  {
+                         document.getElementById('telef').style.display = 'none';
+                         document.getElementById('lineacd').style.display = 'none';
+                         document.getElementById('dur').style.display = 'none';
+                         document.getElementById('fec').style.display = 'none';
+                         document.getElementById('fecf').style.display = 'none';                     
+                         document.getElementById('tiem').style.display = 'none';
+                         document.getElementById('horas').style.display = 'none';
+                         document.getElementById('valor').style.display = 'none';
+                         document.getElementById('modali').style.display = 'none';
+                         document.getElementById('frec').style.display = 'none';
+                         document.getElementById('carga').style.display = 'none';
+                         document.getElementById('limage').style.display = 'none';
+                         document.getElementById('limage1').style.display = 'none';
+                         document.getElementById('link').style.display = 'none';
+                         document.getElementById('link1').style.display = 'none';
+                         document.getElementById('hora').style.display = 'block';
+                         document.getElementById('flexi').style.display = 'none';
+                         document.getElementById('beneficiario').style.display = 'none';
+                         document.getElementById('docben').style.display = 'none';
+                         document.getElementById('edad').style.display = 'none';
+                         document.getElementById('escol').style.display = 'none';
+                         document.getElementById('paren').style.display = 'none';
+                         document.getElementById('lesc').style.display = 'none';
+                         document.getElementById('ldif').style.display = 'none'; 
+                         document.getElementById('obs').style.display = 'block'; 
+                         document.getElementById('finish').style.display = 'block'; 
+                         document.getElementById('opcionesper').style.display = 'none';
+                         document.getElementById('jorn').style.display = 'none';
+                         document.getElementById('carga1').style.display = 'none';
+                         document.getElementById('ljefe').style.display = 'block';
+                         document.getElementById('convoca').style.display = 'none';
+                         document.getElementById('ldifc').style.display = 'none';
+                         document.getElementById('tipov').style.display = 'block';
+                         document.getElementById('bmapa').style.display = 'block';
+                         document.getElementById('bdistancia').style.display = 'block';
+                         document.getElementById('borigen').style.display = 'block';
+                         document.getElementById('bdestino').style.display = 'block';
+                         document.getElementById('tipor').style.display = 'block';
+                         document.getElementById('numcenco').style.display = 'block';
+                       
+                         
+                  } else {
               document.getElementById('telef').style.display = 'none';
               document.getElementById('fecf').style.display = 'none';
               document.getElementById('dur').style.display = 'block';
@@ -1079,8 +1038,6 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
               document.getElementById('carga1').style.display = 'none';
               document.getElementById('ljefe').style.display = 'block';
               document.getElementById('convoca').style.display = 'none';
-              document.getElementById('recorrido').style.display = 'none';
-              document.getElementById('recorrido1').style.display = 'none';
               document.getElementById('tipov').style.display = 'none';
               document.getElementById('numcenco').style.display = 'none';
               document.getElementById('ldifc').style.display = 'none';
@@ -1210,10 +1167,10 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
             case '30':
               var hoy = new Date();
               var fechan = new Date(valedad);
-              var diferencia = hoy.getTime() - fechan.getTime();
-              var edad = Math.abs(diferencia / (1000 * 3600 * 24 * 30 * 12));
+              var edad = hoy.getFullYear() - fechan.getFullYear();
+              const mes = hoy.getMonth() - fechan.getMonth();
 
-              if (edad >= 3 && edad < 24) {
+              if (edad >= 3 && edad <= 24) {
                 if (esc != 20) {
                   if (valdoc === '' || valnom === '' || valedad === '' || valima === '') {
                     alert("Los campos documento, nombres, fecha de nacimiento y soportes son requeridos, por favor ingréselos.");
@@ -1801,45 +1758,86 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
                         </div>
                       </div>
 
-
-                      <div class="col-sm-3" id="recorrido" style="display: none">
-                        <div class="form-group">
-                          <label>Buscar Origen</label>
-                          <input type="text" name="busruta" id="busruta" class="form-control form-control-sm" placeholder="Buscar ruta">
+                      <div class="col-sm-4" id="hora" style="display: none">
+                        <div class="form-group" >
+                            <label>Hora</label>
+                            <input type="datetime-local" name="horab" id="horab" class="form-control form-control-sm form-range">
                         </div>
                       </div>
 
-                      <div class="col-sm-6" id="recorrido1" style="display: none">
-                        <div class="form-group">
-                          <label>Seleccione origen</label>
-                          <select class="form-control form-control-sm" name="ruta" id="ruta" readonly></select>
-                        </div>
-                      </div>
 
-                      <div class="col-sm-6" id="recorrido2" style="display: none">
-                        <div class="form-group">
-                          <label>Distancia</label>
-                          <input type="text" name="disruta" id="disruta" class="form-control form-control-sm" readonly>
-                        </div>
-                      </div>
+                      <div class="col-sm-3" id="tipov" style="display: none"> 
+                                      <div class="form-group" >
+                                         <label>Seleccione Tipo vehiculo</label>
+                                         <select class="form-control form-control-sm" name="vehiculo" id="vehiculo">
+                                          <option value="">Seleccione tipo</option>
+                                          <option value="1">Moto</option>
+                                          <option value="2">Automovil</option>
+                                         </select>
+                                      </div>
+                                  </div>
 
-                      <div class="col-sm-6" id="tipov" style="display: none">
-                        <div class="form-group">
-                          <label>Seleccione Tipo vehiculo</label>
-                          <select class="form-control form-control-sm" name="vehiculo" id="vehiculo">
-                            <option value="">Seleccione tipo</option>
-                            <option value="1">Moto</option>
-                            <option value="2">Automovil</option>
-                          </select>
-                        </div>
-                      </div>
+                                  <div class="col-sm-3" id="bmapa" style="display: none"> 
+                                      <div class="form-group" >
+                                         <label>Mostrar</label>
+                                         <button type="button" class="btn  btn-fill btn-primary btn-wd btn-sm" data-toggle="modal" data-target="#modalMapa">
+                                           <span class="glyphicon glyphicon-map-marker"></span>Mapa
+                                         </button>
+                                      </div>
+                                  </div>
 
-                      <div class="col-sm-4" id="numcenco" style="display: none">
-                        <div class="form-group">
-                          <label>Cenco a cargar</label>
-                          <input type="text" name="cenco" id="cenco" class="form-control form-control-sm">
-                        </div>
-                      </div>
+                                  <div class="col-sm-2" id="bdistancia" style="display: none"> 
+                                    <div class="form-group">
+                                      <label for="distancia">Distancia/km</label>
+                                      <input type="text" class="form-control form-control-sm" id="distancia" name="distancia" readonly>
+                                    </div>  
+                                  </div>   
+                                  
+                                  <div class="col-sm-5" id="borigen" style="display: none"> 
+                                    <div class="form-group">
+                                      <label for="origen">Origen</label>
+                                      <input type="text" class="form-control form-control-sm" id="origen" name="origen" readonly>
+                                    </div>
+                                  </div>
+
+                                  <div class="col-sm-4" id="bdestino" style="display: none"> 
+                                    <div class="form-group">
+                                      <label for="destino">Destino</label>
+                                      <input type="text" class="form-control form-control-sm" id="destino" name="destino" readonly>
+                                    </div>
+                                  </div>   
+                                  
+                                  <div class="col-sm-2  bg-white rounded" id="tipor" style="display: none"> 
+                                    <div class="form-check" style="white-space: nowrap;">
+                                      <input class="form-check-input" type="checkbox" value="1" id="tiporuta" name="tiporuta">
+                                      <label class="form-check-label" for="tiporuta">
+                                      Ida y vuelta
+                                      </label>
+                                    </div>
+                                  </div>
+     
+                                              
+                                  <div class="col-sm-3" style="display: none"> 
+                                    <div class="form-group">
+                                      <label for="coord_origen">Coord Origen</label>
+                                      <input type="text" class="form-control form-control-sm" id="coord_origen" name="coord_origen" readonly>
+                                    </div>
+                                  </div>        
+    
+                                  <div class="col-sm-3" style="display: none"> 
+                                    <div class="form-group">
+                                      <label for="coord_destino">Coord Destino</label>
+                                      <input type="text" class="form-control form-control-sm" id="coord_destino" name="coord_destino" readonly>
+                                    </div>
+                                  </div> 
+
+                                  <div class="col-sm-4" id="numcenco" style="display: none"> 
+                                      <div class="form-group" >
+                                         <label>Cenco a cargar</label>
+                                         <input type="text" name="cenco" id="cenco" maxlength="10" class="form-control form-control-sm">
+                                      </div>
+                                  </div>
+
 
 
                       <div class="col-sm-3" id="edad" style="display: none">
@@ -1867,12 +1865,6 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
                         </div>
                       </div>
 
-                      <div class="col-sm-3" id="hora" style="display: none">
-                        <div class="form-group">
-                          <label>Hora</label>
-                          <input type="datetime" name="horab" id="horab" class="form-control form-control-sm form-range">
-                        </div>
-                      </div>
 
                       <div class="col-sm-3" id="jorn" style="display: none">
                         <div class="form-group">
@@ -2038,6 +2030,43 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
   </div>
 
   <!-- Fin modal -->
+
+  <!-- Modal mapa -->
+
+<div class="modal fade" id="modalMapa" tabindex="-1" role="dialog" aria-labelledby="modalMapaLabel">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title" id="modalMapaLabel">Seleccionar Origen y Destino</h4>
+      </div>
+      <div class="modal-body">
+        <iframe id="mapFrame" src="mapa.php" style="width: 100%; height: 500px; border: none;"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Fin modal mapa-->
+
+<!-- Mostrar mapa -->
+
+<script>
+window.addEventListener('message', function (event) {
+  const data = event.data;
+  if (data.tipo === 'distancia') {
+    document.getElementById('origen').value = data.origen || '';
+    document.getElementById('coord_origen').value = data.coord_origen ? `${data.coord_origen.lat}, ${data.coord_origen.lng}` : '';
+    document.getElementById('destino').value = data.destino || '';
+    document.getElementById('coord_destino').value = data.coord_destino ? `${data.coord_destino.lat}, ${data.coord_destino.lng}` : '';
+    document.getElementById('distancia').value = data.valor + ' km';
+    // Auto cerrar modal si se desea
+    // $('#modalMapa').modal('hide');
+  }
+});
+</script>
+
+
 
 </body>
 

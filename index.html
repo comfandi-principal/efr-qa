@@ -11,40 +11,15 @@
 
     <title>Somos efr</title>
 
-
-   <!-- Bootstrap core CSS -->
-   <link href="assets1/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <style>
-      
-      .bd-placeholder-img {
-        font-size: 1.125rem;
-        text-anchor: middle;
-        -webkit-user-select: none;
-        -moz-user-select: none;
-        user-select: none;
-      }
-
-      @media (min-width: 768px) {
-        .bd-placeholder-img-lg {
-          font-size: 3.5rem;
-        }
-      }
-      body {
-            background-color: #f7f8fd; /* Color de fondo */
-        }
-        #myCarousel {
-            background-color: #f7f8fd; /* Color de fondo */
-        }
-    </style>
+    <!-- Bootstrap core CSS -->
+    <link href="assets1/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <style>
       body {
+        background-color: #f7f8fd;
         font-family: 'Outfit', sans-serif;
       }
-    </style>
 
-    <style>
       .btn-outline-info-custom {
         color: #2ccbe5;
         border: 2px solid #2ccbe5;
@@ -56,9 +31,7 @@
         background-color: #2ccbe5;
         color: white;
       }
-    </style>
 
-    <style>
       .tooltip-inner {
         background-color: #003DA5; 
         color: #ffffff;   
@@ -72,10 +45,16 @@
         padding: 0.75rem;
         font-size: 0.9rem;
       }
+
+      /* Ajuste del carrusel para imágenes responsivas */
+      #myCarousel img {
+        object-fit: cover;
+        width: 100%;
+        height: auto;
+        max-height: 100vh;
+      }
     </style>
 
-    
-    <!-- Custom styles for this template -->
     <link href="assets1/dist/css/carousel.css" rel="stylesheet">
   </head>
   <body>
@@ -100,9 +79,10 @@
     </div>
   
     <div class="carousel-inner"> 
+      <!-- Primera imagen -->
       <div class="carousel-item active">
         <div class="position-relative">
-          <img src="assets/img/inicion.jpg" class="w-100" alt="Inicio">
+          <img src="assets/img/inicion.jpg" class="d-block w-100 img-fluid" alt="Inicio">
           <a href="login.php"
             class="btn btn-outline-info-custom rounded-pill px-4 py-0 position-absolute"
             style="top: 46%; left: 68%; transform: translate(-50%, -50%);">
@@ -120,12 +100,10 @@
           </a>
         </div>
       </div>
-  
+
+      <!-- Segunda imagen corregida -->
       <div class="carousel-item">
-        <svg class="bd-placeholder-img" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" preserveAspectRatio="xMidYMid slice" focusable="false">
-          <rect width="100%" height="100%" fill="#fff"/>
-          <image href="assets/img/inicio1.jpg" class="w-100">
-        </svg>
+        <img src="assets/img/inicio1.png" class="d-block w-100 img-fluid" alt="Inicio 2">
       </div>
     </div> <!-- Fin de carousel-inner -->
   
@@ -139,35 +117,23 @@
     </button>
   </div>
   
-
-    <hr class="featurette-divider">
-
-    <!-- /END THE FEATURETTES -->
-
-  </div><!-- /.container -->
-
+  <hr class="featurette-divider">
 
   <!-- FOOTER -->
   <footer class="container">
-    <p>&copy; gocs <span id="anio"></span> Company, Inc.</p>  </footer>
+    <p>&copy; gocs <span id="anio"></span> Company, Inc.</p>
+  </footer>
 </main>
 
-
-
-
-    <script src="assets1/dist/js/bootstrap.bundle.min.js"></script>
-
-    <script>
-      const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
-      tooltipTriggerList.map(function (el) {
-        return new bootstrap.Tooltip(el);
-      });
-    </script>
+<script src="assets1/dist/js/bootstrap.bundle.min.js"></script>
 
 <script>
+  const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+  tooltipTriggerList.map(function (el) {
+    return new bootstrap.Tooltip(el);
+  });
   document.getElementById("anio").textContent = new Date().getFullYear();
 </script>
 
-      
-  </body>
+</body>
 </html>
