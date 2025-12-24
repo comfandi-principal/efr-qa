@@ -23,7 +23,7 @@ try {
     switch($tipo) {
         case 'direccion':
             $nombre = trim($_POST['nombre'] ?? '');
-            $referencia = null;
+            $referencia = '';
             break;
             
         case 'gerencia':

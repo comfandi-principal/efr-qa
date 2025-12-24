@@ -92,6 +92,8 @@ if ($aprob === '') $aprob = $jefe;
 if ($grupo == 1 && $beneficio == 7) $unidadmedida = 'D';
 if ($grupo == 1 && $beneficio == 10) $unidadmedida = $tipoc;
 if ($mod == 2) $frecia = '0';
+if ($beneficio == 7 && $duracion <= 30) $lnr = 0;
+if ($beneficio == 7 && $duracion > 30) $lnr = 1;
 if ($beneficio == 27) $frecia = $flexible;
 if ($beneficio == 21) $fecha .= " " . $hora;
 if ($beneficio == 16) $observacion = $opcionper . ' - ' . $observacion;
@@ -120,7 +122,7 @@ function upload_pdf($file, $folder='./evidencia/') {
     return move_uploaded_file($file['tmp_name'], $new_name) ? $new_name : '';
 }
 
-if (in_array($beneficio, [24,9,22,20,28,29,30,31,32,33,19])) {
+if (in_array($beneficio, [16,24,9,22,20,28,29,30,31,32,33,19])) {
     $dest_path = upload_pdf($_FILES['imagen'] ?? []);
     if ($dest_path === false) $ban = 1;
 }
@@ -138,10 +140,14 @@ if ($ban === 0) {
     $catSalarialBeneficiarios  = implode(', ', array_column($beneficiariosArray, 'catSalarial'));
     $tipoDocumentoBen          = implode(', ', array_column($beneficiariosArray, 'tipoDocumentoBen'));
 
-    echo $cons = "CALL GHINSSOL_2('$codigo','$grupo','$beneficio','$actividad','$fecha','$duracion','$unidadmedida',
+    if ($beneficio == 16 && $opcionper == 96) $parentescoBeneficiarios = $parentesco;
+
+
+    $cons = "CALL GHINSSOL_2('$codigo','$grupo','$beneficio','$actividad','$fecha','$duracion','$unidadmedida',
         '$observacion','$fechareg','$aprob','$tel','$fechafin','$monto','$mod','$frecia','$dest_path',
         '$tipoc','$nombreBeneficiarios','$documentoBeneficiarios','$escolaridad','$parentescoBeneficiarios',
         '$dest_path1','$campo_adicional1','$campo_adicional2')";
+
 
     if ($result = $conexion->query($cons)) {
         $row = $result->fetch_assoc() ?? [];

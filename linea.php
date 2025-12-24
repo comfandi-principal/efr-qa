@@ -14,6 +14,16 @@ if ($opcion == '33')
                                         AND estado = 1
                                       ORDER BY j.descripcion ASC");
 }
+else if ($opcion == '96'){
+
+  $result1 = $conexion ->query("SELECT idcb as c1,detalle as c2
+                                    FROM combos
+                                   WHERE idb = 0
+                                     AND estado = 1
+                                   ORDER BY detalle ASC");
+
+}
+
 else{
 
     $result1 = $conexion ->query("SELECT idcb as c1,detalle as c2

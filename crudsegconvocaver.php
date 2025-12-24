@@ -272,3 +272,4 @@ $resultcg = $conexion ->query("SELECT j.idj idcg,concat(j.descripcion,' - ', j1.
 </div>
 
 <!-- Fin ver fin proceso --->
+

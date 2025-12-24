@@ -21,7 +21,7 @@ $servidor_LDAP = "10.5.100.8";
 $servidor_dominio = "COMFANDI.COM.CO";
 
 // --- Validar si el usuario existe y está activo ---
-$stmt = $conexion->prepare("SELECT cedula, tipo, codigo, clave, contrasena, menu, aprobadorefr FROM colaboradores WHERE cedula = ? AND estado = 'A'");
+$stmt = $conexion->prepare("SELECT cedula, tipo, codigo, clave, contrasena, menu, aprobadorefr,COALESCE(NULLIF(jefatura, ''), 0) AS jefatura,gerencia,direccion FROM colaboradores WHERE cedula = ? AND estado = 'A'");
 $stmt->bind_param("s", $usuario_LDAP);
 $stmt->execute();
 $result = $stmt->get_result();
@@ -39,6 +39,9 @@ $_SESSION['rol']  = $row['aprobadorefr'];
 $_SESSION['cod']  = $row['codigo'];
 $_SESSION['clv']  = $row['clave'];
 $_SESSION['menu'] = $row['menu'];
+$_SESSION['gerencia'] = $row['gerencia'];
+$_SESSION['direccion'] = $row['direccion'];
+$_SESSION['jefatura'] = $row['jefatura'];
 $actual_clave     = $row['contrasena'];
 $tipo_usuario     = $row['tipo'];
 

@@ -35,11 +35,15 @@
       <?php
 
       include("conecta.php");
-      $cli = $_SESSION['cli'];
-      $rol = $_SESSION['rol'];
-      $clv = $_SESSION['clv'];
+      $cli  = $_SESSION['cli'];
+      $rol  = $_SESSION['rol'];
+      $clv  = $_SESSION['clv'];
       $tipo = $_SESSION['tipo'];
       $menu = $_SESSION['menu'];
+      $cod  = $_SESSION['cod'];
+      $ger  = $_SESSION['gerencia'];
+      $dir  = $_SESSION['direccion'];
+      $jer  = $_SESSION['jefatura'];
 
       $sql = "SELECT idsm, menu, opcion FROM menu 
         WHERE id = '$menu'
@@ -51,6 +55,11 @@
             END";
       $resultm = $conexion->query($sql);
       $i = 0;
+
+      $sql1 = "SELECT COUNT(*) total FROM colaboradores WHERE jefe = $cod";
+      $resultj = $conexion->query($sql1);
+      $rowj = $resultj->fetch_assoc();
+      $total = (int)$rowj['total'];
 
       ?>
 
@@ -101,7 +110,18 @@
                 </li>
               <?php }
             }
-          } ?>
+          }  if ($tipo == 0) {?>
+          <li class="nav-item">
+            <a class="dropdown-item" href="cambiarclave.php">Cambiar clave</a>
+          </li>
+          <?php } if ($total >= 1){ ?>
+            <li class="nav-item">
+               <a class="navbar-brand" aria-current="page" href="vencimientocont.php">Vencimiento Contratos</a>
+            </li>
+          <?php } ?>
+           <li class="nav-link">
+               <a class="navbar-brand" aria-current="page" href="login.php">Salir</a>
+            </li>
         </ul>
       </div>
     </div>

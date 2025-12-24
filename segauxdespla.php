@@ -24,7 +24,8 @@ if (!empty($fecha_ini) && !empty($fecha_fin)) {
 $sql = "SELECT s.ids,s.codigo,c.nombres,c.cedula,d.cenco,d.origen,d.destino,
                CASE WHEN d.tipov = 1 THEN 'Moto' WHEN d.tipov = 2 THEN 'Automovil' END as vehiculo, 
                CASE WHEN d.tiporuta = 1 THEN 'Ida y vuelta' WHEN d.tiporuta = 0 THEN 'Solo ida' END AS ruta, 
-               d.distancia, d.valor, s.fecha,s.fechasolicitud,d.estado
+               d.distancia, d.valor, s.fecha,s.fechasolicitud,
+               CASE WHEN d.estado = 1 THEN 'Aprobado' WHEN d.estado = '2' THEN 'Rechazado' END AS nestado
         FROM solicitud s
         INNER JOIN desplazamiento d ON s.ids = d.ids
         INNER JOIN colaboradores c ON s.codigo = c.codigo
@@ -92,6 +93,7 @@ $result1 = $conexion->query($sql);
       <th>Valor</th>
       <th>Fecha Reporte</th>
       <th>Fecha Solicitud</th>
+      <th>Estado</th>
     </tr>
   </thead>
   <tbody>
@@ -110,6 +112,7 @@ $result1 = $conexion->query($sql);
       <td class="text-end"><?php echo number_format($row['valor'], 0, '', '.'); ?></td>
       <td><?php echo $row['fecha']; ?></td>
       <td><?php echo $row['fechasolicitud']; ?></td>
+      <td><?php echo $row['nestado']; ?></td>
     </tr>
     <?php } ?>
   </tbody>

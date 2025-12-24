@@ -1,396 +1,297 @@
 <?php
-  
 date_default_timezone_set("America/Lima");
 session_start();
-error_reporting(0);
 
- include("conecta.php");
- include("cruduser.php");
- include("crearusuario.php");
+include("conecta.php");
+include("cruduser.php");
 
- $resultdir -> data_seek(0);
- $resultger -> data_seek(0);
- $resultjef -> data_seek(0);
- $resultcor -> data_seek(0);
- $resultcg  -> data_seek(0);
- $resultjf  -> data_seek(0);
- $resultciu -> data_seek(0);
- $resultmen -> data_seek(0);
- 
+// Validación de sesión
+if (!isset($_SESSION['rol'])) {
+    header("Location: login.php");
+    exit;
+}
 
- $cli = $_SESSION['cli'];
- $rol = $_SESSION['rol'];
+$row2 = [];
 
+// Reiniciar punteros de resultados
+@$resultdir->data_seek(0);
+@$resultger->data_seek(0);
+@$resultjef->data_seek(0);
+@$resultcor->data_seek(0);
+@$resultcg->data_seek(0);
+@$resultjf->data_seek(0);
+@$resultciu->data_seek(0);
+@$resultmen->data_seek(0);
 
- if (!isset($rol)) {
- header("Location: login.php");
- }
+// =======================
+// BÚSQUEDA POR CÓDIGO
+// =======================
+if (isset($_GET['filter'])) {
 
+    $col = intval($_GET['filter']);
 
-     if (isset($_GET['filter']))
-     {
+    if ($col > 0) {
 
-        if($_GET['filter'] > 0)
-         {
-             $col = $_GET['filter'];
+        $sql = "SELECT 
+                    c.codigo, c.cedula,c.nombres,
+                    j4.idj AS idcar,j4.descripcion AS cargo,
+                    j3.idj AS idcor,j3.descripcion AS coordinacion,
+                    j2.idj AS idjef,j2.descripcion AS jefatura,
+                    j1.idj AS idger,j1.descripcion AS gerencia,
+                    j.idj AS iddir,j.descripcion AS direccion,
+                    CASE c.estado WHEN 'A' THEN 'ACTIVO'
+                                  WHEN 'I' THEN 'INACTIVO' END estado1,
+                    c.estado,c.clave,c.tipo, 
+                    c1.nombres AS njefe,c.jefe,c.aprobadorefr,
+                    CASE c.tipo WHEN '0' THEN 'Usuario no Windows'
+                                ELSE 'Usuario Windows' END AS ntipo,
+                    cd.descripcion AS regional,c.correo,c.fingreso,
+                    (SELECT DISTINCT(referencia) FROM menu WHERE id = c.menu) AS opmenu      
+                FROM colaboradores c 
+                LEFT JOIN jeranquia j ON c.direccion = j.idj
+                LEFT JOIN jeranquia j1 ON c.gerencia = j1.idj
+                LEFT JOIN jeranquia j2 ON c.jefatura = j2.idj
+                LEFT JOIN jeranquia j3 ON c.coordinacion = j3.idj
+                LEFT JOIN jeranquia j4 ON c.codcargo = j4.idj
+                LEFT JOIN colaboradores c1 ON c.jefe = c1.codigo
+                LEFT JOIN ciudad cd ON c.ciudad = cd.idc
+                WHERE c.codigo = ?";
 
-             $result2 = $conexion ->query("SELECT c.codigo, c.cedula,c.nombres,j4.idj AS idcar,j4.descripcion AS cargo,
-                                                  j3.idj AS idcor,j3.descripcion AS coordinacion,
-                                                  j2.idj AS idjef,j2.descripcion AS jefatura,
-                                                  j1.idj AS idger,j1.descripcion AS gerencia,
-                                                  j.idj AS iddir,j.descripcion AS direccion,
-                                                  CASE c.estado WHEN 'A' THEN 'ACTIVO'
-                                                              WHEN 'I' THEN 'INACTIVO' END estado1, c.estado,c.clave,c.tipo, 
-                                                  c1.nombres AS njefe,c.jefe,c.aprobadorefr,
-                                                  CASE c.tipo WHEN '0' THEN 'Usuario no Windows' ELSE 'Usuario Windows' END AS ntipo,
-                                                  cd.descripcion AS regional,c.correo,c.fingreso,
-                                                  (SELECT DISTINCT(referencia) FROM `menu` WHERE id = c.menu) as opmenu      
-                                             FROM colaboradores c 
-                                            LEFT JOIN jeranquia j ON c.direccion = j.idj
-                                            LEFT JOIN jeranquia j1 ON c.gerencia = j1.idj
-                                            LEFT JOIN jeranquia j2 ON c.jefatura = j2.idj
-                                            LEFT JOIN jeranquia j3 ON c.coordinacion = j3.idj
-                                            LEFT JOIN jeranquia j4 ON c.codcargo = j4.idj
-                                            LEFT JOIN colaboradores c1 ON c.jefe = c1.codigo
-                                            LEFT JOIN ciudad cd ON c.ciudad = cd.idc
-                                            WHERE c.codigo = '$col'");
+        $stmt = $conexion->prepare($sql);
 
-             $row2 = $result2->fetch_assoc();
+        if (!$stmt) {
+            die("Error en prepare: " . $conexion->error);
+        }
 
-         }
+        $stmt->bind_param("i", $col);
+        $stmt->execute();
+        $result2 = $stmt->get_result();
+        $row2 = $result2->fetch_assoc();
+        $stmt->close();
     }
-
-
-
-
+}
 ?>
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Somos EFR</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Somos EFR</title>
 
-    <!--link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous"-->
-    
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
-    
-    <link rel="shortcut icon" type="image/x-icon" href="assets/img/logoefr.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
 
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
-    <script src="assets/js/jquery-3.6.0.min.js" type="text/javascript"></script>
+  <script>
+  $(function(){
 
-    <script language="javascript">
-        $(document).ready(function(){
-            $("#direccion").on('change', function () {
-                $("#direccion option:selected").each(function () {
-                    idj=$(this).val();
-                    $.post("gerenciadd.php", { idj: idj }, function(data){
-                        $("#gerencia").html(data);
-                    });
-                });
-            });
-        });
+      $("#direccion").change(function(){
+          $.post("gerenciadd.php",{idj:$(this).val()},function(data){
+              $("#gerencia").html(data);
+          });
+      });
 
-        $(document).ready(function(){
-            $("#gerencia").on('change', function () {
-                $("#gerencia option:selected").each(function () {
-                    idj=$(this).val();
-                    $.post("jefaturadd.php", { idj: idj }, function(data){
-                        $("#jefatura").html(data);
-                    });
-                });
-            });
-        });
+      $("#gerencia").change(function(){
+          $.post("jefaturadd.php",{idj:$(this).val()},function(data){
+              $("#jefatura").html(data);
+          });
+      });
 
-        $(document).ready(function(){
-            $("#jefatura").on('change', function () {
-                $("#jefatura option:selected").each(function () {
-                    idj=$(this).val();
-                    $.post("coordinacionad.php", { idj: idj }, function(data){
-                        $("#coordinacion").html(data);
-                    });
-                });
-            });
-        });
+      $("#jefatura").change(function(){
+          $.post("coordinacionad.php",{idj:$(this).val()},function(data){
+              $("#coordinacion").html(data);
+          });
+      });
 
-        $(document).ready(function(){
-            $("#direccion").on('change', function () {
-                $("#direccion option:selected").each(function () {
-                    idj=$(this).val();
-                    $.post("cargosad.php", { idj: idj }, function(data){
-                        $("#cargos").html(data);
-                    });
-                });
-            });
-        });
-   </script>
-
-
-
+  });
+  </script>
 </head>
 <body>
 
-<nav class="navbar navbar navbar-light bg-light navbar-fixed-top">
-    <?php   include('nav.php');  ?>
-  </nav>
+<nav class="navbar navbar-light bg-light">
+  <?php include('nav.php'); ?>
+</nav>
 
-    
-  <br>
-<div class="container">
-	<div class="content">
-			<h2>Gestión de usuarios efr</h2>
-			<hr />
+<div class="container mt-4">
 
-            <div class="row justify-content-end">
-                <div class="col-auto">
-                    <a href="nuevousuario.php" class="btn btn-primary btn-sm" >Nuevo Registro</a>
-                </div>
-            </div>
+  <h4>Gestión de usuarios EFR</h4>
+  <hr />
 
-        <form class="form-inline" method="GET">
+  <!-- Botón nuevo usuario -->
+  <div class="row mb-3">
+    <div class="col-auto">
+      <a href="nuevousuario.php" class="btn btn-primary btn-sm">
+        Nuevo Registro
+      </a>
+    </div>
+  </div>
 
-            <div class="row justify-content-center">
-                <div class="col-sm-2 col-sm-offset-1">
-                    <div class="form-group">
-                        <input type="text" id="filter" name="filter" class="form-control form-control-sm" placeholder="Buscar por código">
-                    </div>
-                </div>
-                <div class="col-sm-2 col-sm-offset-1">
-                    <div class="form-group">
-                        <button type="submit" class="btn btn-primary btn-sm"  title="Buscar Usuario"><span class="glyphicon glyphicon-search" aria-hidden="true"></span>Buscar</button>
-                    </div>
-                </div>
-            </div>
-        </form>
+  <!-- Filtro -->
+  <form method="GET" class="row g-2 mb-4">
+    <div class="col-sm-3">
+      <input type="text" id="filter" name="filter" class="form-control form-control-sm" placeholder="Buscar por código">
+    </div>
+    <div class="col-sm-2">
+      <button class="btn btn-primary btn-sm">
+        <i class="bi bi-search"></i> Buscar
+      </button>
+    </div>
+  </form>
 
+  <?php if (!empty($row2)) : ?>
 
-        <div class="row">
-            <div class="col-sm-2">
-                <div class="form-group">
-                    <label for="documento" class="col-sm-1 control-label">Cédula</label>
-                        <input type="text" class="form-control form-control-sm" id="documento" name="documento" value="<?php if (isset($row2['cedula'])) {echo $row2['cedula'];} ?>" class="form-control" readonly>
-                </div>
-            </div>
+  <!-- Información del usuario -->
+  <div class="row mb-3">
+    <div class="col-sm-2">
+      <label class="form-label">Cédula</label>
+      <input class="form-control form-control-sm" readonly value="<?= $row2['cedula'] ?>">
+    </div>
+    <div class="col-sm-3">
+      <label class="form-label">Nombres</label>
+      <input class="form-control form-control-sm" style="text-transform: capitalize; font-size:80%;" readonly value="<?= $row2['nombres'] ?>">
+    </div>
+    <div class="col-sm-3">
+      <label class="form-label">Dirección</label>
+      <input class="form-control form-control-sm" style="font-size:80%;" readonly value="<?= $row2['direccion'] ?>">
+    </div>
+    <div class="col-sm-3">
+      <label class="form-label">Gerencia</label>
+      <input class="form-control form-control-sm" style="font-size:80%;" readonly value="<?= $row2['gerencia'] ?>">
+    </div>
+  </div>
 
-            <div class="col-sm-3">
-                <div class="form-group">
-                    <label for="nombres" class="col-sm-1 control-label">Nombres</label>
-                        <input type="text" class="form-control form-control-sm" id="nombres" name="nombres" style="text-transform:capitalize;" class="form-control" value="<?php if (isset($row2['nombres'])) {echo $row2['nombres'];} ?>" readonly>
-                </div>
-            </div>
+  <div class="row mb-3">
+    <div class="col-sm-3">
+      <label class="form-label">Jefatura</label>
+      <input class="form-control form-control-sm" style="font-size:80%;" readonly value="<?= $row2['jefatura'] ?>">
+    </div>
+    <div class="col-sm-3">
+      <label class="form-label">Coordinación</label>
+      <input class="form-control form-control-sm" style="font-size:80%;" readonly value="<?= $row2['coordinacion'] ?>">
+    </div>
+    <div class="col-sm-3">
+      <label class="form-label">Cargo</label>
+      <input class="form-control form-control-sm" style="font-size:80%;" readonly value="<?= $row2['cargo'] ?>">
+    </div>
+    <div class="col-sm-2">
+      <label class="form-label">Estado</label>
+      <input class="form-control form-control-sm" style="font-size:80%;" readonly value="<?= $row2['estado1'] ?>">
+    </div>
+  </div>
 
-            <div class="col-sm-3">
-                <div class="form-group">
-                    <label for="direccione" class="col-sm-1 control-label">Dirección</label>
-                        <input type="text" class="form-control form-control-sm" id="direccione" name="direccione" style="text-transform:capitalize;" class="form-control" value="<?php if (isset($row2['direccion'])) {echo $row2['direccion'];} ?>" readonly>
-                </div>
-            </div>
+  <div class="row mb-3">
+    <div class="col-sm-3">
+      <label class="form-label">Aprobador</label>
+      <input class="form-control form-control-sm" style="text-transform: capitalize; font-size:105%;" readonly value="<?= $row2['njefe'] ?>">
+    </div>
+    <div class="col-sm-2">
+      <label class="form-label">Tipo</label>
+      <input class="form-control form-control-sm" readonly value="<?= $row2['ntipo'] ?>">
+    </div>
+    <div class="col-sm-2">
+      <label class="form-label">Regional</label>
+      <input class="form-control form-control-sm" readonly value="<?= $row2['regional'] ?>">
+    </div>
+    <div class="col-sm-4">
+      <label class="form-label">Correo</label>
+      <input class="form-control form-control-sm" readonly value="<?= $row2['correo'] ?>">
+    </div>
+  </div>
 
-            <div class="col-sm-3">
-                <div class="form-group">
-                    <label for="gerenciae" class="col-sm-1 control-label">Gerencia</label>
-                        <input type="text" class="form-control form-control-sm" id="gerenciae" name="gerenciae" style="text-transform:capitalize;" class="form-control" value="<?php if (isset($row2['gerencia'])) {echo $row2['gerencia'];} ?>" readonly>
-                </div>
-            </div>
-        </div>
+  <div class="row mb-3">
+    <div class="col-sm-3">
+      <label class="form-label">Ingreso</label>
+      <input class="form-control form-control-sm" readonly value="<?= $row2['fingreso'] ?>">
+    </div>
+    <div class="col-sm-3">
+      <label class="form-label">Menú</label>
+      <input class="form-control form-control-sm" readonly value="<?= $row2['opmenu'] ?>">
+    </div>
+  </div>
 
-        <br>
+  <!-- Administración y aprobación -->
+  <div class="row mb-4">
+    <div class="col-sm-3 form-check">
+      <input type="checkbox"  class="form-check-input" disabled <?= $row2['clave']==1 ? "checked" : "" ?>>
+      <label class="form-check-label">Usuario administrador EFR</label>
+    </div>
+    <div class="col-sm-3 form-check">
+      <input type="checkbox"  class="form-check-input" disabled <?= $row2['aprobadorefr']==2 ? "checked" : "" ?>>
+      <label class="form-check-label">Usuario aprobador</label>
+    </div>
+  </div>
 
-        <div class="row">
-            <div class="col-sm-3">
-                <div class="form-group">
-                    <label for="jefaturae" class="col-sm-1 control-label">Jefatura</label>
-                        <input type="text" class="form-control form-control-sm" id="jefaturae" name="jefaturae" value="<?php if (isset($row2['jefatura'])) {echo $row2['jefatura'];} ?>" class="form-control" readonly>
-                </div>
-            </div>
+  <!-- Botón editar -->
+  <div class="row justify-content-center">
+    <div class="col-auto">
+      <a href="#" 
+         class="btn btn-primary btn-sm" 
+         data-bs-toggle="modal"
+         data-bs-target="#editarmodal"
+         data-bs-codigo="<?= $row2['codigo'] ?>">
+        Editar
+      </a>
+    </div>
+  </div>
 
-            <div class="col-sm-3">
-                <div class="form-group">
-                    <label for="coordinacione" class="col-sm-1 control-label">Coordinación</label>
-                        <input type="text" class="form-control form-control-sm" id="coordinacione" name="coordinacione" style="text-transform:capitalize;" class="form-control" value="<?php if (isset($row2['coordinacion'])) {echo $row2['coordinacion'];} ?>" readonly>
-                </div>
-            </div>
+  <?php endif; ?>
 
-            <div class="col-sm-3">
-                <div class="form-group">
-                    <label for="cargoe" class="col-sm-1 control-label">Cargo</label>
-                        <input type="text" class="form-control form-control-sm" id="cargoe" name="cargoe" style="text-transform:capitalize;" class="form-control" value="<?php if (isset($row2['cargo'])) {echo $row2['cargo'];} ?>" readonly>
-                </div>
-            </div>
-
-            <div class="col-sm-2">
-                <div class="form-group">
-                    <label for="estadoe" class="col-sm-1 control-label">Estado</label>
-                        <input type="text" class="form-control form-control-sm" id="estadoe" name="estadoe" style="text-transform:capitalize;" class="form-control" value="<?php if (isset($row2['estado1'])) {echo $row2['estado1'];} ?>" readonly>
-                </div>
-            </div>
-        </div>
-
-        <br>
-
-        <div class="row">
-
-            <div class="col-sm-3">
-                <div class="form-group">
-                    <label class="col-sm-1 control-label">Aprobador</label>
-                    <input type="text" class="form-control form-control-sm" id="aprobador" name="aprobador" style="text-transform:capitalize;" class="form-control" value="<?php if (isset($row2['njefe'])) {echo $row2['njefe'];} ?>" readonly>
-                </div> 
-            </div>
-
-            <div class="col-sm-2">
-                <div class="form-group">
-                   <label class="col-sm-1 control-label">Tipo</label>
-                   <input type="text" class="form-control form-control-sm" id="tipo" name="tipo" style="text-transform:capitalize;" class="form-control" value="<?php if (isset($row2['ntipo'])) {echo $row2['ntipo'];} ?>" readonly>
-                </div> 
-            </div>
-
-            <div class="col-sm-2">
-                <div class="form-group">
-                   <label class="col-sm-1 control-label">Regional</label>
-                   <input type="text" class="form-control form-control-sm" id="regional" name="regional" style="text-transform:capitalize;" class="form-control" value="<?php if (isset($row2['regional'])) {echo $row2['regional'];} ?>" readonly>
-                </div> 
-            </div>
-
-            <div class="col-sm-4">
-                <div class="form-group">
-                   <label class="col-sm-1 control-label">Correo</label>
-                   <input type="text" class="form-control form-control-sm" id="correo" name="correo" class="form-control" value="<?php if (isset($row2['correo'])) {echo $row2['correo'];} ?>" readonly>
-                </div> 
-            </div>
-
-        </div>
-
-        <br>
-        <div class="row">
-
-            <div class="col-sm-2">
-                <div class="form-group">
-                   <label class="col-sm-1 control-label">Ingreso</label>
-                   <input type="text" class="form-control form-control-sm" id="ingreso" name="ingreso" style="text-transform:capitalize;" class="form-control" value="<?php if (isset($row2['fingreso'])) {echo $row2['fingreso'];} ?>" readonly>
-                </div> 
-            </div>
-
-
-            <div class="col-sm-3">
-                <div class="form-check">
-                   <label class="col-sm-1 control-label">Menu</label>
-                   <input type="text" class="form-control form-control-sm" id="menu" name="menu" style="text-transform:capitalize;" class="form-control" value="<?php if (isset($row2['opmenu'])) {echo $row2['opmenu'];} ?>" readonly>
-                </div> 
-            </div>
-        </div>
-
-        <br>
-        <div class="row">
-
-
-            <div class="col-sm-3">
-                <div class="form-check">
-                  <label class="form-check-label" for="flexCheckDefault">
-                    Usuario administrador efr?
-                  </label>
-                  <input class="form-check-input" type="checkbox" <?php if ($row2['clave'] == 1) { ?> checked <?php }?> value="1" id="admin" name="admin" readonly>
-                </div>
-            </div>
-
-            <div class="col-sm-3">
-                <div class="form-check">
-                  <label class="form-check-label" for="flexCheckDefault">
-                    Usuario aprobador?
-                  </label>
-                  <input class="form-check-input" type="checkbox" <?php if ($row2['aprobadorefr'] == 2) { ?> checked <?php }?> value="1" id="aprob" name="aprob" readonly>
-                </div>
-            </div>
-
-        </div>
-
-
-        <br>
-
-    
-        <div class="row justify-content-center">
-            <div class="col-auto">
-                    <div class="form-group">
-
-                    <a href="" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#editarmodal"
-                            data-bs-codigo=<?= $row2['codigo']; ?>>Editar</a>
-                    </div>
-            </div>
-        </div>
-   
-    </div> 
 </div>
 
+<!-- =======================================
+     MODAL EDITAR USUARIO
+======================================= -->
+<?php include("modal_editarusuario.php"); ?>
 
+<script>
+// ========================================
+// LLENAR MODAL AUTOMÁTICAMENTE
+// ========================================
+document.addEventListener("DOMContentLoaded",()=>{
+  const editmodal=document.getElementById("editarmodal");
 
- 
-  <script>
-        //detectar la ventana modal
-        let editarmodal = document.getElementById('editarmodal')
+  editmodal.addEventListener("shown.bs.modal",e=>{
+      let button=e.relatedTarget;
+      let cod=button.getAttribute("data-bs-codigo");
 
-        editarmodal.addEventListener('shown.bs.modal',event => {
-            //detecta boton presionado
-            let button = event.relatedTarget
-            let cod = button.getAttribute('data-bs-codigo')  
+      let fd=new FormData();
+      fd.append("codigo",cod);
 
-            let inputCodigo = editarmodal.querySelector('.modal-body #codigo')
-            let inputCedula = editarmodal.querySelector('.modal-body #cedula')
-            let inputNombres = editarmodal.querySelector('.modal-body #nombres')
-            let inputDireccion = editarmodal.querySelector('.modal-body #direccion')
-            let inputGerencia = editarmodal.querySelector('.modal-body #gerencia')
-            let inputJefatura = editarmodal.querySelector('.modal-body #jefatura')
-            let inputCoordinacion = editarmodal.querySelector('.modal-body #coordinacion')
-            let inputCargo = editarmodal.querySelector('.modal-body #cargo')
-            let inputAprobador = editarmodal.querySelector('.modal-body #aprobador')
-            let inputEstado = editarmodal.querySelector('.modal-body #estado')
-            let inputTipo = editarmodal.querySelector('.modal-body #tipo')
-            let inputCiudad = editarmodal.querySelector('.modal-body #ciudad')
-            let inputIngreso = editarmodal.querySelector('.modal-body #ingreso')
-            let inputCorreo = editarmodal.querySelector('.modal-body #correo')
-            let inputMenu = editarmodal.querySelector('.modal-body #menu')
-            let inputPassword = editarmodal.querySelector('.modal-body #password')
-            let inputAdmin = editarmodal.querySelector('.modal-body #admin')
-            let inputAprob = editarmodal.querySelector('.modal-body #aprob')
-            
-           
+      fetch("consedicargo.php",{method:"POST",body:fd})
+      .then(res=>res.json())
+      .then(data=>{
 
+        editmodal.querySelector("#codigo").value=data.codigo;
+        editmodal.querySelector("#cedula").value=data.cedula;
+        editmodal.querySelector("#nombres").value=data.nombres;
+        editmodal.querySelector("#direccion").value=data.iddir;
+        editmodal.querySelector("#gerencia").value=data.idger;
+        editmodal.querySelector("#jefatura").value=data.idjef;
+        editmodal.querySelector("#coordinacion").value=data.idcor;
+        editmodal.querySelector("#cargo").value=data.idcar;
 
-            let url = "consedicargo.php"
-            let formData = new FormData()
-            formData.append('codigo',cod)
+        editmodal.querySelector("#aprobador").value=data.jefe;
 
+        editmodal.querySelector("#estado").value=data.estado;
+        editmodal.querySelector("#tipo").value=data.tipo;
+        editmodal.querySelector("#ciudad").value=data.idc;
 
-            fetch(url,{
-                method: "POST",
-                body: formData
-            }).then (response => response.json())
-            .then(data => {
-                inputCodigo.value = data.codigo;
-                inputCedula.value = data.cedula;
-                inputNombres.value = data.nombres;
-                inputDireccion.value = data.iddir;
-                inputGerencia.value = data.idger;
-                inputJefatura.value = data.idjef;
-                inputCoordinacion.value = data.idcor;
-                inputCargo.value = data.idcar;
-                inputAprobador.value = data.jefe;
-                inputEstado.value = data.estado;
-                inputTipo.value = data.tipo;
-                inputCiudad.value = data.idc;
-                inputIngreso.value = data.fingreso;
-                inputCorreo.value = data.correo;
-                inputMenu.value = data.menu;
-                inputAdmin.value = data.clave;
-                inputAprob.value = data.njefe;
-                inputPassword.value = data.contrasena;
+        editmodal.querySelector("#ingreso").value=data.fingreso;
+        editmodal.querySelector("#correo").value=data.correo;
+        editmodal.querySelector("#menu").value=data.menu;
 
-            }).catch(err => console.log(err))
-        })
-  </script>
-  
-  <script src="assets/js/bootstrap.bundle.min.js"></script>
- <!-- https://www.youtube.com/watch?v=ghbWKVlJ3X8   -->
+        editmodal.querySelector("#password").value=data.contrasena;
 
+        editmodal.querySelector("#adminefr").checked=(data.clave==1);
+        editmodal.querySelector("#aprob").checked=(data.aprobadorefr==2);
+
+      })
+      .catch(err=>console.log(err));
+  });
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

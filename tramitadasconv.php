@@ -194,7 +194,7 @@ error_reporting(0);
                             data-bs-codigo1=<?= $ids; ?>  data-bs-tipo =<?= '1'; ?> style="font-size: 12px;"><i class="bi bi-collection"></i>
                             </button>
                             <button href="" class="btn btn-sm btn-secondary" id="verfinalizar" data-bs-toggle="modal" data-bs-target="#verfinalizarmodal"
-                            data-bs-codigovf=<?= $codigo; ?> data-bs-vsol=<?= $ids; ?>  style="font-size: 12px;"><i class="bi bi-clipboard2-check"></i>
+                            data-bs-vsol=<?= $ids; ?>  style="font-size: 12px;"><i class="bi bi-clipboard2-check"></i>
                             </button>
                         <?php } ?>
 	                </td>
@@ -279,7 +279,6 @@ error_reporting(0);
     verfinalizarmodal.addEventListener('shown.bs.modal',event => {
         //detecta boton presionado
         let button = event.relatedTarget
-        let cod = button.getAttribute('data-bs-codigovf')  
         let sol = button.getAttribute('data-bs-vsol') 
         let tipo = 1
         let inputCodigo = verfinalizarmodal.querySelector('.modal-body #vcodigocol')
@@ -292,6 +291,7 @@ error_reporting(0);
         let inputVresultado = verfinalizarmodal.querySelector('.modal-body #vresultado')
         let inputVlink = verfinalizarmodal.querySelector('.modal-body #vlink')
         let inputRetro = verfinalizarmodal.querySelector('.modal-body #retro')
+
 
     let url = "candidato.php"
         let formData = new FormData();

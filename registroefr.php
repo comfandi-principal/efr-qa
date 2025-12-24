@@ -159,15 +159,6 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
         $("#campo_adicional1").val('');
         $("#campo_adicional2").val('');
 
-        // Mostrar/ocultar sección de beneficiarios
-        /* if (permiteBeneficiarios) {
-          $("#ws-response").show();
-          $("#no-beneficiaries-msg").hide();
-        } else {
-          $("#ws-response").hide();
-          $("#no-beneficiaries-msg").show();
-          $("#selected-beneficiaries-container").hide();
-        } */
 
         // Ocultar/resetear combo
         comboContainer.hide();
@@ -229,10 +220,7 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
             var anti = document.getElementById("ingreso").value;
             var cod = document.getElementById("codigo").value;
 
-
-            if ((anti < 6 && idb == 28) || (anti < 6 && idb == 30) || (anti < 6 && idb == 31) || anti < 6 && idb == 32) {
-              alert("Para solicitar este beneficio minimo debe haber estado vinculado a Comfandi 6 meses ...");
-              document.getElementById('telef').style.display = 'none';
+             document.getElementById('telef').style.display = 'none';
               document.getElementById('fecf').style.display = 'none';
               document.getElementById('dur').style.display = 'none';
               document.getElementById('tiem').style.display = 'none';
@@ -264,172 +252,105 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
               document.getElementById('tipov').style.display = 'none';
               document.getElementById('numcenco').style.display = 'none';
               document.getElementById('ldifc').style.display = 'none';
+              document.getElementById('bdistancia').style.display = 'none';
+              document.getElementById('borigen').style.display = 'none';
+              document.getElementById('lobs').style.display = 'none';
+
+
+            if ((anti < 6 && idb == 28) || (anti < 6 && idb == 30) || (anti < 6 && idb == 31) || anti < 6 && idb == 32) {
+              alert("Para solicitar este beneficio minimo debe haber estado vinculado a Comfandi 6 meses ...");
+             
             } else if (idb == 29 && anti < 36) {
               alert("Para solicitar este beneficio minimo debe haber estado vinculado a Comfandi 3 años ...");
-              document.getElementById('telef').style.display = 'none';
-              document.getElementById('fecf').style.display = 'none';
-              document.getElementById('dur').style.display = 'none';
-              document.getElementById('tiem').style.display = 'none';
-              document.getElementById('fec').style.display = 'none';
-              document.getElementById('lineacd').style.display = 'none';
-              document.getElementById('valor').style.display = 'none';
-              document.getElementById('modali').style.display = 'none';
-              document.getElementById('frec').style.display = 'none';
-              document.getElementById('carga').style.display = 'none';
-              document.getElementById('limage').style.display = 'none';
-              document.getElementById('limage1').style.display = 'none';
-              document.getElementById('hora').style.display = 'none';
-              document.getElementById('flexi').style.display = 'none';
-              document.getElementById('horas').style.display = 'none';
-              document.getElementById('beneficiario').style.display = 'none';
-              document.getElementById('docben').style.display = 'none';
-              document.getElementById('edad').style.display = 'none';
-              document.getElementById('escol').style.display = 'none';
-              document.getElementById('paren').style.display = 'none';
-              document.getElementById('obs').style.display = 'none';
-              document.getElementById('finish').style.display = 'none';
-              document.getElementById('opcionesper').style.display = 'none';
-              document.getElementById('jorn').style.display = 'none';
-              document.getElementById('carga1').style.display = 'none';
-              document.getElementById('ljefe').style.display = 'none';
-              document.getElementById('convoca').style.display = 'none';
-              document.getElementById('tipov').style.display = 'none';
-              document.getElementById('numcenco').style.display = 'none';
-              document.getElementById('ldifc').style.display = 'none';
               document.getElementById('convocatoria').removeAttribute('required');
             } else if (idb == 5) {
               document.getElementById('telef').style.display = 'block';
-              document.getElementById('dur').style.display = 'none';
-              document.getElementById('tiem').style.display = 'none';
-              document.getElementById('fec').style.display = 'none';
-              document.getElementById('fecf').style.display = 'none';
-              document.getElementById('lineacd').style.display = 'none';
-              document.getElementById('valor').style.display = 'none';
-              document.getElementById('modali').style.display = 'none';
-              document.getElementById('frec').style.display = 'none';
-              document.getElementById('carga').style.display = 'none';
-              document.getElementById('limage').style.display = 'none';
-              document.getElementById('limage1').style.display = 'none';
-              document.getElementById('hora').style.display = 'none';
-              document.getElementById('flexi').style.display = 'none';
-              document.getElementById('horas').style.display = 'none';
-              document.getElementById('beneficiario').style.display = 'none';
-              document.getElementById('docben').style.display = 'none';
-              document.getElementById('edad').style.display = 'none';
-              document.getElementById('escol').style.display = 'none';
-              document.getElementById('paren').style.display = 'none';
               document.getElementById('obs').style.display = 'block';
               document.getElementById('finish').style.display = 'block';
-              document.getElementById('opcionesper').style.display = 'none';
-              document.getElementById('jorn').style.display = 'none';
-              document.getElementById('carga1').style.display = 'none';
               document.getElementById('ljefe').style.display = 'block';
-              document.getElementById('convoca').style.display = 'none';
-              document.getElementById('tipov').style.display = 'none';
-              document.getElementById('numcenco').style.display = 'none';
-              document.getElementById('ldifc').style.display = 'none';
-            } else if (idb == 16) {
-              document.getElementById('telef').style.display = 'none';
+              document.getElementById('lobs').style.display = 'block';
+              document.getElementById('observacion').style.display = 'block';
+
+            }  else if (idb == 7) {
+              document.getElementById('dur').style.display = 'block';
+              document.getElementById('fec').style.display = 'block';
+              document.getElementById('tiem').style.display = 'block';
+              document.getElementById('obs').style.display = 'block';
+              document.getElementById('finish').style.display = 'block';
+              document.getElementById('ljefe').style.display = 'block';
+              document.getElementById('lobsper').style.display = 'block';
+              document.getElementById('observacion').style.display = 'block';
+              document.getElementById('carga').style.display = 'block';
+              document.getElementById('limage').style.display = 'block';
+              $('#imagen').attr('required', 'required');
+
+            } else if (idb == 8) {
+              document.getElementById('dur').style.display = 'block';
+              document.getElementById('fec').style.display = 'block';
+              document.getElementById('tiem').style.display = 'block';
+              document.getElementById('obs').style.display = 'block';
+              document.getElementById('finish').style.display = 'block';
+              document.getElementById('ljefe').style.display = 'block';
+              document.getElementById('lobs').style.display = 'block';
+              document.getElementById('observacion').style.display = 'block';
+
+
+            }else if (idb == 16) {
               document.getElementById('dur').style.display = 'block';
               document.getElementById('tiem').style.display = 'block';
               document.getElementById('fec').style.display = 'block';
-              document.getElementById('fecf').style.display = 'none';
-              document.getElementById('lineacd').style.display = 'none';
-              document.getElementById('valor').style.display = 'none';
-              document.getElementById('modali').style.display = 'none';
-              document.getElementById('frec').style.display = 'none';
-              document.getElementById('carga').style.display = 'none';
-              document.getElementById('limage').style.display = 'none';
-              document.getElementById('limage1').style.display = 'none';
-              document.getElementById('hora').style.display = 'none';
-              document.getElementById('flexi').style.display = 'none';
-              document.getElementById('horas').style.display = 'none';
-              document.getElementById('beneficiario').style.display = 'none';
-              document.getElementById('docben').style.display = 'none';
-              document.getElementById('edad').style.display = 'none';
-              document.getElementById('escol').style.display = 'none';
-              document.getElementById('paren').style.display = 'none';
-              document.getElementById('obs').style.display = 'block';
+              document.getElementById('carga').style.display = 'block';
+              document.getElementById('limage').style.display = 'block';
               document.getElementById('finish').style.display = 'block';
               document.getElementById('opcionesper').style.display = 'block';
-              document.getElementById('jorn').style.display = 'none';
-              document.getElementById('carga1').style.display = 'none';
+              document.getElementById('obs').style.display = 'block';
               document.getElementById('ljefe').style.display = 'block';
-              document.getElementById('convoca').style.display = 'none';
-              document.getElementById('tipov').style.display = 'none';
-              document.getElementById('numcenco').style.display = 'none';
-              document.getElementById('ldifc').style.display = 'none';
+              document.getElementById('lobs').style.display = 'block';
+              $('#opcionper').attr('required', 'required');
+              $('#imagen').attr('required', 'required');
+
               $.post("linea.php", {
                 idb: idb
               }, function(data) {
-
                 $("#opcionper").html(data);
-              })
-
-            } else if (idb == 7 || idb == 6 || idb == 18) {
+                  
+                  $(document).on("change", "#opcionper", function() {
+                      let seleccion = $(this).val(); 
+                      if (seleccion == 96) {
+                      $("#unidadmedida").val("D");                        
+                      document.getElementById('paren').style.display = 'block';   
+                          $.post("linea.php", {
+                          idb: seleccion
+                          }, function(data) {
+                          $("#parentesco").html(data);
+                          })
+                                       
+                      }
+                  });
+                  
+                 });
+            } else if (idb == 7 || idb == 6 || idb == 17 || idb == 18 || idb == 25) {
               document.getElementById('dur').style.display = 'block';
               document.getElementById('fec').style.display = 'block';
               document.getElementById('fecf').style.display = 'block';
-              document.getElementById('telef').style.display = 'none';
-              document.getElementById('tiem').style.display = 'none';
-              document.getElementById('lineacd').style.display = 'none';
-              document.getElementById('valor').style.display = 'none';
-              document.getElementById('modali').style.display = 'none';
-              document.getElementById('frec').style.display = 'none';
-              document.getElementById('carga').style.display = 'none';
-              document.getElementById('limage').style.display = 'none';
-              document.getElementById('limage1').style.display = 'none';
-              document.getElementById('hora').style.display = 'none';
-              document.getElementById('flexi').style.display = 'none';
-              document.getElementById('horas').style.display = 'none';
-              document.getElementById('beneficiario').style.display = 'none';
-              document.getElementById('docben').style.display = 'none';
-              document.getElementById('edad').style.display = 'none';
-              document.getElementById('escol').style.display = 'none';
-              document.getElementById('paren').style.display = 'none';
               document.getElementById('obs').style.display = 'block';
-              document.getElementById('finish').style.display = 'block';
-              document.getElementById('opcionesper').style.display = 'none';
-              document.getElementById('jorn').style.display = 'none';
-              document.getElementById('carga1').style.display = 'none';
+              document.getElementById('lobs').style.display = 'block';
               document.getElementById('ljefe').style.display = 'block';
-              document.getElementById('convoca').style.display = 'none';
-              document.getElementById('tipov').style.display = 'none';
-              document.getElementById('numcenco').style.display = 'none';
-              document.getElementById('ldifc').style.display = 'none';
+              document.getElementById('lobs').style.display = 'block';
+              $('#duracion').attr('required', 'required');
             } else if (idb == 19) {
               document.getElementById('dur').style.display = 'block';
               document.getElementById('fec').style.display = 'block';
-              document.getElementById('fecf').style.display = 'none';
-              document.getElementById('telef').style.display = 'none';
-              document.getElementById('tiem').style.display = 'none';
-              document.getElementById('lineacd').style.display = 'none';
-              document.getElementById('valor').style.display = 'none';
-              document.getElementById('modali').style.display = 'none';
-              document.getElementById('frec').style.display = 'none';
               document.getElementById('carga').style.display = 'block';
-              document.getElementById('limage').style.display = 'block';
-              document.getElementById('limage1').style.display = 'block';
-              document.getElementById('hora').style.display = 'none';
-              document.getElementById('flexi').style.display = 'none';
-              document.getElementById('horas').style.display = 'none';
               document.getElementById('beneficiario').style.display = 'block';
-              document.getElementById('docben').style.display = 'none';
-              document.getElementById('edad').style.display = 'none';
-              document.getElementById('escol').style.display = 'none';
+              document.getElementById('limage').style.display = 'block';
               document.getElementById('paren').style.display = 'block';
-              document.getElementById('obs').style.display = 'none';
               document.getElementById('finish').style.display = 'block';
-              document.getElementById('opcionesper').style.display = 'none';
-              document.getElementById('jorn').style.display = 'none';
-              document.getElementById('carga1').style.display = 'none';
               document.getElementById('ljefe').style.display = 'block';
-              document.getElementById('convoca').style.display = 'none';
-              document.getElementById('tipov').style.display = 'none';
-              document.getElementById('numcenco').style.display = 'none';
-              document.getElementById('ldif').style.display = 'none';
-              document.getElementById('link').style.display = 'none';
               document.getElementById('ldifc').style.display = 'block';
+              document.getElementById('lobslic').style.display = 'block';
+              $('#imagen').attr('required', 'required');
+              
               $.post("linea.php", {
                 idb: idb
               }, function(data) {
@@ -438,34 +359,8 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
             } else if (idb == 10) {
               document.getElementById('telef').style.display = 'block';
               document.getElementById('lineacd').style.display = 'block';
-              document.getElementById('dur').style.display = 'none';
-              document.getElementById('fec').style.display = 'none';
-              document.getElementById('fecf').style.display = 'none';
-              document.getElementById('tiem').style.display = 'none';
-              document.getElementById('valor').style.display = 'none';
-              document.getElementById('modali').style.display = 'none';
-              document.getElementById('frec').style.display = 'none';
-              document.getElementById('carga').style.display = 'none';
-              document.getElementById('limage').style.display = 'none';
-              document.getElementById('limage1').style.display = 'none';
-              document.getElementById('hora').style.display = 'none';
-              document.getElementById('flexi').style.display = 'none';
-              document.getElementById('horas').style.display = 'none';
-              document.getElementById('beneficiario').style.display = 'none';
-              document.getElementById('docben').style.display = 'none';
-              document.getElementById('edad').style.display = 'none';
-              document.getElementById('escol').style.display = 'none';
-              document.getElementById('paren').style.display = 'none';
               document.getElementById('obs').style.display = 'block';
               document.getElementById('finish').style.display = 'block';
-              document.getElementById('opcionesper').style.display = 'none';
-              document.getElementById('jorn').style.display = 'none';
-              document.getElementById('carga1').style.display = 'none';
-              document.getElementById('ljefe').style.display = 'none';
-              document.getElementById('convoca').style.display = 'none';
-              document.getElementById('tipov').style.display = 'none';
-              document.getElementById('numcenco').style.display = 'none';
-              document.getElementById('ldifc').style.display = 'none';
               $.post("linea.php", {
                 idb: idb
               }, function(data) {
@@ -475,34 +370,14 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
             } else if (idb == 9) {
               document.getElementById('telef').style.display = 'block';
               document.getElementById('lineacd').style.display = 'block';
-              document.getElementById('dur').style.display = 'none';
-              document.getElementById('fec').style.display = 'none';
-              document.getElementById('fecf').style.display = 'none';
-              document.getElementById('tiem').style.display = 'none';
               document.getElementById('valor').style.display = 'block';
-              document.getElementById('modali').style.display = 'none';
-              document.getElementById('frec').style.display = 'none';
               document.getElementById('carga').style.display = 'block';
               document.getElementById('limage').style.display = 'block';
-              document.getElementById('limage1').style.display = 'none';
-              document.getElementById('hora').style.display = 'none';
-              document.getElementById('flexi').style.display = 'none';
-              document.getElementById('horas').style.display = 'none';
-              document.getElementById('beneficiario').style.display = 'none';
-              document.getElementById('docben').style.display = 'none';
-              document.getElementById('edad').style.display = 'none';
-              document.getElementById('escol').style.display = 'none';
-              document.getElementById('paren').style.display = 'none';
               document.getElementById('obs').style.display = 'block';
               document.getElementById('finish').style.display = 'block';
-              document.getElementById('opcionesper').style.display = 'none';
-              document.getElementById('jorn').style.display = 'none';
-              document.getElementById('carga1').style.display = 'none';
               document.getElementById('ljefe').style.display = 'block';
-              document.getElementById('convoca').style.display = 'none';
-              document.getElementById('tipov').style.display = 'none';
-              document.getElementById('numcenco').style.display = 'none';
-              document.getElementById('ldifc').style.display = 'none';
+              document.getElementById('lobs').style.display = 'block';
+              document.getElementById('fec').style.display = 'none';
               $.post("linea.php", {
                 idb: idb
               }, function(data) {
@@ -510,35 +385,12 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
                 $("#tipoc").html(data);
               })
             } else if (idb == 15) {
-              document.getElementById('telef').style.display = 'none';
-              document.getElementById('lineacd').style.display = 'none';
-              document.getElementById('dur').style.display = 'none';
-              document.getElementById('fec').style.display = 'none';
-              document.getElementById('fecf').style.display = 'none';
-              document.getElementById('tiem').style.display = 'none';
-              document.getElementById('valor').style.display = 'none';
               document.getElementById('modali').style.display = 'block';
-              document.getElementById('carga').style.display = 'none';
-              document.getElementById('limage').style.display = 'none';
-              document.getElementById('limage1').style.display = 'none';
-              document.getElementById('hora').style.display = 'none';
-              document.getElementById('flexi').style.display = 'none';
-              document.getElementById('horas').style.display = 'none';
-              document.getElementById('beneficiario').style.display = 'none';
-              document.getElementById('docben').style.display = 'none';
-              document.getElementById('edad').style.display = 'none';
-              document.getElementById('escol').style.display = 'none';
-              document.getElementById('paren').style.display = 'none';
               document.getElementById('obs').style.display = 'block';
               document.getElementById('finish').style.display = 'block';
-              document.getElementById('opcionesper').style.display = 'none';
-              document.getElementById('jorn').style.display = 'none';
-              document.getElementById('carga1').style.display = 'none';
               document.getElementById('ljefe').style.display = 'block';
-              document.getElementById('convoca').style.display = 'none';
-              document.getElementById('tipov').style.display = 'none';
-              document.getElementById('numcenco').style.display = 'none';
-              document.getElementById('ldifc').style.display = 'none';
+              document.getElementById('lobs').style.display = 'block';
+
               $("#mod").on('change', function() {
                 $("#mod option:selected").each(function() {
                   md = $(this).val();
@@ -554,71 +406,20 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
                   }
                 })
               })
-            } else if (idb == 24 || idb == 9) {
-              document.getElementById('dur').style.display = 'none';
-              document.getElementById('fec').style.display = 'none';
-              document.getElementById('fecf').style.display = 'none';
+            } else if (idb == 24) {
+
               document.getElementById('telef').style.display = 'block';
-              document.getElementById('tiem').style.display = 'none';
-              document.getElementById('lineacd').style.display = 'none';
-              document.getElementById('valor').style.display = 'none';
-              document.getElementById('modali').style.display = 'none';
-              document.getElementById('frec').style.display = 'none';
               document.getElementById('carga').style.display = 'block';
               document.getElementById('limage').style.display = 'block';
-              document.getElementById('limage1').style.display = 'none';
-              document.getElementById('link').style.display = 'none';
-              document.getElementById('link1').style.display = 'none';
-              document.getElementById('hora').style.display = 'none';
-              document.getElementById('flexi').style.display = 'none';
-              document.getElementById('horas').style.display = 'none';
-              document.getElementById('beneficiario').style.display = 'none';
-              document.getElementById('docben').style.display = 'none';
-              document.getElementById('edad').style.display = 'none';
-              document.getElementById('escol').style.display = 'none';
-              document.getElementById('paren').style.display = 'none';
               document.getElementById('obs').style.display = 'block';
               document.getElementById('finish').style.display = 'block';
-              document.getElementById('opcionesper').style.display = 'none';
-              document.getElementById('jorn').style.display = 'none';
-              document.getElementById('carga1').style.display = 'none';
               document.getElementById('ljefe').style.display = 'block';
-              document.getElementById('convoca').style.display = 'none';
-              document.getElementById('tipov').style.display = 'none';
-              document.getElementById('numcenco').style.display = 'none';
-              document.getElementById('ldifc').style.display = 'none';
             } else if (idb == 28 || idb == 29) {
-              document.getElementById('dur').style.display = 'none';
-              document.getElementById('fec').style.display = 'none';
-              document.getElementById('fecf').style.display = 'none';
               document.getElementById('telef').style.display = 'block';
-              document.getElementById('tiem').style.display = 'none';
-              document.getElementById('lineacd').style.display = 'none';
-              document.getElementById('valor').style.display = 'none';
-              document.getElementById('modali').style.display = 'none';
-              document.getElementById('frec').style.display = 'none';
               document.getElementById('carga').style.display = 'block';
               document.getElementById('limage').style.display = 'block';
-              document.getElementById('limage1').style.display = 'none';
-              document.getElementById('link').style.display = 'none';
-              document.getElementById('link1').style.display = 'none';
-              document.getElementById('hora').style.display = 'none';
-              document.getElementById('flexi').style.display = 'none';
-              document.getElementById('horas').style.display = 'none';
-              document.getElementById('beneficiario').style.display = 'none';
-              document.getElementById('docben').style.display = 'none';
-              document.getElementById('edad').style.display = 'none';
-              document.getElementById('escol').style.display = 'none';
-              document.getElementById('paren').style.display = 'none';
-              document.getElementById('obs').style.display = 'none';
-              document.getElementById('opcionesper').style.display = 'none';
-              document.getElementById('jorn').style.display = 'none';
-              document.getElementById('carga1').style.display = 'none';
-              document.getElementById('ljefe').style.display = 'none';
-              document.getElementById('convoca').style.display = 'none';
-              document.getElementById('tipov').style.display = 'none';
-              document.getElementById('numcenco').style.display = 'none';
-              document.getElementById('ldifc').style.display = 'none';
+              document.getElementById('lobs').style.display = 'block';
+
               $.post("valida.php", {
                 idb: idb,
                 cod: cod
@@ -637,199 +438,71 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
               })
 
 
-            } else if (idb == 20 || idb == 22) {
+            } else if (idb == 22) {
               document.getElementById('dur').style.display = 'block';
               document.getElementById('fec').style.display = 'block';
-              document.getElementById('fecf').style.display = 'none';
-              document.getElementById('telef').style.display = 'none';
-              document.getElementById('tiem').style.display = 'none';
-              document.getElementById('lineacd').style.display = 'none';
-              document.getElementById('valor').style.display = 'none';
-              document.getElementById('modali').style.display = 'none';
-              document.getElementById('frec').style.display = 'none';
               document.getElementById('carga').style.display = 'block';
               document.getElementById('limage').style.display = 'block';
-              document.getElementById('limage1').style.display = 'none';
-              document.getElementById('link').style.display = 'none';
-              document.getElementById('link1').style.display = 'none';
-              document.getElementById('hora').style.display = 'none';
-              document.getElementById('flexi').style.display = 'none';
-              document.getElementById('horas').style.display = 'none';
-              document.getElementById('beneficiario').style.display = 'none';
-              document.getElementById('docben').style.display = 'none';
-              document.getElementById('edad').style.display = 'none';
-              document.getElementById('escol').style.display = 'none';
-              document.getElementById('paren').style.display = 'none';
               document.getElementById('obs').style.display = 'block';
               document.getElementById('finish').style.display = 'block';
-              document.getElementById('opcionesper').style.display = 'none';
-              document.getElementById('jorn').style.display = 'none';
-              document.getElementById('carga1').style.display = 'none';
               document.getElementById('ljefe').style.display = 'block';
-              document.getElementById('convoca').style.display = 'none';
-              document.getElementById('tipov').style.display = 'none';
-              document.getElementById('numcenco').style.display = 'none';
-              document.getElementById('ldifc').style.display = 'none';
-            } else if (idb == 21) {
-              document.getElementById('dur').style.display = 'none';
+              document.getElementById('lobsper').style.display = 'block';
+               document.getElementById('lineacd').style.display = 'block';
+              $.post("linea.php", {
+                idb: idb
+              }, function(data) {
+
+                $("#tipoc").html(data);
+              })
+
+            }else if (idb == 20) {
+              document.getElementById('dur').style.display = 'block';
               document.getElementById('fec').style.display = 'block';
-              document.getElementById('fecf').style.display = 'none';
-              document.getElementById('telef').style.display = 'none';
-              document.getElementById('tiem').style.display = 'none';
-              document.getElementById('lineacd').style.display = 'none';
-              document.getElementById('valor').style.display = 'none';
-              document.getElementById('modali').style.display = 'none';
-              document.getElementById('frec').style.display = 'none';
-              document.getElementById('carga').style.display = 'none';
-              document.getElementById('limage').style.display = 'none';
-              document.getElementById('limage1').style.display = 'none';
+              document.getElementById('limage').style.display = 'block';
+              document.getElementById('obs').style.display = 'block';
+              document.getElementById('finish').style.display = 'block';
+              document.getElementById('ljefe').style.display = 'block';
+              document.getElementById('lobs').style.display = 'block';
+              document.getElementById('carga').style.display = 'block';
+             }else if (idb == 21) {
+              document.getElementById('fec').style.display = 'block';
               document.getElementById('hora').style.display = 'block';
-              document.getElementById('flexi').style.display = 'none';
-              document.getElementById('horas').style.display = 'none';
-              document.getElementById('beneficiario').style.display = 'none';
-              document.getElementById('docben').style.display = 'none';
-              document.getElementById('edad').style.display = 'none';
-              document.getElementById('escol').style.display = 'none';
-              document.getElementById('paren').style.display = 'none';
               document.getElementById('obs').style.display = 'block';
               document.getElementById('finish').style.display = 'block';
-              document.getElementById('opcionesper').style.display = 'none';
-              document.getElementById('jorn').style.display = 'none';
-              document.getElementById('carga1').style.display = 'none';
               document.getElementById('ljefe').style.display = 'block';
-              document.getElementById('convoca').style.display = 'none';
-              document.getElementById('tipov').style.display = 'none';
-              document.getElementById('numcenco').style.display = 'none';
-              document.getElementById('ldifc').style.display = 'none';
+              document.getElementById('lobs').style.display = 'block';
+
             } else if (idb == 12) {
-              document.getElementById('telef').style.display = 'none';
-              document.getElementById('fecf').style.display = 'none';
-              document.getElementById('dur').style.display = 'none';
-              document.getElementById('tiem').style.display = 'none';
               document.getElementById('fec').style.display = 'block';
-              document.getElementById('lineacd').style.display = 'none';
-              document.getElementById('valor').style.display = 'none';
-              document.getElementById('modali').style.display = 'none';
-              document.getElementById('frec').style.display = 'none';
-              document.getElementById('carga').style.display = 'none';
-              document.getElementById('limage').style.display = 'none';
-              document.getElementById('limage1').style.display = 'none';
-              document.getElementById('hora').style.display = 'none';
-              document.getElementById('flexi').style.display = 'none';
-              document.getElementById('horas').style.display = 'none';
-              document.getElementById('beneficiario').style.display = 'none';
-              document.getElementById('docben').style.display = 'none';
-              document.getElementById('edad').style.display = 'none';
-              document.getElementById('escol').style.display = 'none';
-              document.getElementById('paren').style.display = 'none';
               document.getElementById('obs').style.display = 'block';
               document.getElementById('finish').style.display = 'block';
-              document.getElementById('opcionesper').style.display = 'none';
-              document.getElementById('jorn').style.display = 'none';
-              document.getElementById('carga1').style.display = 'none';
               document.getElementById('ljefe').style.display = 'block';
-              document.getElementById('convoca').style.display = 'none';
-              document.getElementById('tipov').style.display = 'none';
-              document.getElementById('numcenco').style.display = 'none';
-              document.getElementById('ldifc').style.display = 'none';
+              document.getElementById('lobs').style.display = 'block';
+
             } else if (idb == 27) {
-              document.getElementById('telef').style.display = 'none';
-              document.getElementById('fecf').style.display = 'none';
-              document.getElementById('dur').style.display = 'none';
-              document.getElementById('tiem').style.display = 'none';
-              document.getElementById('fec').style.display = 'none';
-              document.getElementById('lineacd').style.display = 'none';
-              document.getElementById('valor').style.display = 'none';
-              document.getElementById('modali').style.display = 'none';
-              document.getElementById('frec').style.display = 'none';
-              document.getElementById('carga').style.display = 'none';
-              document.getElementById('limage').style.display = 'none';
-              document.getElementById('limage1').style.display = 'none';
-              document.getElementById('hora').style.display = 'none';
               document.getElementById('flexi').style.display = 'block';
-              document.getElementById('horas').style.display = 'none';
-              document.getElementById('beneficiario').style.display = 'none';
-              document.getElementById('docben').style.display = 'none';
-              document.getElementById('edad').style.display = 'none';
-              document.getElementById('escol').style.display = 'none';
-              document.getElementById('paren').style.display = 'none';
               document.getElementById('obs').style.display = 'block';
               document.getElementById('finish').style.display = 'block';
-              document.getElementById('opcionesper').style.display = 'none';
-              document.getElementById('jorn').style.display = 'none';
-              document.getElementById('carga1').style.display = 'none';
               document.getElementById('ljefe').style.display = 'block';
-              document.getElementById('convoca').style.display = 'none';
-              document.getElementById('tipov').style.display = 'none';
-              document.getElementById('numcenco').style.display = 'none';
-              document.getElementById('ldifc').style.display = 'none';
+              document.getElementById('lobs').style.display = 'block';
             } else if (idb == 11) {
-              document.getElementById('telef').style.display = 'none';
-              document.getElementById('lineacd').style.display = 'none';
               document.getElementById('dur').style.display = 'block';
               document.getElementById('fec').style.display = 'block';
-              document.getElementById('fecf').style.display = 'none';
-              document.getElementById('tiem').style.display = 'none';
               document.getElementById('horas').style.display = 'block';
-              document.getElementById('valor').style.display = 'none';
-              document.getElementById('modali').style.display = 'none';
-              document.getElementById('frec').style.display = 'none';
-              document.getElementById('carga').style.display = 'none';
-              document.getElementById('limage').style.display = 'none';
-              document.getElementById('limage1').style.display = 'none';
-              document.getElementById('link').style.display = 'none';
-              document.getElementById('link1').style.display = 'none';
-              document.getElementById('hora').style.display = 'none';
-              document.getElementById('flexi').style.display = 'none';
-              document.getElementById('beneficiario').style.display = 'none';
-              document.getElementById('docben').style.display = 'none';
-              document.getElementById('edad').style.display = 'none';
-              document.getElementById('escol').style.display = 'none';
-              document.getElementById('paren').style.display = 'none';
               document.getElementById('obs').style.display = 'block';
               document.getElementById('finish').style.display = 'block';
-              document.getElementById('opcionesper').style.display = 'none';
-              document.getElementById('jorn').style.display = 'none';
-              document.getElementById('carga1').style.display = 'none';
               document.getElementById('ljefe').style.display = 'block';
-              document.getElementById('convoca').style.display = 'none';
-              document.getElementById('tipov').style.display = 'none';
-              document.getElementById('numcenco').style.display = 'none';
-              document.getElementById('ldifc').style.display = 'none';
+              document.getElementById('lobs').style.display = 'block';
             } else if (idb == 30 || idb == 32) {
-              document.getElementById('telef').style.display = 'none';
-              document.getElementById('lineacd').style.display = 'none';
-              document.getElementById('dur').style.display = 'none';
-              document.getElementById('fec').style.display = 'none';
-              document.getElementById('fecf').style.display = 'none';
-              document.getElementById('tiem').style.display = 'none';
-              document.getElementById('horas').style.display = 'none';
-              document.getElementById('valor').style.display = 'none';
-              document.getElementById('modali').style.display = 'none';
-              document.getElementById('frec').style.display = 'none';
               document.getElementById('carga').style.display = 'block';
               document.getElementById('limage').style.display = 'block';
-              document.getElementById('limage1').style.display = 'none';
-              document.getElementById('link').style.display = 'none';
-              document.getElementById('link1').style.display = 'none';
-              document.getElementById('hora').style.display = 'none';
-              document.getElementById('flexi').style.display = 'none';
               document.getElementById('beneficiario').style.display = 'block';
               document.getElementById('docben').style.display = 'block';
               document.getElementById('edad').style.display = 'block';
               document.getElementById('escol').style.display = 'block';
-              document.getElementById('paren').style.display = 'none';
               document.getElementById('lesc').style.display = 'block';
-              document.getElementById('ldif').style.display = 'none';
-              document.getElementById('obs').style.display = 'none';
               document.getElementById('finish').style.display = 'block';
-              document.getElementById('opcionesper').style.display = 'none';
-              document.getElementById('ljefe').style.display = 'none';
-              document.getElementById('convoca').style.display = 'none';
-              document.getElementById('tipov').style.display = 'none';
-              document.getElementById('numcenco').style.display = 'none';
-              document.getElementById('ldifc').style.display = 'none';
-
+              document.getElementById('lobs').style.display = 'block';
               $.post("linea.php", {
                 idb: idb
               }, function(data) {
@@ -861,82 +534,28 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
 
 
             } else if (idb == 31) {
-              document.getElementById('telef').style.display = 'none';
-              document.getElementById('lineacd').style.display = 'none';
-              document.getElementById('dur').style.display = 'none';
-              document.getElementById('fec').style.display = 'none';
-              document.getElementById('fecf').style.display = 'none';
-              document.getElementById('tiem').style.display = 'none';
-              document.getElementById('horas').style.display = 'none';
-              document.getElementById('valor').style.display = 'none';
-              document.getElementById('modali').style.display = 'none';
-              document.getElementById('frec').style.display = 'none';
               document.getElementById('carga').style.display = 'block';
               document.getElementById('limage').style.display = 'block';
-              document.getElementById('limage1').style.display = 'none';
-              document.getElementById('link').style.display = 'none';
-              document.getElementById('link1').style.display = 'none';
-              document.getElementById('hora').style.display = 'none';
-              document.getElementById('flexi').style.display = 'none';
               document.getElementById('beneficiario').style.display = 'block';
-              document.getElementById('docben').style.display = 'none';
-              document.getElementById('edad').style.display = 'none';
-              document.getElementById('escol').style.display = 'none';
               document.getElementById('paren').style.display = 'block';
-              document.getElementById('lesc').style.display = 'none';
               document.getElementById('ldif').style.display = 'block';
-              document.getElementById('obs').style.display = 'none';
               document.getElementById('finish').style.display = 'block';
-              document.getElementById('opcionesper').style.display = 'none';
-              document.getElementById('jorn').style.display = 'none';
-              document.getElementById('carga1').style.display = 'none';
-              document.getElementById('ljefe').style.display = 'none';
-              document.getElementById('convoca').style.display = 'none';
-              document.getElementById('tipov').style.display = 'none';
-              document.getElementById('numcenco').style.display = 'none';
-              document.getElementById('ldifc').style.display = 'none';
+              document.getElementById('lobs').style.display = 'block';
               $.post("linea.php", {
                 idb: idb
               }, function(data) {
                 $("#parentesco").html(data);
               })
             } else if (idb == 33) {
-              document.getElementById('telef').style.display = 'none';
-              document.getElementById('lineacd').style.display = 'none';
-              document.getElementById('dur').style.display = 'none';
-              document.getElementById('fec').style.display = 'none';
-              document.getElementById('fecf').style.display = 'none';
-              document.getElementById('tiem').style.display = 'none';
-              document.getElementById('horas').style.display = 'none';
-              document.getElementById('valor').style.display = 'none';
-              document.getElementById('modali').style.display = 'none';
-              document.getElementById('frec').style.display = 'none';
               document.getElementById('carga').style.display = 'block';
-              document.getElementById('limage').style.display = 'none';
               document.getElementById('limage1').style.display = 'block';
               document.getElementById('link').style.display = 'block';
-              document.getElementById('link1').style.display = 'none';
-              document.getElementById('hora').style.display = 'none';
-              document.getElementById('flexi').style.display = 'none';
-              document.getElementById('beneficiario').style.display = 'none';
-              document.getElementById('docben').style.display = 'none';
-              document.getElementById('edad').style.display = 'none';
-              document.getElementById('escol').style.display = 'none';
-              document.getElementById('paren').style.display = 'none';
-              document.getElementById('lesc').style.display = 'none';
-              document.getElementById('ldif').style.display = 'none';
-              document.getElementById('obs').style.display = 'none';
               document.getElementById('finish').style.display = 'block';
-              document.getElementById('opcionesper').style.display = 'none';
-              document.getElementById('jorn').style.display = 'none';
-              document.getElementById('carga1').style.display = 'none';
               document.getElementById('ljefe').style.display = 'block';
               document.getElementById('jefe').style.display = 'block';
               document.getElementById('convoca').style.display = 'block';
               document.getElementById('convocatoria').setAttribute('required', 'required');
-              document.getElementById('tipov').style.display = 'none';
-              document.getElementById('numcenco').style.display = 'none';
-              document.getElementById('ldifc').style.display = 'none';
+              document.getElementById('lobs').style.display = 'block';
               $.post("linea.php", {
                 idb: idb
               }, function(data) {
@@ -969,38 +588,10 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
               })
             } else if(idb == 34)
                   {
-                         document.getElementById('telef').style.display = 'none';
-                         document.getElementById('lineacd').style.display = 'none';
-                         document.getElementById('dur').style.display = 'none';
-                         document.getElementById('fec').style.display = 'none';
-                         document.getElementById('fecf').style.display = 'none';                     
-                         document.getElementById('tiem').style.display = 'none';
-                         document.getElementById('horas').style.display = 'none';
-                         document.getElementById('valor').style.display = 'none';
-                         document.getElementById('modali').style.display = 'none';
-                         document.getElementById('frec').style.display = 'none';
-                         document.getElementById('carga').style.display = 'none';
-                         document.getElementById('limage').style.display = 'none';
-                         document.getElementById('limage1').style.display = 'none';
-                         document.getElementById('link').style.display = 'none';
-                         document.getElementById('link1').style.display = 'none';
                          document.getElementById('hora').style.display = 'block';
-                         document.getElementById('flexi').style.display = 'none';
-                         document.getElementById('beneficiario').style.display = 'none';
-                         document.getElementById('docben').style.display = 'none';
-                         document.getElementById('edad').style.display = 'none';
-                         document.getElementById('escol').style.display = 'none';
-                         document.getElementById('paren').style.display = 'none';
-                         document.getElementById('lesc').style.display = 'none';
-                         document.getElementById('ldif').style.display = 'none'; 
                          document.getElementById('obs').style.display = 'block'; 
                          document.getElementById('finish').style.display = 'block'; 
-                         document.getElementById('opcionesper').style.display = 'none';
-                         document.getElementById('jorn').style.display = 'none';
-                         document.getElementById('carga1').style.display = 'none';
                          document.getElementById('ljefe').style.display = 'block';
-                         document.getElementById('convoca').style.display = 'none';
-                         document.getElementById('ldifc').style.display = 'none';
                          document.getElementById('tipov').style.display = 'block';
                          document.getElementById('bmapa').style.display = 'block';
                          document.getElementById('bdistancia').style.display = 'block';
@@ -1008,39 +599,41 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
                          document.getElementById('bdestino').style.display = 'block';
                          document.getElementById('tipor').style.display = 'block';
                          document.getElementById('numcenco').style.display = 'block';
+                         document.getElementById('lobs').style.display = 'block';
                        
                          
-                  } else {
-              document.getElementById('telef').style.display = 'none';
-              document.getElementById('fecf').style.display = 'none';
+                  } 
+              else if (idb == 35) {
+             document.getElementById('lobs').style.display = 'block';
+
+                $("#actividad").on('change', function() {
+                  let det = $(this).val(); // valor seleccionado
+                  alert(det);
+                  if (det) {
+                    $.post("detactividad.php", { det: det }, function(data) {
+                      // 'data' debe ser la URL del archivo devuelto por PHP
+                      Swal.fire({
+                        title: "Actividades",
+                        html: '<iframe src="' + data + '" width="100%" height="600px"></iframe>',
+                        showConfirmButton: true,
+                        confirmButtonText: "Aceptar",
+                        width: '80%',
+                        heightAuto: false,
+                        customClass: 'swal-wide',
+                      });
+                    });
+                  }
+                });
+
+               
+            }else {
               document.getElementById('dur').style.display = 'block';
               document.getElementById('tiem').style.display = 'block';
               document.getElementById('fec').style.display = 'block';
-              document.getElementById('lineacd').style.display = 'none';
-              document.getElementById('valor').style.display = 'none';
-              document.getElementById('modali').style.display = 'none';
-              document.getElementById('frec').style.display = 'none';
-              document.getElementById('carga').style.display = 'none';
-              document.getElementById('limage').style.display = 'none';
-              document.getElementById('limage1').style.display = 'none';
-              document.getElementById('hora').style.display = 'none';
-              document.getElementById('flexi').style.display = 'none';
-              document.getElementById('horas').style.display = 'none';
-              document.getElementById('beneficiario').style.display = 'none';
-              document.getElementById('docben').style.display = 'none';
-              document.getElementById('edad').style.display = 'none';
-              document.getElementById('escol').style.display = 'none';
-              document.getElementById('paren').style.display = 'none';
               document.getElementById('obs').style.display = 'block';
               document.getElementById('finish').style.display = 'block';
-              document.getElementById('opcionesper').style.display = 'none';
-              document.getElementById('jorn').style.display = 'none';
-              document.getElementById('carga1').style.display = 'none';
               document.getElementById('ljefe').style.display = 'block';
-              document.getElementById('convoca').style.display = 'none';
-              document.getElementById('tipov').style.display = 'none';
-              document.getElementById('numcenco').style.display = 'none';
-              document.getElementById('ldifc').style.display = 'none';
+              document.getElementById('lobs').style.display = 'black';
             }
           });
         });
@@ -1094,167 +687,118 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
     //#################### VALIDA ANTES DE GUARDAR #######################//
 
     function enviado() {
+  //$("#finish").prop("disabled", true).text("Enviando...");
 
-      $("#finish").prop("disabled", true);
-      $("#finish").text("Enviando...");
+  var valcod = $("#codigo").val();
+  var valben = $("#beneficio").val();
+  var valdur = $("#duracion").val();
+  var valtel = $('#telefono').val().trim();
+  var valima = $("#imagen").val();
+  var valdoc = $("#numdocben").val();
+  var valnom = $("#nombreben").val();
+  var valedad = $("#edadben").val();
+  var docben = $("#numdocben").val();
+  var docjur = $("#docjura").val();
+  var conv = $("#convocatoria").val();
 
-      var valcod = $("#codigo").val();
-      var valben = $("#beneficio").val();
-      var valdur = $("#duracion").val();
-      var valtel = $('#telefono').val().trim();
-      var valima = $("#imagen").val();
-      var valdoc = $("#numdocben").val();
-      var valnom = $("#nombreben").val();
-      var valedad = $("#edadben").val();
-      var docben = $("#numdocben").val();
-      var docjur = $("#docjura").val();
-      var conv = $("#convocatoria").val();
+  
+  var solicitudCompleta = true;
 
-      var solicitudCompleta = true;
-      var resultadoFinal = false;
+  $.ajax({
+    type: "POST",
+    url: "permiso.php",
+    data: { idb: idb, cd: valcod },
+    async: false,
+    success: function(data) {
+      var valact = data;
 
-      $.ajax({
-        type: "POST",
-        url: "permiso.php",
-        data: {
-          idb: idb,
-          cd: valcod
-        },
-        async: false,
-        success: function(data) {
-          var valact = data;
+      // ✅ función auxiliar para habilitar el botón y detener
+      function errorForm(msg) {
+        alert(msg);
+        solicitudCompleta = false;
+        //$("#finish").prop("disabled", false).text("Guardar");
+      }
 
-          switch (valben) {
-            case '5':
-              if (valtel === "") {
-                alert("El número de celular es obligatorio, por favor ingréselo.");
-                solicitudCompleta = false;
-                return;
-              }
-              break;
+      switch (valben) {
+        case '5':
+          if (valtel === "") return errorForm("El número de celular es obligatorio, por favor ingréselo.");
+          break;
+                 
+        case '20':
+        case '22':
+        case '24':
+          if (valima === '') return errorForm("El campo soporte es requerido, por favor ingréselo.");
+          break;
 
-            case '11':
-              if (valdur > 6) {
-                alert("Este beneficio solo permite solicitar máximo 6 horas mensuales, por favor rectifique...");
-                solicitudCompleta = false;
-                return;
-              } else if ((parseInt(valact) + parseInt(valdur)) > 6) {
-                alert("El permiso que está solicitando supera la cantidad de horas por mes. Hasta la fecha ha solicitado " + valact + " horas.");
-                solicitudCompleta = false;
-                return;
-              }
-              break;
+        case '28':
+        case '29':
+          if (valtel === '' || valima === '')
+            return errorForm("Los campos teléfono y soporte son requeridos, por favor ingréselos.");
+          break;
 
-            case '20':
-            case '22':
-            case '24':
-              if (valima === '') {
-                alert("El campo soporte es requerido, por favor ingréselo.");
-                solicitudCompleta = false;
-                return;
-              }
-              break;
+        case '30':
+          var hoy = new Date();
+          var fechan = new Date(valedad);
+          var edad = hoy.getFullYear() - fechan.getFullYear();
+          var mes = hoy.getMonth() - fechan.getMonth();
 
-            case '28':
-            case '29':
-              if (valtel === '' || valima === '') {
-                alert("Los campos teléfono y soporte son requeridos, por favor ingréselos.");
-                solicitudCompleta = false;
-                return;
-              }
-              break;
+          if (edad < 3 || edad > 24)
+            return errorForm("La Edad del beneficiario no está en el rango autorizado para el beneficio (3 a 23 años cumplidos).");
 
-            case '30':
-              var hoy = new Date();
-              var fechan = new Date(valedad);
-              var edad = hoy.getFullYear() - fechan.getFullYear();
-              const mes = hoy.getMonth() - fechan.getMonth();
-
-              if (edad >= 3 && edad <= 24) {
-                if (esc != 20) {
-                  if (valdoc === '' || valnom === '' || valedad === '' || valima === '') {
-                    alert("Los campos documento, nombres, fecha de nacimiento y soportes son requeridos, por favor ingréselos.");
-                    solicitudCompleta = false;
-                    return;
-                  }
-                } else if (esc == 20 && jd == 2) {
-                  if (valdoc === '' || valnom === '' || valedad === '' || valima === '' || docjur === '') {
-                    alert("Los campos documento, nombres, fecha de nacimiento y soportes son requeridos, por favor ingréselos.");
-                    solicitudCompleta = false;
-                    return;
-                  }
-                } else {
-                  if (valdoc === '' || valnom === '' || valedad === '' || valima === '') {
-                    alert("Los campos documento, nombres, fecha de nacimiento y soportes son requeridos, por favor ingréselos.");
-                    solicitudCompleta = false;
-                    return;
-                  }
-                }
-              } else {
-                alert("La Edad del beneficiario no está en el rango autorizado para el beneficio, que es desde los 3 años hasta los 23 años cumplidos.");
-                solicitudCompleta = false;
-                return;
-              }
-              break;
-
-            case '31':
-              if (valnom === '' || valima === '') {
-                alert("Los campos nombres y soportes son requeridos, por favor ingréselos.");
-                solicitudCompleta = false;
-                return;
-              }
-              break;
-
-            case '32':
-              if (valdoc === '' || valnom === '' || valedad === '' || valima === '') {
-                alert("Los campos documento, nombres, fecha de nacimiento y soportes son requeridos, por favor ingréselos.");
-                solicitudCompleta = false;
-                return;
-              } else {
-                var hoy = new Date();
-                var fechan = new Date(valedad);
-                var diferencia = hoy.getTime() - fechan.getTime();
-                var edad = Math.abs(diferencia / (1000 * 3600 * 24 * 30 * 12));
-
-                if (!(edad >= 3 && edad < 31)) {
-                  alert("La Edad del beneficiario no está en el rango autorizado para el beneficio, que es desde los 3 años hasta los 30 años cumplidos.");
-                  solicitudCompleta = false;
-                  return;
-                }
-              }
-              break;
-
-            case '33':
-              if (conv === '0' || valima === '') {
-                alert("Debe seleccionar la convocatoria y adjuntar el soporte...");
-                solicitudCompleta = false;
-                return;
-              }
-              break;
-
-            default:
-              break;
-          }
-
-          if (solicitudCompleta) {
-            resultadoFinal = true;
+          if (esc != 20) {
+            if (valdoc === '' || valnom === '' || valedad === '' || valima === '')
+              return errorForm("Los campos documento, nombres, fecha de nacimiento y soportes son requeridos, por favor ingréselos.");
+          } else if (esc == 20 && jd == 2) {
+            if (valdoc === '' || valnom === '' || valedad === '' || valima === '' || docjur === '')
+              return errorForm("Los campos documento, nombres, fecha de nacimiento y soportes son requeridos, por favor ingréselos.");
           } else {
-            // Si no es válido, re-habilito el botón para que se pueda corregir el formulario
-            $("#finish").prop("disabled", false);
-            $("#finish").text("Guardar");
-            resultadoFinal = false;
+            if (valdoc === '' || valnom === '' || valedad === '' || valima === '')
+              return errorForm("Los campos documento, nombres, fecha de nacimiento y soportes son requeridos, por favor ingréselos.");
           }
-        },
-        error: function() {
-          alert("Error consultando permisos. Intente nuevamente.");
-          $("#finish").prop("disabled", false);
-          $("#finish").text("Guardar");
-          resultadoFinal = false;
-        }
-      });
+          break;
 
-      return resultadoFinal;
+        case '31':
+          if (valnom === '' || valima === '')
+            return errorForm("Los campos nombres y soportes son requeridos, por favor ingréselos.");
+          break;
+
+        case '32':
+          if (valdoc === '' || valnom === '' || valedad === '' || valima === '')
+            return errorForm("Los campos documento, nombres, fecha de nacimiento y soportes son requeridos, por favor ingréselos.");
+          else {
+            var hoy = new Date();
+            var fechan = new Date(valedad);
+            var diferencia = hoy.getTime() - fechan.getTime();
+            var edad = Math.abs(diferencia / (1000 * 3600 * 24 * 30 * 12));
+
+            if (!(edad >= 3 && edad < 31))
+              return errorForm("La Edad del beneficiario no está en el rango autorizado (3 a 30 años cumplidos).");
+          }
+          break;
+
+        case '33':
+          if (conv === '0' || valima === '')
+            return errorForm("Debe seleccionar la convocatoria y adjuntar el soporte...");
+          break;
+      }
+
+      // ✅ Si todo bien, continuar
+      if (solicitudCompleta) {
+        resultadoFinal = true;
+      } else {
+        //$("#finish").prop("disabled", false).text("Guardar");
+        resultadoFinal = false;
+      }
+    },
+    error: function() {
+      alert("Error consultando permisos. Intente nuevamente.");
+      //$("#finish").prop("disabled", false).text("Guardar");
+      resultadoFinal = false;
     }
+  });
+
+  return resultadoFinal;
+}
 
 
 
@@ -1316,11 +860,38 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
         var dur = $("#duracion").val();
         var fi = $("#fecha").val();
         var valben = $("#beneficio").val();
+        var parent = $("#parentesco").val();
+        var permi = $("#opcionper").val();
+        var valcod = $("#codigo").val();
 
-        if (valben == 20 && dur > 4) {
+        if (valben == 11)
+        {
+          $.ajax({
+          type: "POST",
+          url: "permiso.php",
+          data: { idb: valben, cd: valcod },
+          async: false,
+            success: function(data) {
+              var valact = data
+              var tdias = parseInt(valact) + parseInt(dur);
+              
+                if (tdias > 6){
+                  alert ("El permiso que está solicitando supera la cantidad de horas por mes. Hasta la fecha ha solicitado " + valact + " horas.");
+                  document.getElementById("duracion").value = 0;
+
+                  }
+            }
+              
+          });
+        }  
+
+      
+
+        else if (valben == 20 && dur > 4) {
           alert("Este beneficio contempla un máximo de 4 días de permiso. Le agradecemos que revise su solicitud ");
           document.getElementById("duracion").value = 4;
-        } else if (valben == 19 || valben == 7) {
+        
+        } else if ( valben == 7) {
           document.getElementById('fecf').style.display = 'block';
           $.post("diascal.php", {
             fecha: fi,
@@ -1329,7 +900,60 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
             $("#fechaf").html(data);
           });
 
-        } else if (valben == 6 || valben == 18 || valben == 20 || valben == 22) {
+        } else if ( valben == 16 && permi == 96) {
+          document.getElementById('fecf').style.display = 'block';
+          document.getElementById("duracion").value = 5;
+          $.post("habiles.php", {
+            fecha: fi,
+            v: dur
+          }, function(data) {
+            $("#fechaf").html(data);
+          });
+
+        } else if ( valben == 16 && permi == 97) {
+          document.getElementById('fecf').style.display = 'block';
+          $("#unidadmedida").val("D"); 
+          if (dur > 3)
+          {
+            alert("Este beneficio contempla un máximo de 3 días de permiso. Le agradecemos que revise su solicitud ");
+            document.getElementById("duracion").value = 3;
+          }
+          else {
+                  $.post("habiles.php", {
+                    fecha: fi,
+                    v: dur
+                  }, function(data) {
+                    $("#fechaf").html(data);
+                  });
+            }    
+
+        }else if (valben == 19 ) {
+
+          if (parent == 45 && dur > 15)
+          {
+            alert("Este beneficio contempla un máximo de 15 días de permiso. Le agradecemos que revise su solicitud ");
+            document.getElementById("duracion").value = 15;
+          }
+          if ((parent == 46 || parent == 47 || parent == 48) && dur > 8)
+          {
+            alert("Este beneficio contempla un máximo de 8 días de permiso. Le agradecemos que revise su solicitud ");
+            document.getElementById("duracion").value = 8;
+          }
+
+              document.getElementById('fecf').style.display = 'block';
+              $.post("habiles.php", {
+                fecha: fi,
+                v: dur
+              }, function(data) {
+                $("#fechaf").html(data);
+              });
+
+        } 
+        else if (valben == 22 && dur > 3) {
+          alert("Este beneficio contempla un máximo de 3 días de permiso. Le agradecemos que revise su solicitud ");
+          document.getElementById("duracion").value = 3;
+        }
+        else if (valben == 6 || valben == 18 || valben == 20 || valben == 22) {
           document.getElementById('fecf').style.display = 'block';
           $.post("habiles.php", {
             fecha: fi,
@@ -1627,7 +1251,24 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
                     </div>
 
                     <div class="row" id="detalle" style="display: none">
-                      <div class="col-sm-3" id="fec">
+
+
+                       <div class="col-sm-5" id='opcionesper' style="display: none">
+                          <label class="col-sm-5 control-label">Detalle</label>
+                          <select class="form-control" style="text-transform:uppercase;" name="opcionper" id="opcionper" required>
+                          </select>
+                        </div>
+
+                        <div class="col-sm-4" id="paren" style="display: none">
+                        <div class="form-group">
+                          <label>Parentesco</label>
+                          <select name="parentesco" id="parentesco" class="form-control">
+                          </select>
+                        </div>
+                      </div>
+
+
+                      <div class="col-sm-3" id="fec" style="display: none;">
                         <div class="form-group">
                           <label>Fecha</label>
                           <input type="date" class="form-control" name="fecha" id="fecha" required>
@@ -1750,13 +1391,6 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
                         </div>
                       </div>
 
-                      <div class="col-sm-4" id="paren" style="display: none">
-                        <div class="form-group">
-                          <label>Parentesco</label>
-                          <select name="parentesco" id="parentesco" class="form-control">
-                          </select>
-                        </div>
-                      </div>
 
                       <div class="col-sm-4" id="hora" style="display: none">
                         <div class="form-group" >
@@ -1849,16 +1483,16 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
 
                       <div class="col-sm-8" id="carga" style="display: none">
                         <div class="form-group">
-                          <a href="assets/Inscripcion.docx" download="Inscripcion.docx" id="link">
-                            <font color="#050eb0">1. Descargar formato de Inscripción</font>
+                          <a href="assets/Inscripcion.docx" download="Inscripcion.docx" id="link" style="display: none">
+                            <font color="#050eb0">- Descargar formato de Inscripción</font>
                           </a>
                           <label id='limage1' style="display: none">
-                            <font color="#050eb0"><a href="subirpdf.php" target="_blank">
-                                <font color="#050eb0">2. Unir soportes en un solo PDF</font>
+                            <font color="#050eb0"><a href="subirpdf.php" target="_blank" style="display: none">
+                                <font color="#050eb0">- Unir soportes en un solo PDF</font>
                               </a>
                           </label>
-                          <label id='limage' style="display: none">Subir evidencia (Cargar un solo archivo en pdf, con todos los soportes)</label>
-                          <a href="assets/Inscripcion.pdf" download="Inscripcion.pdf" id="link1">
+                          <label id='limage' style="display: none">- Subir Soporte (Cargar un solo archivo en pdf, con todos los soportes)</label>
+                          <a href="assets/Inscripcion.pdf" download="Inscripcion.pdf" id="link1" style="display: none">
                             <font color="#050eb0">Descargar declaracion juramentada</font>
                           </a>
                           <input type="file" name="imagen" id="imagen" class="form-control form-control-sm" multiple>
@@ -1885,8 +1519,6 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
                           <input type="file" name="docjura" id="docjura" class="form-control form-control-sm" multiple>
                         </div>
                       </div>
-
-
 
 
                     </div>
@@ -1929,11 +1561,18 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
                       <?php } else { ?>
 
 
-                        <div class="col-sm-5" id='opcionesper' style="display: none">
-                          <label class="col-sm-5 control-label">Detalle</label>
-                          <select class="form-control" style="text-transform:uppercase;" name="opcionper" id="opcionper" required>
-                          </select>
+                       <div class="col-sm-10" id="cpobs">
+                        <div class="form-group">
+                          <label id="lobslic" style="display: none">Detalle el motivo del licencia</label>
+                          <label id="lobsper" style="display: none">Detalle el motivo del permiso</label>
+                          <label id="lobs" style="display: none;">Observación</label>
+                          <textarea class="form-control  text-uppercase" name="observacion" 
+                            id="observacion" style="width: 100%" maxlength="200" oninput="actualizarContador();" ></textarea>
+                          <p style="font-size: 12px;">
+                            <font color="#050eb0">Caracteres restantes: <span id="contador">200</span></font>
+                          </p>
                         </div>
+                      </div>
 
                         <div class="col-sm-12">
                           <!--button type="button" class="btn btn-warning btn-sm" data-toggle="modal" data-target="#myModal">
@@ -1959,16 +1598,7 @@ while ($rowCombo = $resultCombos->fetch_assoc()) {
 
                     <br>
                     <div class="row" id="obs">
-                      <div class="col-sm-10">
-                        <div class="form-group">
-                          <label>Observación</label>
-                          <textarea class="form-control  text-uppercase" name="observacion"
-                            id="observacion" style="width: 100%" maxlength="200" oninput="actualizarContador();"></textarea>
-                          <p style="font-size: 12px;">
-                            <font color="#050eb0">Caracteres restantes: <span id="contador">200</span></font>
-                          </p>
-                        </div>
-                      </div>
+                      
                     </div>
 
 
@@ -2066,6 +1696,12 @@ window.addEventListener('message', function (event) {
 });
 </script>
 
+<!-- combustible --->
+
+<!-- Leaflet -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
 
 
 </body>
@@ -2092,12 +1728,12 @@ window.addEventListener('message', function (event) {
 
 <script>
   $(document).ready(function() {
-    var maxFileSize = 1.5 * 1024 * 1024; // 5 MB en bytes
+    var maxFileSize = 2.5 * 1024 * 1024; // 5 MB en bytes
 
     $('#imagen').on('change', function() {
       var file = this.files[0];
       if (file.size > maxFileSize) {
-        alert('El archivo supera el tamaño máximo permitido de 1,5 MB.');
+        alert('El archivo supera el tamaño máximo permitido de 2,5 MB.');
         this.value = ''; // Limpiar el campo de archivo
       } else {
         $('#errorMsg').text(''); // Limpiar cualquier mensaje de error previo

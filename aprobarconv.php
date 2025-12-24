@@ -67,7 +67,8 @@
       $sql = "UPDATE solicitud SET estado = '$tipo', 
                                  autoriza = '$cod',
                              observacion1 = '$motivo',
-                               fechaaprob = now() WHERE ids = '$ids'";
+                               fechaaprob = now() 
+                                WHERE ids = '$ids'";
 
 
       if (!$result = $conexion->query($sql))
@@ -83,18 +84,34 @@
       if ($tipo == 'R')
       {
 
-        
-        $mail = new PHPMailer(true);
-
-        echo $correo = '<p>Cordial Saludo, <span style="text-transform:capitalize;"><strong>'.$ncliente.'</strong></span></p><p></p><p>Su solicitud del beneficio efr '.$grupo.' - '.$beneficio.' no ha sido aprobada con estas observaciones:
+         $correo = '<p>Cordial Saludo, <span style="text-transform:capitalize;"><strong>'.$ncliente.'</strong></span></p><p></p><p>Su solicitud del beneficio efr '.$grupo.' - '.$beneficio.' no ha sido aprobada con estas observaciones:
           '.$motivo.'<br>
           <p><strong><em>Las medidas efr contribuyen a la armonía de todos.</em></strong></p>
           <p>No responda a este correo, esta cuenta es una notificación automática.</p>
           <br><br>
           <img src=cid:firma><br><br>';
 
-        $asunto = 'Rechazo solicitud de beneficio efr';
-        echo "$cedula";
+         $asunto = 'Rechazo solicitud de beneficio efr';
+      
+      } else if ($tipo == 'C'){
+
+         $correo = '<p>Apreciado(a) analista , <span style="text-transform:capitalize;"><strong>'.$nanalista.'</strong></span></p><p></p><p>Se le informa que el siguiente colaborador (a) '.$ncliente.'  ha sido aprobadas por Auxiliar de Contratación para su continuidad en el proceso de postulación interna, tras la revisión de la convocatoria y la validación del cumplimiento de requisitos del perfil  y criterios establecidos.
+          Por lo anterior, por favor complete los datos de la plaza vacante fija y/o transitoria para dar continuidad con el proceso. <br> Observación: '.$motivo.'<br>
+          <p><strong><em>Las medidas efr contribuyen a la armonía de todos.</em></strong></p>
+          <p>No responda a este correo, esta cuenta es una notificación automática.</p>
+          <br><br>
+          <img src=cid:firma><br><br>';
+
+
+          $cedula = $analistac."@comfandi.com.co";
+          $asunto = 'Aprobación de solicitud de beneficio efr';
+
+      }
+
+        
+        $mail = new PHPMailer(true);
+
+       
 
         try {
             //Server settings
@@ -120,8 +137,7 @@
         }
 
 
-      header("Location: seguimientoconva.php");
-      }   
+     
 
       
      

@@ -7,9 +7,9 @@ $e  = $_POST["e"];
 
 
 if ($e == 1) {
-    $result1 = $conexion ->query("SELECT s.codigo,c.nombres,j.descripcion AS ncargo,plazact,salarioact,tipocont,jornadact,req,
-                                         j1.descripcion AS ncargon,salarion,jornada,tplaza,cv.motivo,s.estado,tprevio,
-                                         concepto,teletrabajo,
+    $result1 = $conexion ->query("SELECT s.codigo,c.nombres,j.descripcion AS ncargo,plazact,salarioact,tipocont,jornadact,cb.req,
+                                         j1.descripcion AS ncargon,cb.salarion,cb.jornada,cb.tplaza,cb.motivo,s.estado,tprevio,
+                                         concepto,cb.teletrabajo,
                                          CASE WHEN s.estado = 'P' THEN 'Pendiente'
                                               WHEN s.estado = 'T' THEN 'Pendiente'
                                               WHEN s.estado = 'C' THEN 'Proceso'
@@ -18,18 +18,23 @@ if ($e == 1) {
                                               CONCAT(c.cedula,'@comfandi.com.co') analistac,s.ids,resfinal
                                    FROM solicitud s 
                                   INNER JOIN colaboradores c ON s.codigo = c.codigo
-                                  INNER JOIN jeranquia j ON c.cargo = j.idj
-                                  INNER JOIN convocatorias cv ON s.ids = cv.ids
-                                  INNER JOIN jeranquia j1 ON cv.cargo = j1.idj
+                                  LEFT JOIN jeranquia j ON c.cargo = j.idj
+                                  LEFT JOIN convocatorias cv ON s.ids = cv.ids
+                                  LEFT JOIN combos cb ON s.escolaridad = cb.detalle
+                                  LEFT JOIN jeranquia j1 ON cb.detalle = j1.idj
                                   WHERE s.ids = '$opcion'");
 }
 else {
 
 
-$result1 = $conexion ->query("SELECT codigo,cedula,nombres,cargo,j.descripcion ncargo
-                                FROM colaboradores c
+$result1 = $conexion ->query("SELECT s.codigo,c.nombres,c.cargo,j.descripcion AS ncargo,cb.req,cb.salarion,
+                                     cb.jornada,cb.tplaza,cb.motivo,cb.teletrabajo,j1.descripcion AS cargon
+                                FROM solicitud s
+                               INNER JOIN colaboradores c ON s.codigo = c.codigo
                                INNER JOIN jeranquia j ON c.cargo = j.idj
-                               WHERE c.codigo = '$opcion'");
+                               INNER JOIN combos cb ON s.escolaridad = cb.detalle
+                               INNER JOIN jeranquia j1 ON cb.detalle = j1.idj
+                               WHERE s.ids =  '$opcion'");
 
 }
 

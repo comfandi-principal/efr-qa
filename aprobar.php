@@ -1,335 +1,295 @@
 <?php
+include ('conecta.php');
+include('csrf.php');
 
+$cliente = $_SESSION['cli'] ?? '';
+$cod     = $_SESSION['cod'] ?? '';
+$p       = $_SESSION['p']   ?? '';
 
-    include ('conecta.php');
-    include('csrf.php');
-    //error_reporting(0);
-    //session_start();
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\Exception;
 
-    $cliente = $_SESSION['cli'];
-    $cod = $_SESSION['cod'];
-    $p = $_SESSION['p'];
+require 'phpmailer/Exception.php';
+require 'phpmailer/PHPMailer.php';
+require 'phpmailer/SMTP.php';
 
-    use PHPMailer\PHPMailer\PHPMailer;
-    use PHPMailer\PHPMailer\Exception;
-    
-    require 'phpmailer/Exception.php';
-    require 'phpmailer/PHPMailer.php';
-    require 'phpmailer/SMTP.php';
+function limpiar($var, $conexion) {
+    return mysqli_real_escape_string($conexion, strip_tags($var, ENT_QUOTES));
+}
 
-    $ids = mysqli_real_escape_string($conexion,(strip_tags($_POST["ids"],ENT_QUOTES)));
-    $motivo = mysqli_real_escape_string($conexion,(strip_tags($_POST["motivo"],ENT_QUOTES)));
-    $tipo =  mysqli_real_escape_string($conexion,(strip_tags($_POST["tipo"],ENT_QUOTES)));
-    $montura =  mysqli_real_escape_string($conexion,(strip_tags($_POST["montura"],ENT_QUOTES)));
-    $lentes =  mysqli_real_escape_string($conexion,(strip_tags($_POST["lentes"],ENT_QUOTES)));
-    $ban = 0;
+$ids     = limpiar($_POST["ids"], $conexion);
+$motivo  = limpiar($_POST["motivo"], $conexion);
+$tipo    = limpiar($_POST["tipo"], $conexion);
+$montura = limpiar($_POST["montura"], $conexion);
+$lentes  = limpiar($_POST["lentes"], $conexion);
 
-    $result3 = $conexion -> query ("SELECT b.beneficio grupo,s.beneficio codb,b1.beneficio,c.nombres,c.cedula,s.estado,c.correo                                      
-                                      FROM solicitud s
-                                     INNER JOIN colaboradores c ON s.codigo = c.codigo
-                                     INNER JOIN beneficios b ON s.grupo = b.idb
-                                     INNER JOIN beneficios b1 ON s.beneficio = b1.idb
-                                     WHERE s.ids = '$ids'");
+$ban = 0;
 
-    $row3 = $result3->fetch_assoc();
+// =====================
+// CONSULTA PRINCIPAL
+// =====================
+$sql = "SELECT b.beneficio grupo, s.beneficio codb, b1.beneficio, 
+               c.nombres, c.cedula, s.estado, c.correo,s.parentesco,SUBSTRING(s.observacion,1,2) AS codadd
+        FROM solicitud s
+        INNER JOIN colaboradores c ON s.codigo = c.codigo
+        INNER JOIN beneficios b ON s.grupo = b.idb
+        INNER JOIN beneficios b1 ON s.beneficio = b1.idb
+        WHERE s.ids = '$ids'";
 
-    echo "grupo: ".$grupo =  $row3['grupo'];
-    echo "<br>";
-    $beneficio = $row3['beneficio'];
-    $codb = $row3['codb'];
-    $ncliente = $row3['nombres'];
-    $cedula = $row3['cedula'];
-    $estado = $row3['estado'];
-    $cli = $cliente;
-    $cliente = $cliente."@comfandi.com.co";
+$result3 = $conexion->query($sql);
+$row3 = $result3->fetch_assoc();
 
-    if($estado == 'P' && $codb == 33)
-    {
-      if($tipo == 'A')
-      {
-        $tipo = 'T';
-      }
-  
+$grupo     = $row3['grupo'];
+$beneficio = $row3['beneficio'];
+$codb      = $row3['codb'];
+$ncliente  = ucwords(strtolower($row3['nombres']));
+$cedula    = $row3['cedula'];
+$estado    = $row3['estado'];
+$codadd    = $row3['codadd'];
+$cli       = $cliente;
+$cliente_mail = $cliente."@comfandi.com.co";
 
-      $result = $conexion->query("UPDATE solicitud SET estado = '$tipo', 
-                                        autoriza = '$cod',
-                                        observacion1 = '$motivo',
-                                        fechaaprob = now()                                                          
-                                  WHERE ids = '$ids'");
+if ($estado === 'P' && $codb == 33) {
 
-      $sqlaux = $conexion -> query ("SELECT CONCAT(cedula,'@comfandi.com.co') AS correoaux, nombres
-                                           FROM colaboradores 
-                                          WHERE menu = 6");
+    if ($tipo === 'A') { $tipo = 'T'; }
 
-       
-        $rowaux = $sqlaux -> fetch_assoc();
-        $correaux = $rowaux['correoaux'];
-        $nomaux = $rowaux['nombres'];
+    $conexion->query("
+        UPDATE solicitud SET estado='$tipo',
+                            autoriza='$cod',
+                            observacion1='$motivo',
+                            fechaaprob=NOW()
+        WHERE ids='$ids'
+    ");
 
-          //// Envio de notificacion a Auxiliar de convocatorias
+    // AUXILIAR QUE DEBE RECIBIR LA APROBACIÓN
+    $sqlaux = $conexion->query("
+        SELECT CONCAT(cedula,'@comfandi.com.co') AS correoaux, nombres
+        FROM colaboradores 
+        WHERE menu = 6
+    ");
 
-          $mail = new PHPMailer(true);
+    $rowaux = $sqlaux->fetch_assoc();
+    $correaux = $rowaux['correoaux'];
+    $nomaux   = $rowaux['nombres'];
 
-          try {
-              //Server settings
-              $mail->SMTPDebug = 0;                      //Enable verbose debug output
-              $mail->CharSet = 'UTF-8';
-              $mail->isSMTP();                                            //Send using SMTP
-              $mail->Host       = '10.5.100.18';                     //Set the SMTP server to send through
-              $mail->SMTPAuth   = false;                                   //Enable SMTP authentication
-              $mail->setFrom('gestionefr@comfandi.com.co', 'Somos efr');
-              $mail->addAddress($correaux);
-              //Content
-              $mail->isHTML(true);                                  //Set email format to HTML
-              $mail->Subject = 'Inscripcion convocatoria';
-              $mail->addEmbeddedImage('assets/img/firma.jpg','firma');
-              $mail->Body = ' <p>Estimado(a) '.$nomaux.',</p> 
-                              <p>Ha recibido una solicitud para aprobación del beneficio efr del colaborador (a) <span style="text-transform:capitalize;"><strong>'.$ncliente.'.</strong></span>
-                                Por favor ingrese dando clic a la url <a href=https://gestionefr.comfandi.com.co/>Somos efr</a>, para aprobar o rechazar la solicitud.</p>
-                              <p><strong><em>Gracias por gestionar las medidas efr que contribuyen a la armonía de todos.</em></strong></p>
-                              <p>No responda a este correo, esta cuenta es una notificación automática.</p>
-                              <br><br>
-                              <img src=cid:firma><br><br>';
-              
-              $mail->send();
-              header("Location: seguimiento.php");
-              } catch (Exception $e) {
-                  echo "Error enviando el correo de notificación: {$mail->ErrorInfo}";
-              }
-             header("Location: seguimiento.php");
+    // ENVÍO DE CORREO
+    $mail = new PHPMailer(true);
 
+    try {
+        $mail->CharSet = 'UTF-8';
+        $mail->isSMTP();
+        $mail->Host     = '10.5.100.18';
+        $mail->SMTPAuth = false;
 
+        $mail->setFrom('gestionefr@comfandi.com.co', 'Somos efr');
+        $mail->addAddress($correaux);
+
+        $mail->isHTML(true);
+        $mail->Subject = 'Inscripcion convocatoria';
+        $mail->addEmbeddedImage('assets/img/firma.jpg','firma');
+
+        $mensaje = "
+            <p>Estimado(a) $nomaux,</p>
+            <p>Ha recibido una solicitud para aprobación del beneficio efr del colaborador 
+            <strong>$ncliente</strong>.</p>
+            <p>Ingrese a <a href='https://gestionefr.comfandi.com.co/'>Somos efr</a>.</p>
+            <img src='cid:firma'>
+        ";
+
+        $mail->Body = $mensaje;
+
+        //$mail->send();
+    } catch (Exception $e) {
+        echo "Error enviando correo: {$mail->ErrorInfo}";
     }
-          /// Fin envio de notificación a auxiliar de convocatorias
 
-  
-    else
-    {
+    // REDIRECCIÓN ÚNICA
+    //header("Location: seguimiento.php");
+    exit();
+}
 
+// ========================================
+// Resto del flujo normal de aprobaciones
+// ========================================
+if ($p == 1) {
+    $cliente_mail = $cliente . "@comfandi.edu.co";
+}
 
-        if ($p == 1) {
-          $cliente = $cliente."@comfandi.edu.co";
-        }
+$correoColaborador = $cedula ? $cedula . "@comfandi.com.co" : "";
 
-        if (isset($cedula)) 
-        {
-            $cedula = $cedula."@comfandi.com.co";
-        }
-        else {
-            $cedula = "";
-        }
+// ----------- CORREO SEGÚN TIPO ----------
+if ($tipo == 'A' && $codb != 34) {
+    $correoTexto = "
+        <p>Cordial saludo <strong>$ncliente</strong></p>
+        <p>Su solicitud del beneficio efr $grupo - $beneficio ha sido aprobada:</p>
+        <p>Observaciones: $motivo</p>
+        <p>Ingrese a <a href='https://gestionefr.comfandi.com.co/'>Somos efr</a> para evaluarlo.</p>
+        <img src='cid:firma'>
+    ";
+    $asunto = "Aprobación solicitud beneficio efr";
+    $ban = 1;
+}
+elseif ($tipo == 'R') {
 
-        if ($tipo == 'A') {
+    $correoTexto = "
+        <p>Cordial saludo <strong>$ncliente</strong></p>
+        <p>Su solicitud del beneficio efr $grupo - $beneficio ha sido rechazada:</p>
+        <p>Observaciones: $motivo</p>
+        <img src='cid:firma'>
+    ";
 
-          $correo = '<p>Cordial saludo, <span style="text-transform:capitalize;"><strong>'.$ncliente.'</strong></span>.</p><p></p><p>Su solicitud del beneficio efr '.$grupo.' - '.$beneficio.' ha sido aprobada con estas observaciones:
-                      '.$motivo.'</p>
-                      <p>Puedes ingresar  dando clic a la url  <a href=https://gestionefr.comfandi.com.co/>Somos efr</a>, ve a la opción de <strong>Tramitadas</strong> casilla <strong>Gestión</strong> y en el icono  <img src=cid:calif width=14 height=18>  evalúa el acceso al beneficio.</p>
-                      <p><strong><em>Las medidas efr contribuyen a la armonía de todos.</em></strong></p>
-                      <p>No responda a este correo, esta cuenta es una notificación automática.</p>
-                      <br><br>
-                      <img src=cid:firma><br><br>';
-          $asunto = 'Aprobación solicitud beneficio efr';
-          $ban = 1;  //para copiar a Juan Carlos Toledo
-        }
-        elseif ($tipo == 'R'){
+    $asunto = "Rechazo solicitud beneficio efr";
+}
 
-          
-                $correo = '<p>Cordial Saludo, <span style="text-transform:capitalize;"><strong>'.$ncliente.'</strong></span></p><p></p><p>Su solicitud del beneficio efr '.$grupo.' - '.$beneficio.' ha sido rechazada con estas observaciones:
-                            '.$motivo.'<br>
-                            <p>Puedes ingresar  dando clic a la url  <a href=https://gestionefr.comfandi.com.co/>Somos efr</a>, ve a la opción de <strong>Tramitadas</strong> casilla <strong>Gestión</strong> y en el icono  <img src=cid:calif width=14 height=18>  evalúa el acceso al beneficio.</p>
-                            <p><strong><em>Las medidas efr contribuyen a la armonía de todos.</em></strong></p>
-                            <p>No responda a este correo, esta cuenta es una notificación automática.</p>
-                            <br><br>
-                            <img src=cid:firma><br><br>';
+// ==========================
+// OBTENER APROBADORES
+// ==========================
+$result2 = $conexion->query("
+    SELECT COUNT(*) a, idc doc
+    FROM aprobador 
+    WHERE idb='$codb'
+    GROUP BY idc
+");
 
-                $asunto = 'Rechazo solicitud de beneficio efr';
-        }
+$val = 0;
+$aprobadores = [];
 
+while ($row2 = $result2->fetch_assoc()) {
+    $val += $row2['a'];
+    $aprobadores[] = $row2['doc'] . "@comfandi.com.co";
+}
 
-      
+// ===============================
+// SI EL LÍDER ES EL ÚNICO APROBADOR
+// ===============================
+if ($val == 0) {
 
-        $result2 = $conexion -> query ("SELECT count(*) a, idc doc
-                                          FROM aprobador a 
-                                        WHERE a.idb = '$codb'
-                                        GROUP BY idc");
-        
-        $val = 0;
-        $doc = array();
+    if ($codb == 7 || $codb = 19 || $codb == 20 || $codb == 22 )
+    { $tipo = 'T'; }
+    else if ($codb == 16 && ($codadd == 96 || $codadd == 97) )
+         { $tipo = 'T';}
+     
+    $conexion->query("
+        UPDATE solicitud SET estado='$tipo', autoriza='$cod',
+                            observacion1='$motivo', fechaaprob=NOW()
+        WHERE ids='$ids'
+    ");
 
-        while($row2 = $result2->fetch_assoc())
-        {
+    enviarCorreo($correoColaborador, $asunto, $correoTexto, $ban, $beneficio);
+    redirigir();
+}
 
-          $val = $val+$row2['a']; 
-          $doc[] = $row2['doc'].'@comfandi.com.co';
+// ===============================
+// SEGUNDA APROBACIÓN (estado P)
+// ===============================
+if ($estado == 'P') {
 
-        }
-      
+    $conexion->query("
+        UPDATE solicitud SET estado='T', autoriza='$cod',
+                            observacion1='$motivo', fechaaprob=NOW()
+        WHERE ids='$ids'
+    ");
 
-        if ($val == 0) //valida que el lider sea el unico aprobador
-        {
-
-          if (!$result = $conexion->query("UPDATE solicitud set estado = '$tipo', 
-                                                              autoriza = '$cod',
-                                                          observacion1 = '$motivo',
-                                                            fechaaprob = now()                                                          
-                                                            WHERE ids = '$ids'"))
-          {
-                    echo ('error: (' . $conexion->errno . ') ' . $conexion->error);
-
-          }
-          else {
-
-
-            $mail = new PHPMailer(true);
-
-            try {
-                //Server settings
-                $mail->SMTPDebug = 0;                      //Enable verbose debug output
-                $mail->CharSet = 'UTF-8';
-                $mail->isSMTP();                                            //Send using SMTP
-                $mail->Host       = '10.5.100.18';                     //Set the SMTP server to send through
-                $mail->SMTPAuth   = false;                                   //Enable SMTP authentication
-                $mail->setFrom('gestionefr@comfandi.com.co', 'Somos efr');
-                $mail->addAddress($cedula);
-                //Content
-                $mail->isHTML(true);                                  //Set email format to HTML
-                $mail->Subject = $asunto;
-                $mail->addEmbeddedImage('assets/img/firma.jpg','firma');
-                $mail->addEmbeddedImage('assets/img/calif.png','calif');
-                $mail->Body  = $correo;
-                
-                
-                $mail->send();
-                header("Location: seguimiento.php");
-            } catch (Exception $e) {
-                echo "Paila con el correo Error: {$mail->ErrorInfo}";
-            }
-
-
-            header("Location: seguimiento.php");
-          }   
-
-          
-        } 
-      
-        //fin si el aprobador es el lider
-        elseif ($estado == 'P')
-        {
-          
-            if (!$result = $conexion->query("UPDATE solicitud set estado = 'T', autoriza = '$cod',observacion1 = '$motivo',fechaaprob = now() WHERE ids = '$ids'"))
-            {
-                    echo ('error: (' . $conexion->errno . ') ' . $conexion->error);
-
-            }   
-            
-            else {
-
-                    foreach ($doc as $crr) {
-                      echo "crr: ".$crr;
-                      
-                      $mail = new PHPMailer(true);
-
-                      try {
-                          //Server settings
-                          $mail->SMTPDebug = 0;                      //Enable verbose debug output
-                          $mail->CharSet = 'UTF-8';
-                          $mail->isSMTP();                                            //Send using SMTP
-                          $mail->Host       = '10.5.100.18';                     //Set the SMTP server to send through
-                          $mail->SMTPAuth   = false;                                   //Enable SMTP authentication
-                          $mail->setFrom('gestionefr@comfandi.com.co', 'Somos efr');
-                          $mail->addAddress($crr);
-                          //Content
-                          $mail->isHTML(true);                                  //Set email format to HTML
-                          $mail->Subject = $asunto;
-                          $mail->addEmbeddedImage('assets/img/firma.jpg','firma');
-                          $mail->Body = ' <p>Estimado líder,</p> 
-                                          <p>Ha recibido una solicitud de segunda aprobación del beneficio efr del colaborador (a) <span style="text-transform:capitalize;"><strong>'.$ncliente.'.</strong></span>
-                                            Por favor ingrese dando clic a la url <a href=https://gestionefr.comfandi.com.co/>Somos efr</a>, para aprobar o rechazar la solicitud.</p>
-                                          <p><strong><em>Gracias por gestionar las medidas efr que contribuyen a la armonía de todos.</em></strong></p>
-                                          <p>No responda a este correo, esta cuenta es una notificación automática.</p>
-                                          <br><br>
-                                          <img src=cid:firma><br><br>';
-                          
-                          $mail->send();
-                          header("Location: seguimiento.php");
-                          } catch (Exception $e) {
-                              echo "Paila con el correo Error: {$mail->ErrorInfo}";
-                          }
-
-                    }
-
-                   header("Location: seguimiento.php");
-                  }
-               header("Location: seguimiento.php");
-        }
-
-        elseif ($estado == 'T')
-        {
-            if (!$result = $conexion->query("UPDATE solicitud set estado = '$tipo', 
-                                                                autoriza = '$cod',
-                                                            observacion2 = '$motivo',
-                                                              fechaaprob = now(), 
-                                                              aprobador = '$cli',
-                                                                montura = '$montura',
-                                                                  lentes = '$lentes'
-                                                              WHERE ids = '$ids'"))
-              {
-                        echo ('error: (' . $conexion->errno . ') ' . $conexion->error);
-
-              }
-              else {
-
-
-                $mail = new PHPMailer(true);
-
-                try {
-                    //Server settings
-                    $mail->SMTPDebug = 0;                      //Enable verbose debug output
-                    $mail->CharSet = 'UTF-8';
-                    $mail->isSMTP();                                            //Send using SMTP
-                    $mail->Host       = '10.5.100.18';                     //Set the SMTP server to send through
-                    $mail->SMTPAuth   = false;                                   //Enable SMTP authentication
-                    //Recipients
-                    $mail->setFrom('gestionefr@comfandi.com.co', 'Somos efr');
-                    $mail->addAddress($cedula);
-                    if ($ban == 1 && $beneficio == 19) {
-                      $mail->addCC('5348949@comfandi.com.co');
-                    }
-                    //Content
-                    $mail->isHTML(true);                                  //Set email format to HTML
-                    $mail->Subject = $asunto;
-                    $mail->addEmbeddedImage('assets/img/firma.jpg','firma');
-                    $mail->addEmbeddedImage('assets/img/calif.png','calif');
-
-                    $mail->Body = $correo;
-        
-                    $mail->send();
-                    header("Location: seguimiento.php");
-
-                } catch (Exception $e) {
-                    echo "Paila con el correo Error: {$mail->ErrorInfo}";
-                }
-
-                header("Location: seguimiento.php");
-
-              }
-            
-        } //fin si validacion de aprobador
+    foreach ($aprobadores as $crr) {
+        enviarCorreoLider($crr, $ncliente);
     }
+
+    redirigir();
+}
+
+// ===============================
+// TERCERA APROBACIÓN (estado T)
+// ===============================
+if ($estado == 'T') {
+
+    $conexion->query("
+        UPDATE solicitud SET estado='$tipo', autoriza='$cod',
+                            observacion2='$motivo', fechaaprob=NOW(),
+                            aprobador='$cli', montura='$montura', lentes='$lentes'
+        WHERE ids='$ids'
+    ");
+
+    enviarCorreo($correoColaborador, $asunto, $correoTexto, $ban, $beneficio);
+    redirigir();
+}
+
+// ==================================
+// FUNCIÓN PARA ENVIAR CORREO GENERAL
+// ==================================
+function enviarCorreo($destino, $asunto, $body, $ban=0, $beneficio=0) {
+    $mail = new PHPMailer(true);
+
+    try {
+        $mail->CharSet = 'UTF-8';
+        $mail->isSMTP();
+        $mail->Host     = '10.5.100.18';
+        $mail->SMTPAuth = false;
+
+        $mail->setFrom('gestionefr@comfandi.com.co', 'Somos efr');
+        $mail->addAddress($destino);
+
+        if ($ban == 1 && $beneficio == 19) {
+            $mail->addCC("5348949@comfandi.com.co");
+        }
+
+        $mail->isHTML(true);
+        $mail->Subject = $asunto;
+        $mail->addEmbeddedImage('assets/img/firma.jpg','firma');
+        $mail->addEmbeddedImage('assets/img/calif.png','calif');
+
+        $mail->Body = $body;
+
+        $mail->send();
+
+    } catch (Exception $e) {
+        echo "Error correo: {$mail->ErrorInfo}";
+    }
+}
+
+// ==================================================
+// FUNCIÓN CORREO PARA APROBADORES (segundo nivel)
+// ==================================================
+function enviarCorreoLider($destino, $ncliente) {
+
+    $mail = new PHPMailer(true);
+
+    try {
+        $mail->CharSet = 'UTF-8';
+        $mail->isSMTP();
+        $mail->Host     = '10.5.100.18';
+        $mail->SMTPAuth = false;
+
+        $mail->setFrom('gestionefr@comfandi.com.co', 'Somos efr');
+        $mail->addAddress($destino);
+
+        $mail->isHTML(true);
+        $mail->Subject = "Nueva solicitud para aprobación";
+
+        $mail->addEmbeddedImage('assets/img/firma.jpg','firma');
+
+        $mail->Body = ' <p>Estimado líder,</p> 
+                        <p>Ha recibido una solicitud de segunda aprobación del beneficio efr del colaborador (a) <span style="text-transform:capitalize;"><strong>'.$ncliente.'.</strong></span>
+                           Por favor ingrese dando clic a la url <a href=https://gestionefr.comfandi.com.co/>Somos efr</a>, para aprobar o rechazar la solicitud.</p>
+                        <p><strong><em>Gracias por gestionar las medidas efr que contribuyen a la armonía de todos.</em></strong></p>
+                        <p>No responda a este correo, esta cuenta es una notificación automática.</p>
+                        <br><br>
+                        <img src=cid:firma><br><br>';
+
+        //$mail->send();
+
+    } catch (Exception $e) {
+        echo "Error correo líder: {$mail->ErrorInfo}";
+    }
+}
+
+// ================================
+// REDIRECCIÓN ÚNICA
+// ================================
+function redirigir() {
     header("Location: seguimiento.php");
-        
- 
-    
-       
+    exit();
+}
+
+header("Location: seguimiento.php");
+
 ?>
-
-<!DOCTYPE html>
-<html lang="es" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <title></title>
-  </head>
-  <body>
-
-  </body>
-</html>

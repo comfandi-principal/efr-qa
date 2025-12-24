@@ -25,7 +25,8 @@ error_reporting(0);
                                      INNER JOIN desplazamiento d ON s.ids = d.ids
                                      INNER JOIN colaboradores c ON s.codigo = c.codigo
                                      WHERE beneficio = 34
-                                       AND d.estado = 0");
+                                       AND d.estado = 0
+                                       AND s.estado = 'A'");
 
 
 ?>

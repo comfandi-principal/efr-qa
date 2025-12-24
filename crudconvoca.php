@@ -1,215 +1,225 @@
-
 <?php
+session_start();
+header('Content-Type: application/json; charset=utf-8');
+include "conecta.php";
 
-include("conecta.php");
+if (!isset($_SESSION['rol'])) {
+    echo json_encode(['ok' => false, 'msg' => 'Sesión no válida']);
+    exit();
+}
 
-$resultsic= $conexion -> query("SELECT codigo,nombres FROM colaboradores WHERE cargo = 540 AND estado = 'A' ORDER BY nombres ASC");
-$resultac= $conexion -> query("SELECT cedula,nombres FROM colaboradores WHERE jefe = 35837 AND estado = 'A' ORDER BY nombres ASC");
-$resultsic1= $conexion -> query("SELECT codigo,nombres FROM colaboradores WHERE cargo = 540 AND estado = 'A' ORDER BY nombres ASC");
-$resultac1= $conexion -> query("SELECT cedula,nombres FROM colaboradores WHERE jefe = 35837 AND estado = 'A' ORDER BY nombres ASC");
+$action = $_POST['action'] ?? $_GET['action'] ?? 'list';
+$mysqli = $conexion;
 
-$resultcg = $conexion -> query ("SELECT j.idj idcg,concat(j.descripcion,' - ', j1.descripcion) AS cargo
-                                   FROM jeranquia j
-                                  INNER JOIN jeranquia j1 ON j.referencia = j1.idj
-                                  WHERE j.tipo = 5
-                                  ORDER BY  j.descripcion asc");
+function jEsc($s) { return $s === null ? '' : $s; }
 
+$uploadDir = "convocatoria/";
+if (!is_dir($uploadDir)) {
+    mkdir($uploadDir, 0777, true);
+}
+
+/* ==========================================================
+   LISTAR REGISTROS
+========================================================== */
+if ($action === 'list') {
+    $sql = "SELECT idcb, idb, j.descripcion AS detalle, c.descripcion, c.fecha, req, salarion, jornada, tplaza,
+                   motivo, teletrabajo, cb.nombres AS analista, cb1.nombres AS analistac , notificar,c.estado
+            FROM combos c
+            INNER JOIN jeranquia j ON c.detalle = j.idj
+            INNER JOIN colaboradores cb ON c.analista = cb.codigo
+            INNER JOIN colaboradores cb1 ON c.analistac = cb1.cedula
+            ORDER BY fecha DESC, idcb DESC";
+    $res = $mysqli->query($sql);
+    $out = [];
+
+    while ($r = $res->fetch_assoc()) {
+        // Asegurar formato numérico correcto
+        /*$salario = is_numeric(str_replace('.', '', $r['salarion'])) 
+            ? number_format((float)str_replace('.', '', $r['salarion']), 0, ',', '.') 
+            : $r['salarion'];*/
+
+        $out[] = [
+            'idcb' => $r['idcb'],
+            'idb' => $r['idb'],
+            'detalle' => $r['detalle'],
+            'descripcion' => jEsc($r['descripcion']),
+            'estado' => $r['estado'],
+            'estado_text' => $r['estado'] == 1 ? 'Activo' : ($r['estado']==2 ? 'Cerrada' : 'Inactivo'),
+            'fecha' => $r['fecha'],
+            'req' => $r['req'],
+            'salarion' => $r['salarion'],
+            'jornada' => $r['jornada'],
+            'tplaza' => $r['tplaza'],
+            'motivo' => $r['motivo'],
+            'teletrabajo' => (int)$r['teletrabajo'],
+            'analista' => $r['analista'],
+            'analistac' => $r['analistac'],
+            'notificar' => (int)$r['notificar']
+        ];
+    }
+
+    echo json_encode($out);
+    exit();
+}
+
+/* ==========================================================
+   OBTENER UNO
+========================================================== */
+if ($action === 'get') {
+    $id = $_POST['id'] ?? '';
+    if (!$id) { echo json_encode([]); exit(); }
+
+    $stmt = $mysqli->prepare("SELECT idcb, idb, detalle, descripcion, estado, fecha, req, salarion, jornada, tplaza, motivo, teletrabajo, analista, analistac, notificar FROM combos WHERE idcb = ? LIMIT 1");
+    $stmt->bind_param("i", $id);
+    $stmt->execute();
+    $res = $stmt->get_result();
+    $row = $res->fetch_assoc();
+
+    // Mostrar salario formateado en edición
+    if ($row) {
+        $row['salarion'] = number_format((float)str_replace('.', '', $row['salarion']), 0, ',', '.');
+    }
+
+    echo json_encode($row ?: []);
+    exit();
+}
+
+/* ==========================================================
+   CREAR NUEVO
+========================================================== */
+if ($action === 'create') {
+    $detalle = $_POST['detalle'] ?? '';
+    $estado = isset($_POST['estado']) ? intval($_POST['estado']) : 1;
+    $fecha = $_POST['fecha'] ?? date('Y-m-d');
+    $req = $_POST['req'] ?? '';
+    $salarion = $_POST['salarion'] ?? '';
+    $salarion = str_replace(['.', ','], '', $salarion); // ← limpiar formato
+    $jornada = $_POST['jornada'] ?? '';
+    $tplaza = $_POST['tplaza'] ?? '';
+    $motivo = $_POST['motivo'] ?? '';
+    $teletrabajo = isset($_POST['teletrabajo']) ? 1 : 0;
+    $analista = $_POST['analista'] ?? '';
+    $analistac = $_POST['analistac'] ?? '';
+    $notificar = isset($_POST['notificar']) ? 1 : 0;
+    $idb = 33;
+
+    // Subida de archivo PDF
+    $descripcion = '';
+    if (!empty($_FILES['descripcion']['name'])) {
+        $fileTmp = $_FILES['descripcion']['tmp_name'];
+        $fileName = basename($_FILES['descripcion']['name']);
+        $ext = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
+
+        if ($ext === 'pdf') {
+            $newName = uniqid('conv_') . '.pdf';
+            $destino = $uploadDir . $newName;
+            if (move_uploaded_file($fileTmp, $destino)) {
+                $descripcion = $destino;
+            }
+        }
+    }
+
+    $stmt = $mysqli->prepare("INSERT INTO combos (idb, detalle, descripcion, estado, fecha, req, salarion, jornada, tplaza, motivo, teletrabajo, analista, analistac, notificar)
+                              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+    $stmt->bind_param("ississssssiiii", $idb, $detalle, $descripcion, $estado, $fecha, $req, $salarion, $jornada, $tplaza, $motivo, $teletrabajo, $analista, $analistac, $notificar);
+    $ok = $stmt->execute();
+    $stmt->close();
+
+    echo json_encode(['ok' => $ok, 'msg' => $ok ? 'Registro creado' : 'Error al crear']);
+    exit();
+}
+
+/* ==========================================================
+   ACTUALIZAR
+========================================================== */
+if ($action === 'update') {
+    $id = $_POST['idcb'] ?? '';
+    if (!$id) { echo json_encode(['ok'=>false,'msg'=>'Id faltante']); exit(); }
+
+    $detalle = $_POST['detalle'] ?? '';
+    $estado = isset($_POST['estado']) ? intval($_POST['estado']) : 1;
+    $fecha = $_POST['fecha'] ?? null;
+    $req = $_POST['req'] ?? '';
+    $salarion = $_POST['salarion'] ?? '';
+    $salarion = str_replace(['.', ','], '', $salarion); // ← limpiar puntos y comas
+    $jornada = $_POST['jornada'] ?? '';
+    $tplaza = $_POST['tplaza'] ?? '';
+    $motivo = $_POST['motivo'] ?? '';
+    $teletrabajo = isset($_POST['teletrabajo']) ? 1 : 0;
+    $analista = $_POST['analista'] ?? '';
+    $analistac = $_POST['analistac'] ?? '';
+    $notificar = isset($_POST['notificar']) ? 1 : 0;
+
+    // Subida de nuevo archivo (si aplica)
+    $descripcion = $_POST['descripcion_actual'] ?? '';
+    if (!empty($_FILES['descripcion']['name'])) {
+        $fileTmp = $_FILES['descripcion']['tmp_name'];
+        $fileName = basename($_FILES['descripcion']['name']);
+        $ext = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
+        if ($ext === 'pdf') {
+            $newName = uniqid('conv_') . '.pdf';
+            $destino = $uploadDir . $newName;
+            if (move_uploaded_file($fileTmp, $destino)) {
+                $descripcion = $destino;
+            }
+        }
+    }
+
+    $stmt = $mysqli->prepare("UPDATE combos SET detalle=?, descripcion=?, estado=?, fecha=?, req=?, salarion=?, jornada=?, tplaza=?, motivo=?, teletrabajo=?, analista=?, analistac=?, notificar=? WHERE idcb=?");
+    $stmt->bind_param("ssissssssiisii", $detalle, $descripcion, $estado, $fecha, $req, $salarion, $jornada, $tplaza, $motivo, $teletrabajo, $analista, $analistac, $notificar, $id);
+    $ok = $stmt->execute();
+    $stmt->close();
+
+    echo json_encode(['ok' => $ok, 'msg' => $ok ? 'Registro actualizado' : 'Error al actualizar']);
+    exit();
+}
+
+/* ==========================================================
+   ELIMINAR
+========================================================== */
+if ($action === 'delete') {
+    $id = $_POST['id'] ?? '';
+
+    if (!$id) { 
+        echo json_encode(['ok' => false, 'msg' => 'Id faltante']); 
+        exit(); 
+    }
+
+    // 1️⃣ Verificar si el detalle está siendo usado en solicitud
+    $check = $mysqli->prepare("
+        SELECT COUNT(*) AS total 
+        FROM solicitud s
+        INNER JOIN combos c ON s.escolaridad = c.detalle
+        WHERE c.idcb = ?
+    ");
+    $check->bind_param("i", $id);
+    $check->execute();
+    $res = $check->get_result()->fetch_assoc();
+    $check->close();
+
+    if ($res['total'] > 0) {
+        // Tiene registros asociados → no eliminar
+        echo json_encode([
+            'ok' => false,
+            'msg' => 'No se puede eliminar la convocatoria: tiene postulaciones asociadas. '
+        ]);
+        exit();
+    }
+
+    // 2️⃣ Si no tiene asociaciones, eliminar normalmente
+    $stmt = $mysqli->prepare("DELETE FROM combos WHERE idcb = ?");
+    $stmt->bind_param("i", $id);
+    $ok = $stmt->execute();
+    $stmt->close();
+
+    echo json_encode([
+        'ok' => $ok,
+        'msg' => $ok ? 'Registro eliminado correctamente' : 'Error al eliminar el registro'
+    ]);
+    exit();
+}
+
+echo json_encode(['ok' => false, 'msg' => 'Acción no reconocida']);
+exit();
 
 ?>
-
-<!-- Modal editar -->
-
-<div class="modal fade" id="editarmodal" tabindex="-1" aria-labelledby="editarmodalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-lg">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="editarmodalLabel">Editar Canvocatoria</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body">
-        <form action="actconvocatoria.php" method="POST" enctype="multipart/form-data">
-
-           <input type="hidden" id="codigo" name="codigo">
-
-
-           <div class="row">
-             <div class="col-sm-3 col-sm-offset-1">
-                <div class="form-group">
-                  <div class="mb-3">
-                      <label class="form-label" style="margin-bottom: 1px;">Beneficio</label>
-                      <input type="text" class="form-control form-control-sm"  id="benef" name="benef" readonly>
-
-                  </div>
-                </div>
-             </div>
-             
-             <div class="col-sm-6 col-sm-offset-1">
-                <div class="form-group">
-                    <div class="mb-3">
-                          <label class="form-label" style="margin-bottom: 1px;">Nombre de la convocatoria</label>
-                          <input type="text" class="form-control form-control-sm"  id="detalle" name="detalle" require>
-                    </div>
-                </div>
-             </div>
-
-             <div class="col-sm-2 col-sm-offset-1">
-                <div class="form-group">
-                    <div class="mb-3">
-                          <label class="form-label" style="margin-bottom: 1px;">Estado</label>
-                          <select class="form-control form-control-sm" name="estado" id="estado" require>
-                            <option value="">Seleccione estado</option>
-                            <option value="0">Inactivo</option>
-                            <option value="1">Activo</option>
-                            <option value="2">Cerrada</option>
-                          </select>           
-                    </div>
-                </div>
-             </div>
-           </div>
-
-           <div class="row">
-                <div class="col-sm-5 col-sm-offset-1">
-                      <div class="mb-4">
-                        <label class="form-label" style="margin-bottom: 1px;">Analista selección</label>
-                        <select class="form-control" name="analista1" id="analista1" >
-                          <option value="">Seleccione</option>
-                          <?php while($row3 = $resultsic->fetch_assoc()){ ?>
-                          <option value="<?php echo $row3['codigo']; ?>"><?php echo $row3['nombres']; ?></option>
-                          <?php } ?>
-                        </select>
-                      </div>
-                    </div>
-
-                    <div class="col-sm-5 col-sm-offset-1">
-                      <div class="mb-6">
-                        <label class="form-label" style="margin-bottom: 1px;">Analista contratación</label>
-                        <select class="form-control" name="analistac1" id="analistac1" >
-                          <option value="">Seleccione</option>
-                          <?php while($rowac1 = $resultac->fetch_assoc()){ ?>
-                          <option value="<?php echo $rowac1['cedula']; ?>"><?php echo $rowac1['nombres']; ?></option>
-                          <?php } ?>
-                        </select>
-                      </div>
-                    </div>
-
-            </div>
-
-            <div class="row">
-              <div class="col-sm-3" id="carga">
-			          <div class="form-group" >
-                  <label class="form-label" style="margin-bottom: 1px;">Fecha fin</label>
-                  <input type="date" class="form-control form-control-sm"  id="fechafin" name="fechafin" require>
-				        </div>
-				      </div>
-
-
-              <div class="col-sm-8" id="carga">
-			          <div class="form-group" >
-					        <label>Cargar  adjunto <font color="#FC9D14">(Cargar un solo archivo en pdf)</font></label>
-					        <input type="file" name="adjunto" id="adjunto" class="form-control form-control-sm"  multiple>
-				        </div>
-				      </div>
-           </div>
-          <br>
-
-
-                <div>
-                  <button type="button" class="btn  btn-sm btn-secondary" data-bs-dismiss="modal">Cerrar</button>
-                  <button type="submit" class="btn  btn-sm btn-primary">Guardar</button>
-
-                </div>
-
-        </form>
-      </div>
-      <div class="modal-footer">
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Fin Editar --->
-
-<!--- Nuevo --->
-
-<!-- Modal -->
-<div class="modal fade" id="exampleModal" tabindex="-2" aria-labelledby="exampleModalLabel" aria-hidden="true">
-  <div class="modal-dialog  modal-xl">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">Nuevo registro</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body"> <!-- inicio body class -->
-      
-        <form action="guardarconv.php" method="POST" enctype="multipart/form-data">
-
-
-                <div class="row"> 
-                    <div class="col-sm-5 col-sm-offset-1">
-                      <div class="form-group">
-                        <label class="form-label">Nombre convocatoria</label>
-                        <select class="form-control" name="cargo" id="cargo" style="text-transform: capitalize; font-size:75%;" required>
-                            <option value="">Seleccione Cargo</option>    
-                        <?php while($rowcg = $resultcg->fetch_assoc()){ ?>
-                            <option value="<?php echo $rowcg ['idcg']; ?>"><?php echo $rowcg ['cargo']; ?></option>
-                            <?php } ?>
-                        </select>              
-                      </div>
-                    </div>
-
-                    <div class="col-sm-2">
-                        <div class="form-group" >
-                            <label>Fecha fin convocatoria</label>
-                            <input type="date" class="form-control"  id="fechafin" name="fechafin" require>
-                        </div>
-                    </div>
-                </div>
-                <br>
-                <div class="row">
-                    <div class="col-sm-4 col-sm-offset-1">
-                      <div class="mb-4">
-                        <label class="form-label">Analista selección</label>
-                        <select class="form-control" name="analista" id="analista" >
-                          <option value="">Seleccione</option>
-                          <?php while($row2 = $resultsic1->fetch_assoc()){ ?>
-                          <option value="<?php echo $row2['codigo']; ?>"><?php echo $row2['nombres']; ?></option>
-                          <?php } ?>
-                        </select>
-                      </div>
-                    </div>
-
-                    <div class="col-sm-4 col-sm-offset-1">
-                      <div class="mb-6">
-                        <label class="form-label">Analista contratación</label>
-                        <select class="form-control" name="analistac" id="analistac" >
-                          <option value="">Seleccione</option>
-                          <?php while($rowac = $resultac1->fetch_assoc()){ ?>
-                          <option value="<?php echo $rowac['cedula']; ?>"><?php echo $rowac['nombres']; ?></option>
-                          <?php } ?>
-                        </select>
-                      </div>
-                    </div>
-
-                </div>
-                <br>
-                <div class="row"> 
-                    <div class="col-sm-8" id="carga">
-                        <div class="form-group" >
-                            <label>Cargar  adjunto <font color="#FC9D14">(Cargar un solo archivo en pdf)</font></label>
-                            <input type="file" name="adjunto1" id="adjunto1" class="form-control form-control-sm"  multiple>
-                        </div>
-                    </div>
-                </div>
-
-
-            
-      
-      </div> <!-- Fin body class -->
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
-        <button type="submit" class="btn btn-primary">Guardar</button>
-      </div>
-      </form>  
-    </div>
-  </div>
-</div>

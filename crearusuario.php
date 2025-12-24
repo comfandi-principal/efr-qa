@@ -1,221 +1,154 @@
-<script language="javascript">
-        $(document).ready(function(){
-            $("#direccion").on('change', function () {
-                $("#direccion option:selected").each(function () {
-                    idj=$(this).val();
-                    $.post("gerenciadd.php", { idj: idj }, function(data){
-                        $("#gerencia").html(data);
-                    });
-                });
-            });
-        });
-</script>
-
 <?php
-
-      $resultdir = $conexion ->query("SELECT idj, descripcion as direccion
-                                        FROM jeranquia
-                                       WHERE tipo = 1 
-                                       ORDER BY  descripcion asc");
-
-      $resultger = $conexion ->query("SELECT idj, descripcion as gerencia
-                                        FROM jeranquia
-                                       WHERE tipo = 2 
-                                       ORDER BY  descripcion asc");
-
-      $resultjef = $conexion ->query("SELECT idj, descripcion as jefatura
-                                        FROM jeranquia
-                                       WHERE tipo = 3
-                                       ORDER BY  descripcion asc");
-
-      $resultcor = $conexion ->query("SELECT idj, descripcion as coordinacion
-                                        FROM jeranquia
-                                       WHERE tipo = 4
-                                       ORDER BY  descripcion asc");
-
-      $resultcg = $conexion ->query("SELECT DISTINCT(c.cargo) idcg ,j.descripcion as cargo
-                                        FROM colaboradores c
-                                       INNER JOIN jeranquia j ON c.cargo = j.idj
-                                       ORDER BY  descripcion asc");
-
-      $resultjf = $conexion ->query("SELECT DISTINCT(c.jefe) idjf ,CONCAT(c1.codigo,' - ',c1.nombres) as jefe
-                                       FROM colaboradores c
-                                      INNER JOIN colaboradores c1 ON c.jefe = c1.codigo
-                                       ORDER BY  jefe asc");
-
-
-
+// Reiniciar cursores para que los selects no queden vacíos
+@$resultdir->data_seek(0);
+@$resultger->data_seek(0);
+@$resultjef->data_seek(0);
+@$resultcor->data_seek(0);
+@$resultcg->data_seek(0);
+@$resultjf->data_seek(0);
 ?>
 
-<!-- Modal editar -->
+<script>
+$(document).ready(function(){
+    // Cascada Dirección → Gerencia
+    $("#new_direccion").change(function(){
+        $.post("gerenciadd.php",{idj:$(this).val()},function(data){
+            $("#new_gerencia").html(data);
+        });
+    });
 
-<div class="modal fade" id="nuevomodal" tabindex="-1" aria-labelledby="nuevomodalLabel" aria-hidden="true">
+    // Cascada Gerencia → Jefatura
+    $("#new_gerencia").change(function(){
+        $.post("jefaturadd.php",{idj:$(this).val()},function(data){
+            $("#new_jefatura").html(data);
+        });
+    });
+
+    // Cascada Jefatura → Coordinación
+    $("#new_jefatura").change(function(){
+        $.post("coordinacionad.php",{idj:$(this).val()},function(data){
+            $("#new_coordinacion").html(data);
+        });
+    });
+});
+</script>
+
+<div class="modal fade" id="nuevomodal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-lg">
     <div class="modal-content">
+
       <div class="modal-header">
-        <h5 class="modal-title" id="nuevomodalLabel">Crear Usuario</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <h5 class="modal-title">Crear Usuario</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
+
       <div class="modal-body">
-        <form action="savenuevo.php" method="POST" enctype="multipart/form-data">
+        <form action="savenuevo.php" method="POST">
 
+          <div class="row">
+            <div class="col-sm-3">
+              <label class="form-label">Código</label>
+              <input type="text" class="form-control" id="new_codigo" name="codigo" required>
+            </div>
 
-           <div class="row">
+            <div class="col-sm-3">
+              <label class="form-label">Cédula</label>
+              <input type="text" class="form-control" id="new_cedula" name="cedula" required>
+            </div>
 
-           <div class="col-sm-2 col-sm-offset-1">
-                <div class="form-group">
-                  <div class="mb-3">
-                      <label for="codigo" class="form-label">Código</label>
-                      <input type="text" name="codigo" id="codigo" class="form-control" required>
-                  </div>
-                </div>
-             </div>
+            <div class="col-sm-6">
+              <label class="form-label">Nombre</label>
+              <input type="text" class="form-control" id="new_nombres" name="nombres" style="text-transform:capitalize;" required>
+            </div>
+          </div>
 
+          <hr>
 
-             <div class="col-sm-2 col-sm-offset-1">
-                <div class="form-group">
-                  <div class="mb-3">
-                      <label for="cedula" class="form-label">Cédula</label>
-                      <input type="text" name="cedula" id="cedula" class="form-control" required>
-                  </div>
-                </div>
-             </div>
-                  
-             <div class="col-sm-5 col-sm-offset-1">
-                <div class="form-group">
-                  <div class="mb-3">
-                      <label for="nombres" class="form-label">Nombre</label>
-                      <input type="text" name="nombres" id="nombres" class="form-control" style="text-transform:capitalize;" required>
-                  </div>
-                </div>
-             </div>
+          <div class="row">
+            <div class="col-sm-4">
+              <label class="form-label">Dirección</label>
+              <select class="form-control" name="direccion" id="new_direccion">
+                <option value="">Seleccione</option>
+                <?php while($r=$resultdir->fetch_assoc()){ ?>
+                <option value="<?=$r['idj']?>"><?=$r['direccion']?></option>
+                <?php } ?>
+              </select>
+            </div>
 
-             
-           </div>
+            <div class="col-sm-4">
+              <label class="form-label">Gerencia</label>
+              <select class="form-control" name="gerencia" id="new_gerencia"></select>
+            </div>
 
-           <div class="row">
+            <div class="col-sm-4">
+              <label class="form-label">Jefatura</label>
+              <select class="form-control" name="jefatura" id="new_jefatura">
+                <option value="">Seleccione</option>
+                <?php while($rj=$resultjef->fetch_assoc()){ ?>
+                <option value="<?=$rj['idj']?>"><?=$rj['jefatura']?></option>
+                <?php } ?>
+              </select>
+            </div>
+          </div>
 
-           <div class="col-sm-4 col-sm-offset-1">
-                <div class="form-group">
-                  <div class="mb-3">
-                      <label class="form-label">Direccion</label>
-                      <select class="form-control" name="direccion" id="direccion" >
-                         <option value="">Seleccione la dirección</option>
-                         <?php while($row = $resultdir->fetch_assoc()){ ?>
-                         <option value="<?php echo $row ['idj']; ?>"><?php echo $row ['direccion']; ?></option>
-                         <?php } ?>
-                      </select>           
-                  </div>
-                </div>
-             </div>
+          <hr>
 
-             <div class="col-sm-4 col-sm-offset-1">
-                <div class="form-group">
-                    <div class="mb-3">
-                          <label class="form-label">Gerencia</label>
-                          <select class="form-control" name="gerencia" id="gerencia" >
-                          </select>           
-                    </div>
-                </div>
-             </div>
+          <div class="row">
+            <div class="col-sm-4">
+              <label class="form-label">Coordinación</label>
+              <select class="form-control" name="coordinacion" id="new_coordinacion">
+                <option value="">Seleccione</option>
+                <?php while($rc=$resultcor->fetch_assoc()){ ?>
+                <option value="<?=$rc['idj']?>"><?=$rc['coordinacion']?></option>
+                <?php } ?>
+              </select>
+            </div>
 
-             <div class="col-sm-4 col-sm-offset-1">
-                <div class="form-group">
-                    <div class="mb-3">
-                          <label class="form-label">Jefatura</label>
-                          <select class="form-control" name="jefatura" id="jefatura" >
-                          <option value="">Seleccione la jefatura</option>
-                            <?php while($rowj = $resultjef->fetch_assoc()){ ?>
-                            <option value="<?php echo $rowj ['idj']; ?>"><?php echo $rowj ['jefatura']; ?></option>
-                            <?php } ?>
-                          </select>           
-                    </div>
-                </div>
-             </div>
+            <div class="col-sm-4">
+              <label class="form-label">Cargo</label>
+              <select class="form-control" name="cargo" id="new_cargo">
+                <option value="">Seleccione</option>
+                <?php while($cg=$resultcg->fetch_assoc()){ ?>
+                <option value="<?=$cg['idcg']?>"><?=$cg['cargo']?></option>
+                <?php } ?>
+              </select>
+            </div>
 
-            
+            <div class="col-sm-4">
+              <label class="form-label">Aprobador</label>
+              <select class="form-control" name="aprobador" id="new_aprobador">
+                <option value="">Seleccione</option>
+                <?php while($jf=$resultjf->fetch_assoc()){ ?>
+                <option value="<?=$jf['idjf']?>"><?=$jf['jefe']?></option>
+                <?php } ?>
+              </select>
+            </div>
+          </div>
 
-           </div>
+          <hr>
 
-           <div class="row">
+          <div class="row">
+            <div class="col-sm-6">
+              <label class="form-check-label">Usuario administrador?</label>
+              <input type="checkbox" name="admin" value="1" id="new_admin">
+            </div>
 
-           <div class="col-sm-4 col-sm-offset-1">
-                <div class="form-group">
-                    <div class="mb-3">
-                          <label class="form-label">Coordinación</label>
-                          <select class="form-control" name="coordinacion" id="coordinacion" >
-                          <option value="">Seleccione la coordinación</option>
-                            <?php while($rowc = $resultcor->fetch_assoc()){ ?>
-                            <option value="<?php echo $rowc ['idj']; ?>"><?php echo $rowc ['coordinacion']; ?></option>
-                            <?php } ?>
-                          </select>           
-                      </div>
-                </div>
-             </div>
+            <div class="col-sm-6">
+              <label class="form-check-label">Usuario aprobador?</label>
+              <input type="checkbox" name="aprob" value="2" id="new_aprob">
+            </div>
+          </div>
 
-             <div class="col-sm-6 col-sm-offset-1">
-                <div class="form-group">
-                      <div class="mb-3">
-                          <label class="form-label">Cargo</label>
-                          <select class="form-control" name="cargo" id="cargo" >
-                          <option value="">Seleccione el cargo</option>
-                            <?php while($rowcg = $resultcg->fetch_assoc()){ ?>
-                            <option value="<?php echo $rowcg ['idcg']; ?>"><?php echo $rowcg ['cargo']; ?></option>
-                            <?php } ?>
-                          </select>           
-                      </div>
-                </div>
-             </div>
-       
-             <div class="col-sm-5 col-sm-offset-1">
-                <div class="form-group">
-                      <div class="mb-3">
-                          <label class="form-label">Aprobador</label>
-                          <select class="form-control" name="aprobador" id="aprobador" style="text-transform:capitalize;">
-                          <option value="">Seleccione el aprobador</option>
-                           <?php while($rowjf = $resultjf->fetch_assoc()){ ?>
-                            <option value="<?php echo $rowjf ['idjf']; ?>"><?php echo $rowjf ['jefe']; ?></option>
-                            <?php } ?>
-                          </select>           
-                      </div>
-                </div>
-             </div>
+          <br>
 
-           </div>
-
-           <div class="row">
-                <div class="col-sm-5">
-                      <div class="form-check">
-                        <label class="form-check-label" for="admin">
-                          Usuario administrador efr?
-                        </label>
-                        <input class="form-check-input" type="checkbox"  value="1" id="admin" name="admin">
-                      </div>
-                  </div>
-
-                  <div class="col-sm-3">
-                      <div class="form-check">
-                        <label class="form-check-label" for="aprob">
-                          Usuario aprobador?
-                        </label>
-                        <input class="form-check-input" type="checkbox"  value="2" id="aprob" name="aprob">
-                      </div>
-                  </div>
-
-           </div>
-
-
-
-                <div>
-                  <button type="button" class="btn  btn-sm btn-secondary" data-bs-dismiss="modal">Cerrar</button>
-                  <button type="submit" class="btn  btn-sm btn-primary">Guardar</button>
-
-                </div>
+          <div class="text-end">
+            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-primary btn-sm">Guardar</button>
+          </div>
 
         </form>
       </div>
-      <div class="modal-footer">
-      </div>
+
     </div>
   </div>
 </div>

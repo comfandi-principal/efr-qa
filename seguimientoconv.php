@@ -20,26 +20,53 @@ include("crudsegconvoca.php");
  }
 
 
-     $result = $conexion ->query("SELECT s.ids, j.descripcion as convocatoria,s.codigo,c.nombres,substring(fechasolicitud,1,10) as fechasol,fechaaprob,
-                                         c1.nombres aprobador,evidencia,s.observacion1,
-                                         CASE when s.estado = 'P' then 'Pendiente'
-                                              when s.estado = 'T' then 'Pendiente2'
-                                              when s.estado = 'C' then 'Proceso'
-                                              when s.estado = 'A' then 'Aprobado'
-                                              when s.estado = 'R' then 'Rechazado' end nestado, s.estado,
-                                         evidencia1,s.escolaridad,cv.req,cv.resfinal,
-                                         CASE when cv.retroalimentacion = '1' then 'Si' else '' END retro,fecharetro,s.escolaridad,cv.resfinal,cv.link
-                                    FROM solicitud s 
-                                   INNER JOIN jeranquia j ON s.escolaridad = j.idj
-                                   INNER JOIN colaboradores c ON s.codigo = c.codigo
-                                   INNER JOIN colaboradores c1 ON s.aprobador = c1.cedula
-                                    LEFT JOIN convocatorias cv ON s.ids = cv.ids
-                                    LEFT JOIN combos cb ON s.escolaridad = cb.detalle 
-                                       WHERE s.beneficio = 33
-                                         AND cb.estado < 2
-                                         AND s.estado IN ('C','A','R') 
-                                         AND (cb.analista = $cod OR cb.analistac = $cli)
-                                   ORDER BY j.descripcion,c.nombres,s.estado DESC");	
+     $result = $conexion ->query("SELECT  
+    s.ids,
+    j.descripcion AS convocatoria,
+    s.codigo,
+    c.nombres,
+    SUBSTRING(s.fechasolicitud, 1, 10) AS fechasol,
+    s.fechaaprob,
+    c1.nombres AS aprobador,
+    s.evidencia,
+    s.observacion1,
+    CASE 
+        WHEN s.estado = 'P' THEN 'Pendiente'
+        WHEN s.estado = 'T' THEN 'Pendiente2'
+        WHEN s.estado = 'C' THEN 'Proceso'
+        WHEN s.estado = 'A' THEN 'Aprobado'
+        WHEN s.estado = 'R' THEN 'Rechazado'
+    END AS nestado,
+    s.estado,
+    s.evidencia1,
+    s.escolaridad,
+    cv.cargo as cargoact,
+    CASE 
+        WHEN cv.retroalimentacion = '1' THEN 'Si'
+        ELSE ''
+    END AS retro,
+    cv.fecharetro,
+    cv.resfinal,
+    cv.link
+FROM solicitud s
+INNER JOIN jeranquia j 
+    ON s.escolaridad = j.idj
+INNER JOIN colaboradores c 
+    ON s.codigo = c.codigo
+INNER JOIN colaboradores c1 
+    ON s.aprobador = c1.cedula
+LEFT JOIN convocatorias cv 
+    ON s.ids = cv.ids
+LEFT JOIN combos cb 
+    ON s.escolaridad = cb.detalle
+WHERE s.beneficio = 33
+  AND cb.estado < 2
+  AND s.estado IN ('C','A','R')
+  AND (cb.analista = $cod OR cb.analistac = $cli)
+ORDER BY 
+    j.descripcion,
+    c.nombres,
+    s.estado DESC");	
 
                                    
                                   
@@ -118,20 +145,20 @@ include("crudsegconvoca.php");
             <table id="Tabla" class="table table-sm table-striped table-hover mt-4">
                 <thead class="table-dark">
                     <tr>
-                    <th class="text-center">Nro</th>
+                        <th class="text-center">Nro</th>
                         <th class="text-center">Convocatoria</th>
                         <th class="text-center">Código</th>
                         <th class="text-center">Nombre</th>
-						<th class="text-center">Fec solicitud</th>
+						            <th class="text-center">Fec solicitud</th>
                         <th class="text-center">Fechaaprob</th>
                         <th class="text-center">Aprobador</th>
-						<th class="text-center">Observación</th>
-						<th class="text-center">Soportes</th>
-						<th class="text-center">Informe Final</th>
+                        <th class="text-center">Observación</th>
+                        <th class="text-center">Soportes</th>
+                        <th class="text-center">Informe Final</th>
                         <th class="text-center">Retroali</th>
                         <th class="text-center">Fecharetro</th>
                         <th class="text-center">Estado</th>
-						<th class="text-center">Acción</th>
+						            <th class="text-center">Acción</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -147,6 +174,7 @@ include("crudsegconvoca.php");
                   $est = $row['estado'];
                   $conv = $row['escolaridad'];
                   $req = $row['req'];
+                  $cargoact = $row['cargoact'];
                   $rf = $row['resfinal'];
                   $idc = $row['escolaridad'];
                   $cargo = $row['convocatoria']; 
@@ -157,11 +185,11 @@ include("crudsegconvoca.php");
                     <td class="text-center" style="font-size:75%;"><?php echo $i; ?></td>
                     <td class="text-left" style="font-size:80%;"><?php echo $cargo; ?></td>
                     <td class="text-left"><?php echo $row['codigo']; ?></td>
-	                <td><?php echo $row['nombres']; ?></td>
+	                <td><?php echo ucwords(strtolower($row['nombres'])); ?></td>
 	                <td><?php echo $row['fechasol']; ?></td>
                     <td><?php echo $row['fechaaprob']; ?></td>
-                    <td><?php echo $row['aprobador']; ?></td>
-	                <td style="font-size:75%;"><?php echo $row['observacion1']; ?></td>
+                    <td><?php echo ucwords(strtolower($row['aprobador'])); ?>
+	                <td><?php echo ucwords(strtolower($row['observacion1'])); ?></td>
 	                <td><a href="<?php echo $row['evidencia']; ?>" target="_blank" rel="noopener noreferrer">Adjuntos</a></td>
 	                <td>
 					    <?php if ($row['estado'] == 'A' || $row['estado'] == 'R') { if ($row['evidencia1'] == '') {?>
@@ -176,34 +204,51 @@ include("crudsegconvoca.php");
 					</td> 
                     <td><?php echo $row['retro']; ?></td>
                     <td><?php echo $row['fecharetro']; ?></td>
-					<td><?php echo $row['nestado']; ?></td>
+					<td class="text-center">
+                        <?php
+                            $estado = $row['nestado'];
+
+                            switch ($estado) {
+                                case 'Proceso':
+                                    $color = 'primary';
+                                    break;
+                                case 'Rechazado':
+                                    $color = 'danger';
+                                    break;
+                                case 'Aprobado':
+                                    $color = 'success';
+                                    break;
+                                default:
+                                    $color = 'secondary';
+                                    break;
+                            }
+                          ?>
+
+                        <span class="badge bg-<?php echo $color; ?>" style="font-size:0.9rem;">
+                            <?php echo $estado; ?>
+                        </span>
+                    </td>
                     <td>
-                        <?php if ($est == 'T') {?>
-                            <button class="btn btn-sm btn-primary" id="aprobar" data-bs-toggle="modal" data-bs-target="#apobarmodal"
-                                data-bs-codigo=<?= $ids; ?> style="font-size: 12px;"><i class="bi bi-check"></i>
-                            </button>
-                            <button href="" class="btn btn-sm btn-danger" id="rechzar" data-bs-toggle="modal" data-bs-target="#rechazamodal"
-                                data-bs-codigo=<?= $ids; ?> style="font-size: 12px;"><i class="bi bi-x"></i>
-                            </button>
-                            <?php } if ($req == '' && $est == 'C') { ?>
+                        <?php if ($cargoact == '' && $est == 'C') { ?>
                                 <button href="" class="btn btn-sm btn-success" id="completar" data-bs-toggle="modal" data-bs-target="#completamodal"
                                     data-bs-codigo=<?= $codigo; ?>  data-bs-conv=<?= $ids; ?> data-bs-idc=<?= $idc; ?> data-bs-cargo="<?= $cargo; ?>" 
                                     style="font-size: 12px;"><i class="bi bi-collection"></i>
                                 </button>
-                            <?php } else if ($req <> '' && $est == 'C' || $est == 'A' || $est == 'R') { ?>
+                            <?php } else if ($cargoact > 0 && $est == 'C' || $est == 'A' || $est == 'R') { ?>
                                 <button href="" class="btn btn-sm btn-secondary" id="ecompletar" data-bs-toggle="modal" data-bs-target="#ecompletamodal"
                                     data-bs-codigo1=<?= $ids; ?>  data-bs-tipo =<?= '1'; ?> style="font-size: 12px;"><i class="bi bi-collection"></i>
                                 </button>
-                            <?php } if ($rf == '' && $est == 'C'  && $req <> '') { ?>
-                                <button href="" class="btn btn-sm btn-info" id="finalizar" data-bs-toggle="modal" data-bs-target="#finalizarmodal"
-                                    data-bs-codigof=<?= $codigo; ?> data-bs-sol=<?= $ids; ?>  style="font-size: 12px;"><i class="bi bi-clipboard2-check"></i>
-                                </button>
-                            <?php } if($rf <> '' && $link <> '' &&$est == 'A' || $est == 'R') {?>
-                                <button href="" class="btn btn-sm btn-secondary" id="verfinalizar" data-bs-toggle="modal" data-bs-target="#verfinalizarmodal"
-                                    data-bs-codigovf=<?= $codigo; ?> data-bs-vsol=<?= $ids; ?>  style="font-size: 12px;"><i class="bi bi-clipboard2-check"></i>
-                                </button>
+                            <?php } if ($rf == '' && $est == 'C' && $cargoact <> '') { ?>
+                                        <button href="" class="btn btn-sm btn-info" id="finalizar" data-bs-toggle="modal" data-bs-target="#finalizarmodal"
+                                            data-bs-codigof="<?= $codigo; ?>" data-bs-sol="<?= $ids; ?>" style="font-size: 12px;">
+                                            <i class="bi bi-clipboard2-check"></i>
+                                        </button>
+                            <?php } elseif ($rf <> '' ) { ?>
+                                        <button href="" class="btn btn-sm btn-secondary" id="verfinalizar" data-bs-toggle="modal" data-bs-target="#verfinalizarmodal"
+                                            data-bs-vsol="<?= $ids; ?>" style="font-size: 12px;">
+                                            <i class="bi bi-clipboard2-check"></i>
+                                        </button>
                             <?php } ?>
-                        
 	                  </td>
 	                </tr>
 	                <?php } ?>
@@ -214,33 +259,6 @@ include("crudsegconvoca.php");
         </div>
 
 
-
- 
-    <script>
-
-        let aprobarmodal = document.getElementById('apobarmodal')
-
-        aprobarmodal.addEventListener('shown.bs.modal',event => {
-            //detecta boton presionado
-            let button = event.relatedTarget
-            let cod = button.getAttribute('data-bs-codigo')  
-            let inputCodigo = aprobarmodal.querySelector('.modal-body #codigo')
-            inputCodigo.value = cod;
-        })
-    </script>
-
-    <script>
-
-        let rechazamodal = document.getElementById('rechazamodal')
-
-        rechazamodal.addEventListener('shown.bs.modal',event => {
-            //detecta boton presionado
-            let button = event.relatedTarget
-            let cod = button.getAttribute('data-bs-codigo')  
-            let inputCodigo = rechazamodal.querySelector('.modal-body #codigo')
-            inputCodigo.value = cod;
-        })
-    </script>
 
     <script>
 
@@ -254,16 +272,23 @@ include("crudsegconvoca.php");
           let idc = button.getAttribute('data-bs-idc')  
           let cargo = button.getAttribute('data-bs-cargo')  
           let tipo = 0
+          let inputIds = completamodal.querySelector('.modal-body #ids')
+          let inputCodcargoa = completamodal.querySelector('.modal-body #codcargoact')
           let inputCodigo = completamodal.querySelector('.modal-body #codigo')
           let inputNombre = completamodal.querySelector('.modal-body #nombre')
           let inputCargo = completamodal.querySelector('.modal-body #cargo')
-          let inputConv = completamodal.querySelector('.modal-body #ids')
-          let inputIdcargon = completamodal.querySelector('.modal-body #idcn')
+          let inputReq = completamodal.querySelector('.modal-body #req')
           let inputCargon = completamodal.querySelector('.modal-body #cargon')
+          let inputSalarion = completamodal.querySelector('.modal-body #salarion')
+          let inputJornada = completamodal.querySelector('.modal-body #jornada')
+          let inputTplaza = completamodal.querySelector('.modal-body #tplaza')
+          let inputMotivo = completamodal.querySelector('.modal-body #motivo')
+          let inputTeletrabajo = completamodal.querySelector('.modal-body #teletra')
+          
 
           let url = "candidato.php"
             let formData = new FormData();
-            formData.append('codigo',cod);
+            formData.append('codigo',conv);
             formData.append('e',tipo);
             
             fetch(url,{
@@ -271,78 +296,98 @@ include("crudsegconvoca.php");
                 body: formData
             }).then (response => response.json())
             .then(data => {
+                inputIds.value = conv;
                 inputCodigo.value = data.codigo;
                 inputNombre.value = data.nombres;
+                inputCodcargoa.value = data.cargo;
                 inputCargo.value = data.ncargo;
-                inputConv.value = conv;
-                inputIdcargon.value = idc;
-                inputCargon.value = cargo;
+                inputReq.value = data.req;
+                inputCargon.value = data.cargon;
+                inputSalarion.value = Number(data.salarion).toLocaleString('es-CO');
+                inputJornada.value = data.jornada;
+                inputTplaza.value = data.tplaza;
+                inputMotivo.value = data.motivo
+                inputTeletrabajo.checked=(data.teletrabajo==1);
             }).catch(err => console.log(err))
 
       })
     </script>
 
+    
     <script>
+  let ecompletamodal = document.getElementById('ecompletamodal');
 
-      let ecompletamodal = document.getElementById('ecompletamodal')
+  ecompletamodal.addEventListener('shown.bs.modal', event => {
+    // Detecta el botón presionado
+    let button = event.relatedTarget;
+    let cod = button.getAttribute('data-bs-codigo1');
+    let tipo = button.getAttribute('data-bs-tipo');
 
-      ecompletamodal.addEventListener('shown.bs.modal',event => {
-          //detecta boton presionado
-          let button = event.relatedTarget
-          let cod = button.getAttribute('data-bs-codigo1')  
-          let tipo = button.getAttribute('data-bs-tipo')  
-          let inputids1 = ecompletamodal.querySelector('.modal-body #ids1')
-          let inputCodigo = ecompletamodal.querySelector('.modal-body #codigo1')
-          let inputNombre = ecompletamodal.querySelector('.modal-body #nombre1')
-          let inputCargo = ecompletamodal.querySelector('.modal-body #cargo1')
-          let inputPlazact = ecompletamodal.querySelector('.modal-body #plazact1')
-          let inputSalarioact = ecompletamodal.querySelector('.modal-body #salarioact1')
-          let inputtipocont = ecompletamodal.querySelector('.modal-body #tipocont1')
-          let inputjornadact = ecompletamodal.querySelector('.modal-body #jornadact1')
-          let inputreq = ecompletamodal.querySelector('.modal-body #req1')
-          let inputcargon = ecompletamodal.querySelector('.modal-body #cargon1')
-          let inputsalarion = ecompletamodal.querySelector('.modal-body #salarion1')
-          let inputjornada = ecompletamodal.querySelector('.modal-body #jornada1')
-          let inputtplaza = ecompletamodal.querySelector('.modal-body #tplaza1')
-          let inputmotivo = ecompletamodal.querySelector('.modal-body #motivo1')
-          let inputestado = ecompletamodal.querySelector('.modal-body #estado')
-          let inputtprevio = ecompletamodal.querySelector('.modal-body #tprevio1')
-          let inputconcepto = ecompletamodal.querySelector('.modal-body #concepto1')
-          let inputteletra = ecompletamodal.querySelector('.modal-body #teletra1')
+    // Referencias a los campos dentro del modal
+    let inputids1 = ecompletamodal.querySelector('.modal-body #ids1');
+    let inputCodigo = ecompletamodal.querySelector('.modal-body #codigo1');
+    let inputNombre = ecompletamodal.querySelector('.modal-body #nombre1');
+    let inputCargo = ecompletamodal.querySelector('.modal-body #cargo1');
+    let inputPlazact = ecompletamodal.querySelector('.modal-body #plazact1');
+    let inputSalarioact = ecompletamodal.querySelector('.modal-body #salarioact1');
+    let inputtipocont = ecompletamodal.querySelector('.modal-body #tipocont1');
+    let inputjornadact = ecompletamodal.querySelector('.modal-body #jornadact1');
+    let inputreq = ecompletamodal.querySelector('.modal-body #req1');
+    let inputcargon = ecompletamodal.querySelector('.modal-body #cargon1');
+    let inputsalarion = ecompletamodal.querySelector('.modal-body #salarion1');
+    let inputjornada = ecompletamodal.querySelector('.modal-body #jornada1');
+    let inputtplaza = ecompletamodal.querySelector('.modal-body #tplaza1');
+    let inputmotivo = ecompletamodal.querySelector('.modal-body #motivo1');
+    let inputestado = ecompletamodal.querySelector('.modal-body #estado');
+    let inputtprevio = ecompletamodal.querySelector('.modal-body #tprevio1');
+    let inputconcepto = ecompletamodal.querySelector('.modal-body #concepto1');
+    let inputteletra = ecompletamodal.querySelector('.modal-body #teletra1');
+    let inputEstado = ecompletamodal.querySelector('.modal-body #estado1'); // 🔧 id corregido
 
-          let url = "candidato.php"
-            let formData = new FormData();
-            formData.append('codigo',cod);
-            formData.append('e',tipo);
-            
-            
-            fetch(url,{
-                method: "POST",
-                body: formData
-            }).then (response => response.json())
-            .then(data => {
-                inputids1.value = data.ids;
-                inputCodigo.value = data.codigo;
-                inputNombre.value = data.nombres;
-                inputCargo.value = data.ncargo;
-                inputPlazact.value = data.plazact;
-                inputSalarioact.value = data.salarioact;
-                inputtipocont.value = data.tipocont;
-                inputjornadact.value = data.jornadact;
-                inputreq.value = data.req;
-                inputcargon.value = data.ncargon;
-                inputsalarion.value = data.salarion;
-                inputjornada.value = data.jornada;
-                inputtplaza.value = data.tplaza;
-                inputmotivo.value = data.motivo;
-                inputestado.value = data.estado
-                inputtprevio.value = data.tprevio;
-                inputconcepto.value = data.concepto;
-                inputteletra.checked = data.teletrabajo === '1';
-            }).catch(err => console.log(err))
+    // Petición al servidor
+    let url = "candidato.php";
+    let formData = new FormData();
+    formData.append('codigo', cod);
+    formData.append('e', tipo);
 
+    fetch(url, {
+      method: "POST",
+      body: formData
+    })
+      .then(response => response.json())
+      .then(data => {
+        // Rellenar campos con la respuesta
+        inputids1.value = data.ids;
+        inputCodigo.value = data.codigo;
+        inputNombre.value = data.nombres;
+        inputCargo.value = data.ncargo;
+        inputPlazact.value = data.plazact;
+        inputSalarioact.value = data.salarioact;
+        inputtipocont.value = data.tipocont;
+        inputjornadact.value = data.jornadact;
+        inputreq.value = data.req;
+        inputcargon.value = data.ncargon;
+        inputsalarion.value = data.salarion;
+        inputjornada.value = data.jornada;
+        inputtplaza.value = data.tplaza;
+        inputmotivo.value = data.motivo;
+        inputtprevio.value = data.tprevio;
+        inputconcepto.value = data.concepto;
+        inputteletra.checked = data.teletrabajo === '1';
+
+        // ✅ Marcar opción correcta del select "Estado"
+        const estado = (data.estado || '').trim().toUpperCase();
+        inputEstado.value = estado;
+
+        const optionToSelect = inputEstado.querySelector(`option[value="${estado}"]`);
+        if (optionToSelect) {
+          optionToSelect.selected = true;
+        }
       })
-    </script>
+      .catch(err => console.error('Error al obtener datos del candidato:', err));
+  });
+</script>
+
 
     <script>
 
@@ -351,7 +396,6 @@ include("crudsegconvoca.php");
         finalizarmodal.addEventListener('shown.bs.modal',event => {
             //detecta boton presionado
             let button = event.relatedTarget
-            let cod = button.getAttribute('data-bs-codigof')  
             let sol = button.getAttribute('data-bs-sol') 
             let tipo = 1
             let inputCodigo = finalizarmodal.querySelector('.modal-body #codigocol')

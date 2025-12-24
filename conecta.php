@@ -1,8 +1,8 @@
 <?php
 
-  $usuario = "user_login";
-  $contrasena = "XWrplkPJFpPFVzCmai2i$";  // en mi caso tengo contraseña pero en casa caso introducidla aquí.
-  $servidor = "localhost";
+  $usuario = "admin";
+  $contrasena = "XWrplkPJFpPFVzCmai2i";  // en mi caso tengo contraseña pero en casa caso introducidla aquí.
+  $servidor = "mysql.comfandiprivado.com";
   $basededatos = "gestionhumana";
 
 
